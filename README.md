@@ -6,6 +6,8 @@ All student records are fictional.
 
 ## Run it
 
+Needs Node 24 or newer.
+
 ```bash
 npm install
 npm run dev
