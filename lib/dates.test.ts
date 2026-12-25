@@ -28,6 +28,7 @@ test("adds and removes days across a new year", () => {
 test("shows a short date", () => {
   assert.equal(shortDate("2026-12-16"), "Dec 16");
   assert.equal(shortDate("2026-12-17 16:00"), "Dec 17");
+  assert.equal(shortDate("2025-08-23"), "Aug 23, 2025");
 });
 
 test("shows the time of a session", () => {

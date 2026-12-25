@@ -38,9 +38,10 @@ function format(date: string, options: Intl.DateTimeFormatOptions) {
   });
 }
 
-/** "Dec 16" */
+/** "Dec 16", or "Aug 23, 2025" when it is long ago. */
 export function shortDate(date: string) {
-  return format(date, { month: "short", day: "numeric" });
+  const year = daysFromToday(date) < -300 ? "numeric" : undefined;
+  return format(date, { month: "short", day: "numeric", year });
 }
 
 /** "Wednesday, Dec 16" */
