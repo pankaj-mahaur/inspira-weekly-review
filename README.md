@@ -13,7 +13,7 @@ npm run dev
 
 ## Built with
 
-Next.js, TypeScript and Tailwind CSS.
+Next.js, TypeScript, Tailwind CSS and SQLite (built into Node).
 
 ## Docs
 
