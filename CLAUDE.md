@@ -52,7 +52,7 @@ docs/                     brief, research, screens, data, plan
 
 - Server Components by default. Put `"use client"` only on the small part that needs clicks or typing, and pass it only the fields it uses.
 - Read data in Server Components through `lib/db`. Change data with Server Actions, then call `refresh()`. No API routes for our own pages.
-- `node:sqlite` is synchronous, so Next.js would save the result at build time. Call `await io()` before a query and wrap that component in `<Suspense>`.
+- Always open the database with `await getDb()`. It stops Next.js from saving query results at build time. Wrap components that read data in `<Suspense>`.
 - Check input inside every Server Action, because anyone can call it.
 - Filters, search and the open student live in the URL, so Back and refresh work.
 - Use `next/link`, `next/font` and `metadata`. Every route handles loading, errors and "not found".
