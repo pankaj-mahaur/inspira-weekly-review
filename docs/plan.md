@@ -20,7 +20,7 @@ Each step is made of small commits.
 - [x] 6. The seven checks, with a few tests. Equally urgent students are sorted by date.
 - [x] 7. Home: summary line, counts, stages, search and the student list
 - [x] 8. To-dos and coming up: side panel, and tabs on a phone
-- [ ] 9. Student page, reviewed, tick a task, email reminder
+- [x] 9. Student page, reviewed, tick a task, email reminder
 - [ ] 10. Log a session, with follow-ups that become tasks, and add a task
 - [ ] 11. End-of-review summary
 - [ ] 12. Put it online, finish the README, do one timed 20 minute review
