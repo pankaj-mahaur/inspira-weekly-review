@@ -1,0 +1,78 @@
+// Field names match the database columns. null means "not recorded".
+// Dates are "YYYY-MM-DD" and session times are "YYYY-MM-DD HH:MM".
+
+export type Stage =
+  | "MCAT prep"
+  | "Writing"
+  | "Applied"
+  | "Interviews"
+  | "Decisions"
+  | "Paused";
+
+export type Student = {
+  id: number;
+  name: string;
+  pronouns: string;
+  email: string;
+  homeState: string;
+  currentStatus: string;
+  college: string;
+  degree: string;
+  graduation: string | null;
+  gpaStudent: number | null;
+  gpaOfficial: number | null;
+  mcatDate: string | null;
+  mcatStudent: number | null;
+  mcatOfficial: number | null;
+  mcatNote: string | null;
+  clinicalHours: string | null;
+  researchHours: string | null;
+  volunteerHours: string | null;
+  experienceNotes: string | null;
+  ownWords: string | null;
+  stage: Stage;
+  startYear: number;
+  goal: "MD" | "DO" | "MD or DO" | "MD-PhD";
+  appliedBefore: "Yes" | "No" | null;
+  interests: string;
+  detailsUpdatedOn: string;
+  lastReminderOn: string | null;
+  reviewedOn: string | null;
+};
+
+export type Task = {
+  id: number;
+  studentId: number;
+  title: string;
+  /** A deadline is set by someone else, such as a school, and cannot move. */
+  kind: "Task" | "Deadline";
+  dueOn: string | null;
+  /** "Me" is the counselor. */
+  waitingOn: "Student" | "Me" | "Letter writer";
+  note: string | null;
+  doneOn: string | null;
+};
+
+export type Session = {
+  id: number;
+  studentId: number;
+  startsAt: string;
+  type: "Check-in" | "Essay review" | "Mock interview" | "Planning";
+  status: "Booked" | "Held" | "Missed";
+  notes: string | null;
+};
+
+export type School = {
+  id: number;
+  studentId: number;
+  name: string;
+  status:
+    | "Planned"
+    | "Applied"
+    | "Interview"
+    | "Waitlisted"
+    | "Accepted"
+    | "Not accepted";
+  interviewOn: string | null;
+  note: string | null;
+};
