@@ -19,7 +19,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${figtree.variable} ${lora.variable} antialiased`}>
+    // The scroll padding keeps a focused link clear of the bars that stay on top.
+    <html
+      lang="en"
+      className={`${figtree.variable} ${lora.variable} antialiased lg:scroll-pt-30`}
+    >
       <body>{children}</body>
     </html>
   );
