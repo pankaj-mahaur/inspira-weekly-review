@@ -1,12 +1,16 @@
 import { Suspense } from "react";
-import { StudentList } from "@/components/dashboard/student-list";
+import { Dashboard } from "@/components/dashboard/dashboard";
+import { longDate, TODAY } from "@/lib/dates";
 
-export default function DashboardPage() {
+export default function DashboardPage({ searchParams }: PageProps<"/">) {
   return (
-    <main className="mx-auto max-w-5xl space-y-6 p-6">
-      <h1 className="font-serif text-title font-semibold">Weekly Review</h1>
+    <main className="mx-auto max-w-360 px-4 pt-5 pb-16 lg:px-10">
+      <header className="flex flex-wrap items-baseline gap-x-4">
+        <h1 className="font-serif text-title font-semibold">Weekly Review</h1>
+        <p className="text-sm text-quiet">{longDate(TODAY)}</p>
+      </header>
       <Suspense fallback={<p className="text-quiet">Loading students...</p>}>
-        <StudentList />
+        <Dashboard searchParams={searchParams} />
       </Suspense>
     </main>
   );
