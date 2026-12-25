@@ -12,6 +12,58 @@ Read before working: `docs/plan.md` (steps and decisions), `docs/screens.md`, `d
 - Write the simplest code that does the job and is easy to explain out loud.
 - Build only what the plan says. No extra options, layers or "just in case" code.
 
+## Code structure
+
+Create a folder only when its first file is needed.
+
+```
+app/                      routes only: page, layout, loading, error, not-found
+  page.tsx                the dashboard
+  students/[id]/page.tsx  one student
+components/
+  ui/                     small shared pieces, such as a button or a badge
+  dashboard/              parts used only by the dashboard
+  student/                parts used only by the student page
+actions/                  Server Actions, one file per subject
+lib/
+  db/                     connection, tables, sample data and all SQL
+  checks.ts               the seven checks, plain functions
+  dates.ts                date helpers
+docs/                     brief, research, screens, data, plan
+```
+
+- A page only loads data and puts components together.
+- SQL lives only in `lib/db`. The checks know nothing about the database or React.
+- One component per file. Split a file when it does two jobs.
+- File names in kebab-case (`student-list.tsx`), components in PascalCase, functions named after what they do (`getStudent`, `markReviewed`).
+- Import with `@/`. No `index.ts` files that only re-export.
+
+## Code quality
+
+- **Nothing unused:** no dead code, unused files, exports, packages or styles, no commented-out code and no leftover starter code. When something is replaced, delete the old version in the same commit.
+- **No repetition:** write a rule, label or colour once and reuse it. Do not build a shared helper before a second place needs it.
+- **Types:** strict TypeScript, no `any`, no `@ts-ignore`.
+- **Comments** only explain why, never what.
+- **Packages:** use what Next.js, React and Node already offer. Ask before adding one.
+- **Tests** for logic that can be wrong, such as the seven checks and dates. The test file sits next to the code.
+
+## Next.js
+
+- Server Components by default. Put `"use client"` only on the small part that needs clicks or typing, and pass it only the fields it uses.
+- Read data in Server Components through `lib/db`. Change data with Server Actions, then call `refresh()`. No API routes for our own pages.
+- `node:sqlite` is synchronous, so Next.js would save the result at build time. Call `await io()` before a query and wrap that component in `<Suspense>`.
+- Check input inside every Server Action, because anyone can call it.
+- Filters, search and the open student live in the URL, so Back and refresh work.
+- Use `next/link`, `next/font` and `metadata`. Every route handles loading, errors and "not found".
+- Semantic HTML, a label on every field, and everything works with the keyboard.
+
+## Before every commit
+
+- [ ] `npm run lint`, `npx tsc --noEmit` and `npm run build` pass with no new warnings
+- [ ] Tests pass, once there are any
+- [ ] A screen change was tried in the browser, on desktop and at 390px wide
+- [ ] The diff has nothing unused and nothing unrelated
+
 ## Commits
 
 - One commit does one specific thing. If the message needs "and", split it.
