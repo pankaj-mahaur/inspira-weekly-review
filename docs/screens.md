@@ -1,0 +1,80 @@
+# Screens
+
+Two screens. Every panel leads somewhere.
+
+## 1. Home: "This week"
+
+```
+ Weekly Review     Friday, Dec 25, 2026          [ Next: Maya R. ]
+ [ Find a student ]              [ My to-dos 5 ] [ Coming up 9 ]
++------------------+------------------+------------------+
+| 6                | 8                | 22               |   1. Counts
+| Needs attention  | Check soon       | Nothing flagged  |
++------------------+------------------+------------------+
+ All 36 | MCAT prep 8 | Writing 9 | Applied 4 | ...           2. Stages
++--------------------------------------------------------+
+| 3. STUDENTS                                            |
+| Needs attention                                        |
+| Maya R.  Statement 9 days late  Dec 29 ..              |
+| Check soon                                             |
+| Nothing flagged                                        |
++--------------------------------------------------------+
+```
+
+The search and the two buttons stay at the top while scrolling. **My to-dos** and **Coming up** open in a side panel.
+
+| # | Panel | Shows | Links to |
+|---|---|---|---|
+| 1 | Counts | Students in each group | Filters the list to that group |
+| 2 | Stages | How many are in each stage | Filters the list to that stage |
+| 3 | Students | One row per student, most urgent first | The student page; a reason opens the exact item behind it |
+| 4 | My to-dos (side panel) | What the counselor owes: item, student, due date, tick box | That task on the student page |
+| 5 | Coming up (side panel) | Next 7 days by day: sessions, interviews, MCATs, fixed deadlines | That item on the student page |
+
+**Student list columns**
+
+| Column | Example |
+|---|---|
+| Student | Maya R. · Writing · starts 2028 |
+| Where they stand | "MCAT Mar 6, in 71 days" or "9 schools, no interviews recorded" |
+| Why now | "Personal statement 9 days late" +1 more |
+| Next date | "Jan 15, in 21 days: MCAT" |
+| Sessions | Last Dec 11 · Next Dec 29 |
+| Action | **Mark reviewed** |
+
+A reviewed row turns paler but stays in place. Reviews start fresh every Monday.
+
+## 2. Student page
+
+| # | Panel | Rows and columns | Links to |
+|---|---|---|---|
+| 1 | Header | Name, pronouns, goal, start year, stage. Buttons: **Email reminder**, **Reviewed, next student** | Next student not yet reviewed |
+| 2 | Why now | Every reason, most important first | The task, session, school or detail that caused it |
+| 3 | Tasks | Done · Task · Due · Waiting on · Note | A done task clears its reason, here and on home |
+| 4 | Sessions | Date · Type · Result · Notes, plus the next session | A follow-up from a session becomes a task |
+| 5 | Schools | School · Status · Interview date · Note | An interview date shows in Coming up |
+| 6 | Profile | Details to check first, then education, GPA, MCAT, experience, goals, own words | Every missing value opens "Edit details" |
+
+## Why a student is flagged
+
+Plain date checks, applied in this order. No score and no AI.
+
+| # | Check | Group | What the counselor reads |
+|---|---|---|---|
+| 1 | Fixed deadline within 14 days, or passed | Needs attention | "Deposit due in 6 days (Dec 31)" |
+| 2 | Student or letter writer is late | 7+ days: Needs attention, less: Check soon | "Personal statement 9 days late (due Dec 16)" |
+| 3 | Counselor is late | Needs attention | "You owe feedback: activities list, 2 days late" |
+| 4 | Interview within 14 days, no mock interview | Needs attention | "Interview at Creighton in 12 days, no mock interview" |
+| 5 | Missed last session, or not met for 21 days, and nothing booked | Missed: Needs attention, else: Check soon | "Last met 35 days ago, nothing booked" |
+| 6 | Applied, no interviews recorded since Nov 1 | Check soon | "No interviews recorded from 14 schools" |
+| 7 | MCAT prep with no test date, or a test within 28 days | Check soon | "MCAT in 21 days. Last day to change it: Jan 5" |
+
+Paused students skip all checks. Check 5 also skips students in Decisions. Only about 14 of 36 should be flagged, otherwise the flags get ignored.
+
+## On a phone
+
+Three tabs stay at the top: Students, My to-dos, Coming up. Each student becomes a small block with name, reason and next date, and a large button. No sideways scrolling.
+
+## Left out on purpose
+
+Charts, board view, scores, login, essay editor, calendar sync, adding a student. The last one is a good feature to build live.
