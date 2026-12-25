@@ -10,10 +10,10 @@ const urgent: Group = "Needs attention";
 type SummaryLineProps = {
   students: CheckedStudent[];
   todos: Todo[];
-  todosTab: ViewTab;
+  filter: ViewTab["query"];
 };
 
-export function SummaryLine({ students, todos, todosTab }: SummaryLineProps) {
+export function SummaryLine({ students, todos, filter }: SummaryLineProps) {
   const urgentCount = students.filter(({ group }) => group === urgent).length;
 
   return (
@@ -22,11 +22,17 @@ export function SummaryLine({ students, todos, todosTab }: SummaryLineProps) {
         {`${count(urgentCount, "student")} ${urgentCount === 1 ? "needs" : "need"} you first`}
       </TextLink>
       .{" "}
-      <TextLink href={{ pathname: "/", query: todosTab.query }} scroll={false}>
+      <TextLink href={{ pathname: "/", query: { ...filter, view: "todos" } }} scroll={false}>
         You owe {count(todos.length, "item")}
       </TextLink>
-      , {todos.filter(isLate).length} late. {students.filter(isReviewed).length} of{" "}
-      {students.length} reviewed this week.
+      , {todos.filter(isLate).length} late.{" "}
+      <TextLink
+        href={{ pathname: "/", query: { ...filter, view: "summary" } }}
+        scroll={false}
+      >
+        {students.filter(isReviewed).length} of {students.length} reviewed
+      </TextLink>{" "}
+      this week.
     </p>
   );
 }

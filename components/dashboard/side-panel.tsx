@@ -19,7 +19,9 @@ export function SidePanel({ tabs, children }: SidePanelProps) {
     const openOnWideScreen = () => {
       if (wideScreen.matches) {
         dialog.showModal();
-        dialog.querySelector<HTMLElement>("[aria-current=true]")?.focus();
+        // The open tab, or the heading of the summary, which has no tab.
+        const start = dialog.querySelector<HTMLElement>("[aria-current=true], h2");
+        start?.focus({ preventScroll: true });
       } else {
         dialog.close();
       }
@@ -50,7 +52,7 @@ export function SidePanel({ tabs, children }: SidePanelProps) {
   return (
     <dialog
       ref={dialogRef}
-      aria-label="My to-dos and coming up"
+      aria-label="This week"
       onCancel={(event) => {
         event.preventDefault();
         close();

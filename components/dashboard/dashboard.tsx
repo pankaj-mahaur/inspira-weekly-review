@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ComingUpList } from "@/components/dashboard/coming-up-list";
 import { GroupCounts } from "@/components/dashboard/group-counts";
 import { ResultLine } from "@/components/dashboard/result-line";
+import { ReviewSummary } from "@/components/dashboard/review-summary";
 import { SidePanel } from "@/components/dashboard/side-panel";
 import { StageFilter } from "@/components/dashboard/stage-filter";
 import { StudentList } from "@/components/dashboard/student-list";
@@ -40,20 +41,28 @@ export async function Dashboard({ searchParams }: DashboardProps) {
     { label: "My to-dos", total: openTodos.length, query: { ...filter, view: "todos" } },
     { label: "Coming up", total: dates.length, query: { ...filter, view: "coming-up" } },
   ];
-  const panel =
-    view === "todos" ? <TodoList todos={todos} /> : <ComingUpList items={dates} />;
+  const panel = (
+    <>
+      {view === "todos" && <TodoList todos={todos} />}
+      {view === "coming-up" && <ComingUpList items={dates} />}
+      {view === "summary" && <ReviewSummary students={students} todos={todos} />}
+    </>
+  );
 
   return (
     <>
-      {next && (
-        <Link
-          href={`/students/${next.id}`}
-          className={`${mainButton} absolute top-6 right-10 max-lg:hidden`}
-        >
-          Next: {next.name}
-        </Link>
-      )}
-      <SummaryLine students={students} todos={openTodos} todosTab={panelTabs[0]} />
+      <Link
+        href={
+          next
+            ? `/students/${next.id}`
+            : { pathname: "/", query: { ...filter, view: "summary" } }
+        }
+        scroll={Boolean(next)}
+        className={`${mainButton} absolute top-6 right-10 max-lg:hidden`}
+      >
+        {next ? `Next: ${next.name}` : "See your summary"}
+      </Link>
+      <SummaryLine students={students} todos={openTodos} filter={filter} />
       <ViewTabs
         tabs={[{ label: "Students", query: filter }, ...panelTabs]}
         selected={view}
