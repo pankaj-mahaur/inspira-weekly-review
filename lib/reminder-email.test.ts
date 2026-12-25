@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { bookedSession, student, task } from "./records-for-tests.ts";
+import { reminderEmail } from "./reminder-email.ts";
+
+// Today is always Dec 25, 2026.
+
+test("lists what is open for the student, not what the counselor owes", () => {
+  const link = reminderEmail(
+    student({
+      name: "Ana Lucia Torres",
+      sessions: [],
+      tasks: [
+        task({ title: "Essay", dueOn: "2026-12-16" }),
+        task({ title: "Letter", dueOn: "2027-01-05", waitingOn: "Letter writer" }),
+        task({ title: "Feedback", waitingOn: "Me" }),
+        task({ title: "School list", doneOn: "2026-12-20" }),
+      ],
+    }),
+  );
+
+  assert.ok(link.startsWith("mailto:test@example.com?subject=Your%20open%20tasks&body="));
+  assert.deepEqual(decodeURIComponent(link.split("&body=")[1]).split("\r\n"), [
+    "Hi Ana Lucia,",
+    "",
+    "A quick reminder of what is still open:",
+    "",
+    "- Essay, 9 days late (due Dec 16)",
+    "- Letter, due Jan 5, in 11 days",
+    "",
+    "We have no session booked yet. Which day suits you?",
+    "",
+    "Reply to this email if anything is unclear.",
+  ]);
+});
+
+test("checks in when nothing is open", () => {
+  const link = decodeURIComponent(reminderEmail(student({ sessions: [bookedSession] })));
+  assert.ok(link.includes("subject=Checking in"));
+  assert.ok(link.includes("Nothing is due from you right now."));
+});
