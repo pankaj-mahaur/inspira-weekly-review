@@ -13,7 +13,7 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Weekly Review",
+  title: { default: "Weekly Review", template: "%s · Weekly Review" },
   description: "A weekly caseload review for admissions counselors",
 };
 

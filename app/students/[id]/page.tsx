@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { StudentDetails } from "@/components/student/student-details";
 import { TextLink } from "@/components/ui/text-link";
+import { getStudent } from "@/lib/db/students";
 
 type StudentPageProps = PageProps<"/students/[id]">;
+
+export async function generateMetadata({ params }: StudentPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const student = await getStudent(Number(id));
+  return { title: student?.name };
+}
 
 export default function StudentPage({ params }: StudentPageProps) {
   return (
