@@ -35,6 +35,8 @@ npm install
 npm run dev
 ```
 
+Then open http://localhost:3000. The database, `weekly-review.db`, is created and filled on the first visit. To start over, stop the app, delete that file and start it again.
+
 Run the tests with `npm test`.
 
 ## Built with
