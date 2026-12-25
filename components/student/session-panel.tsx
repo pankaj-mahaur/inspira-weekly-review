@@ -1,0 +1,54 @@
+import { Panel } from "@/components/student/panel";
+import { PanelRow } from "@/components/student/panel-row";
+import {
+  compareDates,
+  dayDate,
+  daysFromToday,
+  distance,
+  timeOfDay,
+} from "@/lib/dates";
+import { nextSession } from "@/lib/sessions";
+import type { Session } from "@/lib/types";
+
+export function SessionPanel({ sessions }: { sessions: Session[] }) {
+  const next = nextSession(sessions);
+  const latestFirst = sessions.toSorted((a, b) => compareDates(b.startsAt, a.startsAt));
+
+  return (
+    <Panel
+      id="sessions"
+      title="Sessions"
+      note={next ? `Next session ${distance(next.startsAt)}` : "Nothing booked"}
+    >
+      {sessions.length === 0 && <p>No sessions recorded.</p>}
+      <ul>
+        {latestFirst.map(({ id, startsAt, type, status, notes }) => {
+          const isAhead = daysFromToday(startsAt) >= 0;
+          return (
+            <PanelRow
+              key={id}
+              id={`session-${id}`}
+              columns="grid-cols-2 @lg:grid-cols-[11rem_10rem_1fr]"
+            >
+              <div>
+                <p className="text-base font-medium">{dayDate(startsAt)}</p>
+                <p className="text-quiet">
+                  {timeOfDay(startsAt)}, {distance(startsAt)}
+                </p>
+              </div>
+              <div>
+                <p className="text-base">{type}</p>
+                <p className={status === "Missed" ? "text-attention-ink" : "text-quiet"}>
+                  {status === "Booked" && !isAhead ? "Booked. Did this happen?" : status}
+                </p>
+              </div>
+              <p className="text-quiet @max-lg:col-span-2">
+                {notes ?? (isAhead ? "Notes come after the session" : "No notes recorded")}
+              </p>
+            </PanelRow>
+          );
+        })}
+      </ul>
+    </Panel>
+  );
+}
