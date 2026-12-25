@@ -43,6 +43,9 @@ export type Student = {
   reviewedOn: string | null;
 };
 
+/** "Me" is the counselor. */
+export const waitingOnOptions = ["Student", "Me", "Letter writer"] as const;
+
 export type Task = {
   id: number;
   studentId: number;
@@ -50,18 +53,26 @@ export type Task = {
   /** A deadline is set by someone else, such as a school, and cannot move. */
   kind: "Task" | "Deadline";
   dueOn: string | null;
-  /** "Me" is the counselor. */
-  waitingOn: "Student" | "Me" | "Letter writer";
+  waitingOn: (typeof waitingOnOptions)[number];
   note: string | null;
   doneOn: string | null;
 };
+
+export const sessionTypes = [
+  "Check-in",
+  "Essay review",
+  "Mock interview",
+  "Planning",
+] as const;
+
+export const sessionStatuses = ["Held", "Missed", "Booked"] as const;
 
 export type Session = {
   id: number;
   studentId: number;
   startsAt: string;
-  type: "Check-in" | "Essay review" | "Mock interview" | "Planning";
-  status: "Booked" | "Held" | "Missed";
+  type: (typeof sessionTypes)[number];
+  status: (typeof sessionStatuses)[number];
   notes: string | null;
 };
 
