@@ -1,13 +1,14 @@
-import type { Student, StudentRecord, Task } from "@/lib/types";
-import { compareDates, daysFromToday } from "./dates.ts";
+import type { CheckedStudent } from "@/lib/checks";
+import type { Task } from "@/lib/types";
+import { compareDates, daysFromToday, TODAY } from "./dates.ts";
 
-export type Todo = Task & { student: Student };
+export type Todo = Task & { student: CheckedStudent };
 
-/** Everything the counselor owes, the first due date first. */
-export function findTodos(students: StudentRecord[]): Todo[] {
+/** What the counselor owes, first due date first. Keeps what was done today, to undo it. */
+export function findTodos(students: CheckedStudent[]): Todo[] {
   return students
     .flatMap((student) => student.tasks.map((task) => ({ ...task, student })))
-    .filter(({ waitingOn, doneOn }) => waitingOn === "Me" && !doneOn)
+    .filter(({ waitingOn, doneOn }) => waitingOn === "Me" && (!doneOn || doneOn === TODAY))
     .sort((a, b) => compareDates(a.dueOn, b.dueOn));
 }
 

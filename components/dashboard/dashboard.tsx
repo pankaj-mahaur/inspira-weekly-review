@@ -25,6 +25,7 @@ export async function Dashboard({ searchParams }: DashboardProps) {
   const query = String(q);
   const students = checkStudents(await listStudents());
   const todos = findTodos(students);
+  const openTodos = todos.filter(({ doneOn }) => !doneOn);
   const next = nextToReview(students);
   const dates = comingUp(students);
 
@@ -36,7 +37,7 @@ export async function Dashboard({ searchParams }: DashboardProps) {
   );
 
   const panelTabs = [
-    { label: "My to-dos", total: todos.length, query: { ...filter, view: "todos" } },
+    { label: "My to-dos", total: openTodos.length, query: { ...filter, view: "todos" } },
     { label: "Coming up", total: dates.length, query: { ...filter, view: "coming-up" } },
   ];
   const panel =
@@ -52,7 +53,7 @@ export async function Dashboard({ searchParams }: DashboardProps) {
           Next: {next.name}
         </Link>
       )}
-      <SummaryLine students={students} todos={todos} todosTab={panelTabs[0]} />
+      <SummaryLine students={students} todos={openTodos} todosTab={panelTabs[0]} />
       <ViewTabs
         tabs={[{ label: "Students", query: filter }, ...panelTabs]}
         selected={view}
