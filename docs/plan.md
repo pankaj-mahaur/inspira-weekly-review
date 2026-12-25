@@ -35,5 +35,5 @@ Each step is made of small commits.
 | Look | Inspired by inspiraadvantage.com | Familiar to the counselors |
 | Additions | Log a session, summary line, end-of-review summary | The counselor can record what happened and leaves with clear next steps |
 | Homepage | None, the app opens on the dashboard | An extra page puts a click before the urgent students |
-| "Today" in the app | Proposed: always Dec 25, 2026, shown in the header | Otherwise every sample task looks late in a few weeks |
+| "Today" in the app | Always Dec 25, 2026, shown in the header | Otherwise every sample task looks late in a few weeks |
 | Hosting | Open | SQLite is a file, so saved changes need a host with a permanent disk |
