@@ -76,3 +76,9 @@ export type School = {
   interviewOn: string | null;
   note: string | null;
 };
+
+export type StudentRecord = Student & {
+  tasks: Task[];
+  sessions: Session[];
+  schools: School[];
+};
