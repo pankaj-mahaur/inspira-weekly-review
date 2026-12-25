@@ -21,10 +21,10 @@ SQLite, 4 tables, 36 fictional students. Columns have the same names in the data
 | stage | MCAT prep, Writing, Applied, Interviews, Decisions, Paused | list, checks |
 | startYear | 2028 | list, check 6 |
 | goal | MD, DO, MD or DO, MD-PhD | header |
-| appliedBefore | Yes, No or not known | header |
+| appliedBefore | Yes, No or not known | profile |
 | interests | specialties and regions | profile |
 | detailsUpdatedOn | 2026-12-03 | profile |
-| lastReminderOn | 2026-12-18 | header |
+| lastReminderOn | 2026-12-18 | tasks |
 | reviewedOn | 2026-12-21 | list, reviewed count |
 
 ## tasks
@@ -51,7 +51,7 @@ SQLite, 4 tables, 36 fictional students. Columns have the same names in the data
 | Zero is not the same as unknown | "0" or "Not recorded" |
 | Applied before is unknown | "Not known. Ask student." |
 | Session date passed, still booked | "Did this happen?" Held or Missed |
-| Stage and schools disagree | "Stage says Applied, but 1 school shows an interview." |
+| Stage and schools disagree | "Stage says Applied, but UNLV shows an interview." |
 | Interview only mentioned in a note | Not flagged. The latest note is always open so it can be spotted. |
 
 ## Student mix
