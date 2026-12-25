@@ -2,7 +2,9 @@
 
 A tool for medical school admissions counselors. It shows where every student stands and who needs attention first, so the weekly review fits in 20 minutes.
 
-All student records are fictional.
+**Live app: https://inspira.pankaj-mahaur.com** (no login)
+
+All 36 students are fictional. "Today" is always Friday, Dec 25, 2026, so the sample dates keep making sense. Changes are saved and shared by everyone who opens the link.
 
 ## Run it
 
