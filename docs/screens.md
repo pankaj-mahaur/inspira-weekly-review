@@ -7,7 +7,7 @@ Two screens and one side panel. Every panel leads somewhere.
 ```
  Weekly Review     Friday, Dec 25, 2026          [ Next: Maya R. ]
  6 students need you first. You owe 5 items, 1 late.
- [ Find a student ]              [ My to-dos 5 ] [ Coming up 9 ]
+ [ Find a student ]              [ My to-dos 5 ] [ Coming up 10 ]
 +------------------+------------------+------------------+
 | 6                | 8                | 22               |   1. Counts
 | Needs attention  | Check soon       | Nothing flagged  |
