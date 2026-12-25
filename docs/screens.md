@@ -32,7 +32,7 @@ The search and the two buttons stay at the top while scrolling. **My to-dos** an
 | 4 | My to-dos (side panel) | What the counselor owes: item, student, due date, tick box | That task on the student page |
 | 5 | Coming up (side panel) | Next 7 days by day: sessions, interviews, MCATs, fixed deadlines | That item on the student page |
 
-The **summary line** under the title says the week in one sentence. Each part is a link: the students to the list, the owed items to My to-dos.
+The **summary line** under the title says the week in one sentence. Each part is a link: the students to the list, the owed items to My to-dos, "5 of 36 reviewed" to the end-of-review summary.
 
 **Student list columns**
 
@@ -64,13 +64,13 @@ A reviewed row turns paler but stays in place. Reviews start fresh every Monday.
 
 ## 3. End-of-review summary
 
-Opens in the side panel after the last student is reviewed, or any time from "12 of 36 reviewed".
+Opens in the side panel after the last student is reviewed, or any time from "12 of 36 reviewed" in the summary line. When everyone is reviewed, the main button says **See your summary**.
 
 | Shows | Links to |
 |---|---|
-| What the counselor owes | That task on the student page |
-| Students with nothing booked | Their Sessions panel |
-| Students to remind, one by one | An email draft for that student |
+| You owe: every open to-do, with a tick box | That task on the student page |
+| Nothing booked: students without a next session. Paused students and students in Decisions are left out | Their Sessions panel |
+| To remind: students with something late or due soon | An email draft for that student, one by one |
 
 ## Why a student is flagged
 

@@ -33,9 +33,9 @@ lib/
   todos.ts                what the counselor owes
   reviews.ts              who is reviewed this week, and who is next
   details-to-check.ts     details that disagree or are missing
-  reminder-email.ts       the draft email to a student
+  reminder-email.ts       who to remind, and the draft email
   forms.ts                reads what a form sends
-  sessions.ts             the last and the next session
+  sessions.ts             the last and next session, and who needs one
   dates.ts, count.ts      small text and date helpers
   records-for-tests.ts    small records for the tests
   types.ts                shared types, same names as the database columns
