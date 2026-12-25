@@ -24,7 +24,7 @@ export async function StudentDetails({ params }: StudentDetailsProps) {
         <div className="space-y-5 lg:space-y-6">
           <WhyNow student={student} />
           <TaskPanel student={student} />
-          <SessionPanel sessions={student.sessions} />
+          <SessionPanel studentId={student.id} sessions={student.sessions} />
           <SchoolPanel schools={student.schools} />
         </div>
         <ProfilePanel student={student} />
