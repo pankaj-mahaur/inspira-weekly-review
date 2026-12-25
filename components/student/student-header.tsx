@@ -1,4 +1,4 @@
-import { EmailReminder } from "@/components/student/email-reminder";
+import { EmailReminder } from "@/components/ui/email-reminder";
 import { NextStudentButton } from "@/components/student/next-student-button";
 import { groupColors } from "@/components/ui/group-colors";
 import type { CheckedStudent } from "@/lib/checks";
@@ -25,7 +25,7 @@ export function StudentHeader({ student }: { student: CheckedStudent }) {
         </p>
       </div>
       <div className="flex gap-2 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-10 max-lg:justify-center max-lg:border-t max-lg:border-line max-lg:bg-card max-lg:p-2 lg:gap-3">
-        <EmailReminder studentId={id} href={reminderEmail(student)} />
+        <EmailReminder studentId={id} name={name} href={reminderEmail(student)} />
         <NextStudentButton studentId={id} />
       </div>
     </header>
