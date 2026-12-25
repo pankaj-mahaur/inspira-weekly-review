@@ -5,6 +5,7 @@
   --font-serif: var(--font-lora), Georgia, serif;
   --text-title: 1.75rem;
   --text-title--line-height: 1.25;
+  --radius-card: 10px;
 
   --color-page: #f8f9f9;
   --color-card: #ffffff;
@@ -19,6 +20,7 @@
   --color-attention-ink: #9e2420;
   --color-soon: #ffebd9;
   --color-soon-ink: #7a4100;
+  --color-calm: #eff2f1;
 }
 
 body {

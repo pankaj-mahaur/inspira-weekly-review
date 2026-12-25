@@ -33,7 +33,7 @@ Inspired by inspiraadvantage.com: white cards on a soft grey page, round corners
 | Selected filter | `#D1F0F2` with `#17494D` text |
 | Needs attention | `#FDE1DC` with `#9E2420` text |
 | Check soon | `#FFEBD9` with `#7A4100` text |
-| Nothing flagged | no fill, quiet text |
+| Nothing flagged | quiet text, `#EFF2F1` only behind its heading |
 | Input border | `#7C8583` |
 
 These text pairs pass WCAG AA (4.5:1). Check any new pair. Light theme only.
