@@ -39,9 +39,17 @@ Then open http://localhost:3000. The database, `weekly-review.db`, is created an
 
 Run the tests with `npm test`.
 
-## Built with
+## How it is built
 
 Next.js, TypeScript, Tailwind CSS and SQLite (built into Node).
+
+| Folder | What is in it |
+|---|---|
+| `app/` | The two pages: the dashboard and the student page |
+| `components/` | The panels, grouped by page, and small shared parts |
+| `actions/` | Everything that saves a change |
+| `lib/` | The rules, such as the seven checks in `checks.ts`, with tests next to them |
+| `lib/db/` | The tables, the sample students and all SQL |
 
 ## Docs
 
