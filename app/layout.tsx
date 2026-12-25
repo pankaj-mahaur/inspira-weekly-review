@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // The scroll padding keeps a focused link clear of the bars that stay on top.
     <html
       lang="en"
-      className={`${figtree.variable} ${lora.variable} antialiased lg:scroll-pt-30`}
+      className={`${figtree.variable} ${lora.variable} antialiased scroll-pt-16 lg:scroll-pt-30`}
     >
       <body>{children}</body>
     </html>
