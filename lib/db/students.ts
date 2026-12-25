@@ -27,3 +27,8 @@ export async function saveReviewedOn(id: number, date: string | null) {
   const db = await getDb();
   db.prepare("UPDATE students SET reviewedOn = ? WHERE id = ?").run(date, id);
 }
+
+export async function saveLastReminderOn(id: number, date: string) {
+  const db = await getDb();
+  db.prepare("UPDATE students SET lastReminderOn = ? WHERE id = ?").run(date, id);
+}

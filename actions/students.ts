@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { checkStudents } from "@/lib/checks";
 import { TODAY } from "@/lib/dates";
-import { listStudents, saveReviewedOn } from "@/lib/db/students";
+import { listStudents, saveLastReminderOn, saveReviewedOn } from "@/lib/db/students";
 import { nextToReview } from "@/lib/reviews";
 
 export async function setReviewed(studentId: number, isReviewed: boolean) {
@@ -18,4 +18,9 @@ export async function reviewAndOpenNext(studentId: number) {
 
   const next = nextToReview(checkStudents(await listStudents()));
   redirect(next ? `/students/${next.id}` : "/");
+}
+
+export async function recordReminder(studentId: number) {
+  await saveLastReminderOn(studentId, TODAY);
+  refresh();
 }
