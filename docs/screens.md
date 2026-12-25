@@ -58,7 +58,9 @@ A reviewed row turns paler but stays in place. Reviews start fresh every Monday.
 | 5 | Schools | School · Status · Interview date · Note | An interview date shows in Coming up |
 | 6 | Profile | Details to check first, then education, GPA, MCAT, experience, goals, own words | A detail about a session or school opens it |
 
-**Log a session** opens from the Sessions panel: held or missed, a short note, and follow-ups with a due date and who does them. Each follow-up becomes a task.
+**Log or book a session** opens a form in the Sessions panel: took place or missed, a short note, and follow-ups with a due date and who does them. Each follow-up becomes a task. "Booked for later" asks only what and when. A booked session whose day has come gets its own **Log this session**.
+
+**Add a task** opens a form in the Tasks panel: task, due date and who does it.
 
 ## 3. End-of-review summary
 

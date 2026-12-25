@@ -34,6 +34,7 @@ lib/
   reviews.ts              who is reviewed this week, and who is next
   details-to-check.ts     details that disagree or are missing
   reminder-email.ts       the draft email to a student
+  forms.ts                reads what a form sends
   sessions.ts             the last and the next session
   dates.ts, count.ts      small text and date helpers
   records-for-tests.ts    small records for the tests
