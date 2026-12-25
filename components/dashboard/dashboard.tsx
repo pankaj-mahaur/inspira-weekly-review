@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ComingUpList } from "@/components/dashboard/coming-up-list";
 import { GroupCounts } from "@/components/dashboard/group-counts";
 import { ResultLine } from "@/components/dashboard/result-line";
@@ -9,8 +10,10 @@ import { SummaryLine } from "@/components/dashboard/summary-line";
 import { TodoList } from "@/components/dashboard/todo-list";
 import { ViewButtons } from "@/components/dashboard/view-buttons";
 import { ViewTabs } from "@/components/dashboard/view-tabs";
+import { mainButton } from "@/components/ui/button-styles";
 import { checkStudents } from "@/lib/checks";
 import { listStudents } from "@/lib/db/students";
+import { nextToReview } from "@/lib/reviews";
 import { findTodos } from "@/lib/todos";
 import { comingUp } from "@/lib/upcoming";
 
@@ -22,6 +25,7 @@ export async function Dashboard({ searchParams }: DashboardProps) {
   const query = String(q);
   const students = checkStudents(await listStudents());
   const todos = findTodos(students);
+  const next = nextToReview(students);
   const dates = comingUp(students);
 
   const shown = students.filter(
@@ -40,6 +44,14 @@ export async function Dashboard({ searchParams }: DashboardProps) {
 
   return (
     <>
+      {next && (
+        <Link
+          href={`/students/${next.id}`}
+          className={`${mainButton} absolute top-6 right-10 max-lg:hidden`}
+        >
+          Next: {next.name}
+        </Link>
+      )}
       <SummaryLine students={students} todos={todos} todosTab={panelTabs[0]} />
       <ViewTabs
         tabs={[{ label: "Students", query: filter }, ...panelTabs]}
