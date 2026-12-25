@@ -71,7 +71,10 @@ export function SidePanel({ tabs, children }: SidePanelProps) {
             Close
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-5">
+        <div
+          key={searchParams.get("view")}
+          className="flex-1 overflow-y-auto overscroll-contain px-6 py-5"
+        >
           {children}
         </div>
       </div>
