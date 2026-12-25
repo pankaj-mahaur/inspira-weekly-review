@@ -1,6 +1,6 @@
 # Data
 
-SQLite, 4 tables, 36 fictional students. "Can be empty" fields are how we show real life mess.
+SQLite, 4 tables, 36 fictional students. Columns have the same names in the database and in the code (`lib/types.ts`). An empty value means "not recorded".
 
 ## students
 
@@ -8,35 +8,36 @@ SQLite, 4 tables, 36 fictional students. "Can be empty" fields are how we show r
 |---|---|---|
 | id | 1 | links |
 | name, pronouns, email | Maya R., she/her, maya@example.com | list, header, reminder |
-| home_state | TX | profile |
-| current_status | "Gap year, medical scribe" | profile |
+| homeState | TX | profile |
+| currentStatus | "Gap year, medical scribe" | profile |
 | college, degree, graduation | "UT Austin", "BS Biology", "May 2026" | profile |
-| gpa_student, gpa_official | 3.82, 3.71 | profile, both shown if they differ |
-| mcat_date | 2027-03-06 | list, coming up, check 7 |
-| mcat_student, mcat_official | 514, 511 | profile, both shown if they differ |
-| clinical_hours, research_hours, volunteer_hours | "about 200?" | profile, kept as typed |
-| experience_notes | leadership, awards, jobs | profile |
-| own_words | goals, values, help they want | profile |
+| gpaStudent, gpaOfficial | 3.82, 3.71 | profile, both shown if they differ |
+| mcatDate | 2027-03-06 | list, coming up, check 7 |
+| mcatStudent, mcatOfficial | 514, 511 | profile, both shown if they differ |
+| mcatNote | "507 is from Apr 2023" | profile |
+| clinicalHours, researchHours, volunteerHours | "about 200?" | profile, kept as typed |
+| experienceNotes | leadership, awards, jobs | profile |
+| ownWords | goals, values, help they want | profile |
 | stage | MCAT prep, Writing, Applied, Interviews, Decisions, Paused | list, checks |
-| start_year | 2028 | list, check 6 |
-| goal | MD, DO, MD-PhD | header |
-| applied_before | yes, no or not known | header |
+| startYear | 2028 | list, check 6 |
+| goal | MD, DO, MD or DO, MD-PhD | header |
+| appliedBefore | Yes, No or not known | header |
 | interests | specialties and regions | profile |
-| details_updated_on | 2026-12-03 | profile |
-| last_reminder_on | 2026-12-18 | header |
-| reviewed_on | 2026-12-21 | list, reviewed count |
+| detailsUpdatedOn | 2026-12-03 | profile |
+| lastReminderOn | 2026-12-18 | header |
+| reviewedOn | 2026-12-21 | list, reviewed count |
 
 ## tasks
 
-`id`, `student_id`, `title`, `due_on`, `is_fixed` (an outside deadline that cannot move), `waiting_on` (Student, Me, Letter writer), `note` ("9 of 15 entries"), `done_on`
+`id`, `studentId`, `title`, `dueOn`, `kind` (Task, or Deadline when someone else sets the date and it cannot move), `waitingOn` (Student, Me, Letter writer), `note` ("9 of 15 entries"), `doneOn`
 
 ## sessions
 
-`id`, `student_id`, `starts_at`, `type` (Check-in, Essay review, Mock interview, Planning), `status` (Booked, Held, Missed), `notes`
+`id`, `studentId`, `startsAt`, `type` (Check-in, Essay review, Mock interview, Planning), `status` (Booked, Held, Missed), `notes`
 
 ## schools
 
-`id`, `student_id`, `name`, `status` (Planned, Applied, Interview, Waitlisted, Accepted, Not accepted), `interview_on`, `note`
+`id`, `studentId`, `name`, `status` (Planned, Applied, Interview, Waitlisted, Accepted, Not accepted), `interviewOn`, `note`
 
 ## Messy records we will include
 
@@ -45,7 +46,7 @@ SQLite, 4 tables, 36 fictional students. "Can be empty" fields are how we show r
 | Two GPAs or MCAT scores differ | "Student said 514. Official report 511. Check with student." |
 | MCAT taken, no score | "Taken Sep 11. No score recorded." |
 | No MCAT date | "No MCAT date recorded" + Add |
-| Old MCAT | "Taken Apr 2023. Some schools may not accept it." |
+| Old MCAT | "507 is from Apr 2023. Some schools may not accept it." |
 | Free-text hours | "about 200?" shown as typed |
 | Zero is not the same as unknown | "0" or "Not recorded" |
 | Applied before is unknown | "Not known. Ask student." |
