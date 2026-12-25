@@ -1,5 +1,8 @@
+import { addTask } from "@/actions/tasks";
+import { FormDisclosure } from "@/components/student/form-disclosure";
 import { Panel } from "@/components/student/panel";
 import { PanelRow } from "@/components/student/panel-row";
+import { TaskFields } from "@/components/student/task-fields";
 import { DueDate } from "@/components/ui/due-date";
 import { TaskCheckbox } from "@/components/ui/task-checkbox";
 import type { CheckedStudent } from "@/lib/checks";
@@ -42,6 +45,9 @@ export function TaskPanel({ student }: { student: CheckedStudent }) {
           </PanelRow>
         ))}
       </ul>
+      <FormDisclosure label="Add a task" action={addTask.bind(null, student.id)}>
+        <TaskFields label="Task" isRequired />
+      </FormDisclosure>
     </Panel>
   );
 }
