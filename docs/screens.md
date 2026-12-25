@@ -51,12 +51,12 @@ A reviewed row turns paler but stays in place. Reviews start fresh every Monday.
 
 | # | Panel | Rows and columns | Links to |
 |---|---|---|---|
-| 1 | Header | Name, pronouns, goal, start year, stage. Buttons: **Email reminder**, **Reviewed, next student** | Next student not yet reviewed |
+| 1 | Header | Name, group, pronouns, goal, start year, stage. Buttons: **Email reminder**, **Reviewed, next student** | Next student not yet reviewed |
 | 2 | Why now | Every reason, most important first | The task, session, school or detail that caused it |
 | 3 | Tasks | Done · Task · Due · Waiting on · Note | A done task clears its reason, here and on home |
 | 4 | Sessions | Date · Type · Result · Notes, plus the next session | A follow-up from a session becomes a task |
 | 5 | Schools | School · Status · Interview date · Note | An interview date shows in Coming up |
-| 6 | Profile | Details to check first, then education, GPA, MCAT, experience, goals, own words | Every missing value opens "Edit details" |
+| 6 | Profile | Details to check first, then education, GPA, MCAT, experience, goals, own words | A detail about a session or school opens it |
 
 **Log a session** opens from the Sessions panel: held or missed, a short note, and follow-ups with a due date and who does them. Each follow-up becomes a task.
 

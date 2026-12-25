@@ -17,10 +17,8 @@ export async function listStudents(): Promise<StudentRecord[]> {
 }
 
 export async function getStudent(id: number) {
-  const db = await getDb();
-  return db.prepare("SELECT * FROM students WHERE id = ?").get(id) as
-    | Student
-    | undefined;
+  const students = await listStudents();
+  return students.find((student) => student.id === id);
 }
 
 export async function saveReviewedOn(id: number, date: string | null) {

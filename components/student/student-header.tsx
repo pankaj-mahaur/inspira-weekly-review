@@ -1,19 +1,33 @@
-import { notFound } from "next/navigation";
-import { getStudent } from "@/lib/db/students";
+import { EmailReminder } from "@/components/student/email-reminder";
+import { NextStudentButton } from "@/components/student/next-student-button";
+import { groupColors } from "@/components/ui/group-colors";
+import type { CheckedStudent } from "@/lib/checks";
+import { reminderEmail } from "@/lib/reminder-email";
+import { isReviewed } from "@/lib/reviews";
 
-type StudentHeaderProps = Pick<PageProps<"/students/[id]">, "params">;
-
-export async function StudentHeader({ params }: StudentHeaderProps) {
-  const { id } = await params;
-  const student = await getStudent(Number(id));
-  if (!student) notFound();
+export function StudentHeader({ student }: { student: CheckedStudent }) {
+  const { id, name, pronouns, stage, goal, startYear, group } = student;
 
   return (
-    <header>
-      <h1 className="font-serif text-title font-semibold">{student.name}</h1>
-      <p className="text-quiet">
-        {student.stage} · starts {student.startYear}
-      </p>
+    <header className="py-3 lg:sticky lg:-mx-2 lg:px-2 lg:top-0 lg:z-10 lg:flex lg:items-center lg:justify-between lg:bg-page">
+      <div>
+        <div className="flex flex-wrap items-center gap-x-3">
+          <h1 className="font-serif text-title font-semibold">{name}</h1>
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-sm font-semibold ${groupColors[group].text} ${groupColors[group].fill}`}
+          >
+            {group}
+          </span>
+        </div>
+        <p className="text-quiet">
+          {pronouns} · {stage} · {goal}, starts {startYear}
+          {isReviewed(student) && " · Reviewed this week"}
+        </p>
+      </div>
+      <div className="flex gap-2 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-10 max-lg:justify-center max-lg:border-t max-lg:border-line max-lg:bg-card max-lg:p-2 lg:gap-3">
+        <EmailReminder studentId={id} href={reminderEmail(student)} />
+        <NextStudentButton studentId={id} />
+      </div>
     </header>
   );
 }

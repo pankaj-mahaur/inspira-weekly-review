@@ -1,13 +1,17 @@
 import { Suspense } from "react";
-import { StudentHeader } from "@/components/student/student-header";
+import { StudentDetails } from "@/components/student/student-details";
 import { TextLink } from "@/components/ui/text-link";
 
-export default function StudentPage({ params }: PageProps<"/students/[id]">) {
+type StudentPageProps = PageProps<"/students/[id]">;
+
+export default function StudentPage({ params }: StudentPageProps) {
   return (
-    <main className="mx-auto max-w-360 space-y-4 px-4 pt-5 pb-16 lg:px-10">
-      <TextLink href="/">All students</TextLink>
+    <main className="mx-auto max-w-360 px-4 pt-3 pb-28 lg:px-10 lg:pb-16">
+      <TextLink href="/" className="inline-flex min-h-11 items-center">
+        All students
+      </TextLink>
       <Suspense fallback={<p className="text-quiet">Loading student...</p>}>
-        <StudentHeader params={params} />
+        <StudentDetails params={params} />
       </Suspense>
     </main>
   );
