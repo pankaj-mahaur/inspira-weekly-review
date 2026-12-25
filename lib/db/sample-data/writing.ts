@@ -223,7 +223,7 @@ export const writingStudents: SampleStudent[] = [
     lastReminderOn: null,
     reviewedOn: null,
     tasks: [
-      { title: "Review school list", kind: "Task", dueOn: "2027-01-05", waitingOn: "Me", note: "He sent 24 schools", doneOn: null },
+      { title: "Review school list", kind: "Task", dueOn: "2027-01-05", waitingOn: "Me", note: "He sent 24 schools, 3 added here so far", doneOn: null },
       { title: "Activities list", kind: "Task", dueOn: "2027-01-18", waitingOn: "Student", note: "4 of 15 entries", doneOn: null },
     ],
     sessions: [
