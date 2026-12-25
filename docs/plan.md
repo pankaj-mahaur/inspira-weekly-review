@@ -22,7 +22,7 @@ Each step is made of small commits.
 - [x] 8. To-dos and coming up: side panel, and tabs on a phone
 - [x] 9. Student page, reviewed, tick a task, email reminder
 - [x] 10. Log a session, with follow-ups that become tasks, and add a task
-- [ ] 11. End-of-review summary
+- [x] 11. End-of-review summary
 - [ ] 12. Put it online, finish the README, do one timed 20 minute review
 - [ ] 13. Only if there is time: AI suggests tasks from a session note, the counselor approves each one
 
