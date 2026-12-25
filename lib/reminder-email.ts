@@ -1,9 +1,10 @@
 import type { StudentRecord } from "@/lib/types";
 import { daysFromToday, distance, howLate, shortDate } from "./dates.ts";
-import { nextSession } from "./sessions.ts";
+import { needsSession } from "./sessions.ts";
 
 /** A link that opens a ready draft in the counselor's own email app. */
-export function reminderEmail({ name, email, stage, tasks, sessions }: StudentRecord) {
+export function reminderEmail(student: StudentRecord) {
+  const { name, email, tasks } = student;
   const firstName = name.split(" ").slice(0, -1).join(" ");
   const open = tasks.filter(({ waitingOn, doneOn }) => waitingOn !== "Me" && !doneOn);
 
@@ -14,7 +15,7 @@ export function reminderEmail({ name, email, stage, tasks, sessions }: StudentRe
   } else {
     lines.push("Just checking in. Nothing is due from you right now.");
   }
-  if (stage !== "Paused" && stage !== "Decisions" && !nextSession(sessions)) {
+  if (needsSession(student)) {
     lines.push("", "We have no session booked yet. Which day suits you?");
   }
   lines.push("", "Reply to this email if anything is unclear.");

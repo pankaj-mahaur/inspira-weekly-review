@@ -10,7 +10,7 @@ import {
   shortDate,
   TODAY,
 } from "./dates.ts";
-import { lastSession, nextSession } from "./sessions.ts";
+import { lastSession, needsSession } from "./sessions.ts";
 
 export const groups = ["Needs attention", "Check soon", "Nothing flagged"] as const;
 
@@ -84,11 +84,11 @@ function checkMockInterview({ schools, sessions }: StudentRecord): Reason[] {
   });
 }
 
-function checkLastSession({ stage, sessions }: StudentRecord): Reason[] {
-  if (stage === "Decisions" || nextSession(sessions)) return [];
+function checkLastSession(student: StudentRecord): Reason[] {
+  if (!needsSession(student)) return [];
 
   const nextStep = "book a session";
-  const last = lastSession(sessions);
+  const last = lastSession(student.sessions);
   if (!last) {
     const text = "No sessions yet, nothing booked";
     return [{ group: "Check soon", text, nextStep, date: null, anchor: "sessions" }];

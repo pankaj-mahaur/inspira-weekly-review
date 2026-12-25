@@ -1,4 +1,4 @@
-import type { Session } from "@/lib/types";
+import type { Session, StudentRecord } from "@/lib/types";
 import { daysFromToday } from "./dates.ts";
 
 const byStart = (a: Session, b: Session) => a.startsAt.localeCompare(b.startsAt);
@@ -20,4 +20,9 @@ export function nextSession(sessions: Session[]) {
     )
     .sort(byStart)
     .at(0);
+}
+
+/** Paused students and students waiting on decisions do not need one. */
+export function needsSession({ stage, sessions }: StudentRecord) {
+  return stage !== "Paused" && stage !== "Decisions" && !nextSession(sessions);
 }
