@@ -1,7 +1,5 @@
-import { ItemCard } from "@/components/dashboard/item-card";
 import { ItemSection } from "@/components/dashboard/item-section";
-import { DueDate } from "@/components/ui/due-date";
-import { TaskCheckbox } from "@/components/ui/task-checkbox";
+import { TodoCard } from "@/components/dashboard/todo-card";
 import { daysFromToday } from "@/lib/dates";
 import { isLate, type Todo } from "@/lib/todos";
 
@@ -18,26 +16,7 @@ export function TodoList({ todos }: { todos: Todo[] }) {
   return sections.map(({ title, items }) => (
     <ItemSection key={title} title={title} note={items.filter(({ doneOn }) => !doneOn).length}>
       {items.map((todo) => (
-        <ItemCard
-          key={todo.id}
-          href={`/students/${todo.student.id}#task-${todo.id}`}
-          before={
-            <TaskCheckbox id={todo.id} title={todo.title} isDone={todo.doneOn !== null} />
-          }
-        >
-          <span>
-            <span
-              className={`block text-base ${todo.doneOn ? "text-quiet line-through" : "font-semibold"}`}
-            >
-              {todo.title}
-            </span>
-            <span className="block text-quiet">
-              {todo.student.name}
-              {todo.note && ` · ${todo.note}`}
-            </span>
-            <DueDate task={todo} student={todo.student} />
-          </span>
-        </ItemCard>
+        <TodoCard key={todo.id} todo={todo} />
       ))}
     </ItemSection>
   ));
