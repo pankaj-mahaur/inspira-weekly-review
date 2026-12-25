@@ -63,22 +63,22 @@ function checkTasks({ tasks }: StudentRecord): Reason[] {
 }
 
 function checkMockInterview({ schools, sessions }: StudentRecord): Reason[] {
-  const hasMock = sessions.some(
+  const mocks = sessions.filter(
     (session) => session.type === "Mock interview" && session.status !== "Missed",
   );
-  if (hasMock) return [];
 
-  return schools.flatMap((school): Reason[] => {
-    if (!school.interviewOn) return [];
-    const days = daysFromToday(school.interviewOn);
-    if (days < 0 || days > 14) return [];
+  return schools.flatMap(({ id, name, interviewOn }): Reason[] => {
+    if (!interviewOn) return [];
+    const days = daysFromToday(interviewOn);
+    const hasMock = mocks.some(({ startsAt }) => startsAt < interviewOn);
+    if (days < 0 || days > 14 || hasMock) return [];
     return [
       {
         group: "Needs attention",
-        text: `Interview at ${school.name} ${distance(school.interviewOn)}, no mock interview`,
+        text: `Interview at ${name} ${distance(interviewOn)}, no mock interview`,
         nextStep: "book a mock interview",
-        date: school.interviewOn,
-        anchor: `school-${school.id}`,
+        date: interviewOn,
+        anchor: `school-${id}`,
       },
     ];
   });

@@ -79,7 +79,7 @@ Plain date checks. No score and no AI. Needs attention comes first, then the ear
 | 1 | Fixed deadline within 14 days, or passed | Needs attention | "Deposit due in 6 days (Dec 31)" |
 | 2 | Student or letter writer is late | 7+ days: Needs attention, less: Check soon | "Personal statement 9 days late (due Dec 16)" |
 | 3 | Counselor is late | Needs attention | "You owe: Feedback on update letter, 2 days late" |
-| 4 | Interview within 14 days, no mock interview | Needs attention | "Interview at Creighton in 12 days, no mock interview" |
+| 4 | Interview within 14 days, no mock interview before it | Needs attention | "Interview at Creighton in 12 days, no mock interview" |
 | 5 | Missed last session, or not met for 21 days, and nothing booked | Missed: Needs attention, else: Check soon | "Last met 35 days ago, nothing booked" |
 | 6 | Applied, no interviews recorded since Nov 1 | Check soon | "No interviews recorded from 14 schools" |
 | 7 | MCAT prep with no test date, or a test within 28 days | Check soon | "MCAT in 21 days. Last day to change it: Jan 5" |

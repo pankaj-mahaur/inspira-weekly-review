@@ -84,6 +84,12 @@ test("4. a mock interview clears it, unless it was missed", () => {
   assert.equal(withMock("Missed").length, 1);
 });
 
+test("4. a mock after the interview does not help", () => {
+  const schools = [school({ status: "Interview", interviewOn: "2027-01-06" })];
+  const mock = session({ type: "Mock interview", startsAt: "2027-01-20 10:00", status: "Booked" });
+  assert.equal(reasonsFor({ schools, sessions: [mock] }).length, 1);
+});
+
 test("5. no contact is flagged only when nothing is booked", () => {
   const held = session({ startsAt: "2026-12-04 10:00" });
   const missed = session({ startsAt: "2026-12-17 16:00", status: "Missed" });
