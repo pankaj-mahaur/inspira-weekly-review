@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { nextDate } from "./next-date.ts";
+import { nextDate } from "./upcoming.ts";
 import { school, student, task } from "./records-for-tests.ts";
 
 // Today is always Dec 25, 2026.

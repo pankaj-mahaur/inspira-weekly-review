@@ -3,7 +3,7 @@ import { groupColors } from "@/components/dashboard/group-colors";
 import { TextLink } from "@/components/ui/text-link";
 import type { CheckedStudent } from "@/lib/checks";
 import { distance, shortDate } from "@/lib/dates";
-import { nextDate } from "@/lib/next-date";
+import { nextDate } from "@/lib/upcoming";
 import { lastSession, nextSession } from "@/lib/sessions";
 import { whereTheyStand } from "@/lib/where-they-stand";
 
