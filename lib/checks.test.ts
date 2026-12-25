@@ -1,86 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { School, Session, StudentRecord, Task } from "@/lib/types";
+import type { Session, StudentRecord, Task } from "@/lib/types";
 import { checkStudents, findReasons } from "./checks.ts";
+import { bookedSession, school, session, student, task } from "./records-for-tests.ts";
 
 // Today is always Dec 25, 2026.
-
-const nextSession: Session = {
-  id: 1,
-  studentId: 1,
-  startsAt: "2026-12-29 14:00",
-  type: "Check-in",
-  status: "Booked",
-  notes: null,
-};
-
-/** A student with nothing to flag. Each test changes only what it is about. */
-function student(changes: Partial<StudentRecord> = {}): StudentRecord {
-  return {
-    id: 1,
-    name: "Test Student",
-    pronouns: "they/them",
-    email: "test@example.com",
-    homeState: "Ohio",
-    currentStatus: "Senior",
-    college: "Test College",
-    degree: "Biology",
-    graduation: null,
-    gpaStudent: null,
-    gpaOfficial: null,
-    mcatDate: null,
-    mcatStudent: null,
-    mcatOfficial: null,
-    mcatNote: null,
-    clinicalHours: null,
-    researchHours: null,
-    volunteerHours: null,
-    experienceNotes: null,
-    ownWords: null,
-    stage: "Writing",
-    startYear: 2028,
-    goal: "MD",
-    appliedBefore: null,
-    interests: "",
-    detailsUpdatedOn: "2026-12-01",
-    lastReminderOn: null,
-    reviewedOn: null,
-    tasks: [],
-    sessions: [nextSession],
-    schools: [],
-    ...changes,
-  };
-}
-
-function task(changes: Partial<Task>): Task {
-  return {
-    id: 7,
-    studentId: 1,
-    title: "Essay",
-    kind: "Task",
-    dueOn: null,
-    waitingOn: "Student",
-    note: null,
-    doneOn: null,
-    ...changes,
-  };
-}
-
-function session(changes: Partial<Session>): Session {
-  return { ...nextSession, id: 5, status: "Held", ...changes };
-}
-
-function school(changes: Partial<School>): School {
-  return {
-    id: 3,
-    studentId: 1,
-    name: "Creighton",
-    status: "Applied",
-    interviewOn: null,
-    note: null,
-    ...changes,
-  };
-}
 
 /** The reasons as "group: text", which is what the counselor reads. */
 const reasonsFor = (changes: Partial<StudentRecord>) =>
@@ -152,7 +76,7 @@ test("4. a mock interview clears it, unless it was missed", () => {
   const schools = [school({ status: "Interview", interviewOn: "2027-01-06" })];
   const withMock = (status: Session["status"]) => {
     const mock = session({ type: "Mock interview", status });
-    return reasonsFor({ schools, sessions: [nextSession, mock] });
+    return reasonsFor({ schools, sessions: [bookedSession, mock] });
   };
 
   assert.deepEqual(withMock("Held"), []);
@@ -177,7 +101,7 @@ test("5. no contact is flagged only when nothing is booked", () => {
     reasonsFor({ sessions: [session({ startsAt: "2026-12-05 10:00" })] }),
     [],
   );
-  assert.deepEqual(reasonsFor({ sessions: [missed, nextSession] }), []);
+  assert.deepEqual(reasonsFor({ sessions: [missed, bookedSession] }), []);
   assert.deepEqual(reasonsFor({ sessions: [], stage: "Decisions" }), []);
 });
 
