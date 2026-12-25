@@ -17,26 +17,52 @@ export function distance(date: string) {
   return days > 0 ? `in ${count(days, "day")}` : `${count(-days, "day")} ago`;
 }
 
+/** "9 days late (due Dec 16)" */
+export function howLate(dueOn: string) {
+  return `${count(-daysFromToday(dueOn), "day")} late (due ${shortDate(dueOn)})`;
+}
+
 export function addDays(date: string, days: number) {
   return new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10);
 }
 
-/** "2026-12-16" becomes "Dec 16". */
-export function shortDate(date: string) {
+/** The earliest date first, and no date last. */
+export function compareDates(a: string | null, b: string | null) {
+  return (a ?? "9999").localeCompare(b ?? "9999");
+}
+
+function format(date: string, options: Intl.DateTimeFormatOptions) {
   return new Date(date.slice(0, 10)).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
+    ...options,
     timeZone: "UTC",
   });
 }
 
-/** "2026-12-25" becomes "Friday, Dec 25, 2026". */
+/** "Dec 16" */
+export function shortDate(date: string) {
+  return format(date, { month: "short", day: "numeric" });
+}
+
+/** "Wednesday, Dec 16" */
+export function dayDate(date: string) {
+  return format(date, { weekday: "long", month: "short", day: "numeric" });
+}
+
+/** "Wednesday, Dec 16, 2026" */
 export function longDate(date: string) {
-  return new Date(date).toLocaleDateString("en-US", {
+  return format(date, {
     weekday: "long",
     month: "short",
     day: "numeric",
     year: "numeric",
+  });
+}
+
+/** "2026-12-16 17:30" becomes "5:30 PM". */
+export function timeOfDay(startsAt: string) {
+  return new Date(`${startsAt.replace(" ", "T")}Z`).toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
     timeZone: "UTC",
   });
 }

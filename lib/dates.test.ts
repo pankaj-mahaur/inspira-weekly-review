@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, daysFromToday, distance, shortDate } from "./dates.ts";
+import { addDays, daysFromToday, distance, shortDate, timeOfDay } from "./dates.ts";
 
 // Today is always Dec 25, 2026.
 
@@ -28,4 +28,10 @@ test("adds and removes days across a new year", () => {
 test("shows a short date", () => {
   assert.equal(shortDate("2026-12-16"), "Dec 16");
   assert.equal(shortDate("2026-12-17 16:00"), "Dec 17");
+});
+
+test("shows the time of a session", () => {
+  // \s, because the space before PM is a special narrow one.
+  assert.match(timeOfDay("2026-12-29 17:30"), /^5:30\sPM$/);
+  assert.match(timeOfDay("2026-12-29 12:00"), /^12:00\sPM$/);
 });
