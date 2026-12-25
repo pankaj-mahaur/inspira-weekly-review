@@ -16,10 +16,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Commits
+## Project rules
 
-- One commit does one specific thing. If the message needs "and", split it.
-- Work step by step: finish a small step, check it, commit it, then start the next.
-- The message is one short, plain sentence that says what changed, such as "Add the students table".
-- Commit only what the project needs: code, tests, the design skill and the docs. Drafts, prototypes, screenshots, logs, databases and keys stay out.
-- Add files by name, never `git add .`.
+Code structure, code quality and commit rules are in `CLAUDE.md`.
