@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, daysFromToday, shortDate } from "./dates.ts";
+import { addDays, daysFromToday, distance, shortDate } from "./dates.ts";
 
 // Today is always Dec 25, 2026.
 
@@ -12,6 +12,12 @@ test("counts days from today, before and after", () => {
 
 test("ignores the time of a session", () => {
   assert.equal(daysFromToday("2026-12-24 23:30"), -1);
+});
+
+test("says how far away a date is", () => {
+  assert.equal(distance("2026-12-25"), "today");
+  assert.equal(distance("2026-12-26"), "in 1 day");
+  assert.equal(distance("2026-12-22"), "3 days ago");
 });
 
 test("adds and removes days across a new year", () => {
