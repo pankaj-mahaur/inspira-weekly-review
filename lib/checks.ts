@@ -1,7 +1,15 @@
 import type { StudentRecord } from "@/lib/types";
 // Node runs the tests without a build step, so these imports need the real file name.
 import { count } from "./count.ts";
-import { addDays, daysFromToday, distance, shortDate, TODAY } from "./dates.ts";
+import {
+  addDays,
+  compareDates,
+  daysFromToday,
+  distance,
+  howLate,
+  shortDate,
+  TODAY,
+} from "./dates.ts";
 import { lastSession, nextSession } from "./sessions.ts";
 
 export const groups = ["Needs attention", "Check soon", "Nothing flagged"] as const;
@@ -43,15 +51,14 @@ function checkTasks({ tasks }: StudentRecord): Reason[] {
     }
 
     if (days >= 0) return [];
-    const late = count(-days, "day");
 
     if (task.waitingOn === "Me") {
-      const text = `You owe: ${task.title}, ${late} late`;
+      const text = `You owe: ${task.title}, ${count(-days, "day")} late`;
       return [{ group: "Needs attention", text, ...source }];
     }
 
     const group = days <= -7 ? "Needs attention" : "Check soon";
-    return [{ group, text: `${task.title} ${late} late (due ${due})`, ...source }];
+    return [{ group, text: `${task.title} ${howLate(task.dueOn)}`, ...source }];
   });
 }
 
@@ -127,10 +134,9 @@ function checkMcat({ stage, mcatDate }: StudentRecord): Reason[] {
   return [{ group: "Check soon", text, nextStep, date: mcatDate, anchor: "profile" }];
 }
 
-/** "Needs attention" first, then the earliest date. No date goes last. */
 function byUrgency(a: Reason, b: Reason) {
   if (a.group !== b.group) return a.group === "Needs attention" ? -1 : 1;
-  return (a.date ?? "9999").localeCompare(b.date ?? "9999");
+  return compareDates(a.date, b.date);
 }
 
 export function findReasons(student: StudentRecord) {
