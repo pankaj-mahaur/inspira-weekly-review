@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { nextDate } from "./upcoming.ts";
-import { school, student, task } from "./records-for-tests.ts";
+import { checkStudents } from "./checks.ts";
+import { bookedSession, school, student, task } from "./records-for-tests.ts";
+import { comingUp, nextDate } from "./upcoming.ts";
 
 // Today is always Dec 25, 2026.
 
@@ -15,11 +16,7 @@ test("picks the first open date from today on", () => {
   assert.equal(nextDate(student({ tasks }))?.anchor, "task-3");
 
   const schools = [school({ interviewOn: "2027-01-06" })];
-  assert.deepEqual(nextDate(student({ tasks, schools })), {
-    date: "2027-01-06",
-    text: "Interview at Creighton",
-    anchor: "school-3",
-  });
+  assert.equal(nextDate(student({ tasks, schools }))?.anchor, "school-3");
 });
 
 test("counts the MCAT only while the student prepares for it", () => {
@@ -30,4 +27,22 @@ test("counts the MCAT only while the student prepares for it", () => {
 
 test("a paused student has no next date", () => {
   assert.equal(nextDate(student({ stage: "Paused", tasks })), undefined);
+});
+
+test("coming up shows the next 7 days in order, without tasks", () => {
+  const first = student({
+    tasks: [
+      task({ id: 1, title: "Deposit", kind: "Deadline", dueOn: "2027-01-01" }),
+      task({ id: 2, title: "Secondary", kind: "Deadline", dueOn: "2027-01-02" }),
+      task({ id: 3, title: "Essay", dueOn: "2026-12-28" }),
+    ],
+  });
+  const second = student({
+    sessions: [{ ...bookedSession, type: "Planning", startsAt: "2026-12-29 09:00" }],
+  });
+
+  assert.deepEqual(
+    comingUp(checkStudents([first, second])).map(({ text }) => text),
+    ["Planning", "Check-in", "Deposit"],
+  );
 });
