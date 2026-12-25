@@ -28,7 +28,11 @@ actions/                  Server Actions, one file per subject
 lib/
   db/                     connection, tables, sample data and all SQL
   checks.ts               the seven checks, plain functions
-  dates.ts                date helpers
+  where-they-stand.ts     one short line about a student's progress
+  next-date.ts            the next task, interview or MCAT
+  sessions.ts             the last and the next session
+  dates.ts, count.ts      small text and date helpers
+  records-for-tests.ts    small records for the tests
   types.ts                shared types, same names as the database columns
 docs/                     brief, research, screens, data, plan
 ```
