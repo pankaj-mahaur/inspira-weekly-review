@@ -1,5 +1,5 @@
 import { FilterLink } from "@/components/dashboard/filter-link";
-import { groupColors } from "@/components/dashboard/group-colors";
+import { groupColors } from "@/components/ui/group-colors";
 import { type CheckedStudent, type Group, groups } from "@/lib/checks";
 
 const hints: Record<Group, string> = {

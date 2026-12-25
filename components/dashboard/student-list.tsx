@@ -1,4 +1,4 @@
-import { groupColors } from "@/components/dashboard/group-colors";
+import { groupColors } from "@/components/ui/group-colors";
 import { StudentRow, studentColumns } from "@/components/dashboard/student-row";
 import { type CheckedStudent, groups } from "@/lib/checks";
 

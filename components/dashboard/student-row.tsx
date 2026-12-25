@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { groupColors } from "@/components/dashboard/group-colors";
+import { groupColors } from "@/components/ui/group-colors";
 import { TextLink } from "@/components/ui/text-link";
 import type { CheckedStudent } from "@/lib/checks";
 import { distance, shortDate } from "@/lib/dates";

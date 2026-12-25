@@ -1,4 +1,4 @@
-import { groupColors } from "@/components/dashboard/group-colors";
+import { groupColors } from "@/components/ui/group-colors";
 import { ItemLink } from "@/components/dashboard/item-link";
 import { ItemSection } from "@/components/dashboard/item-section";
 import { dayDate, distance, timeOfDay } from "@/lib/dates";
