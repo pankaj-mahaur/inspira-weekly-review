@@ -1,4 +1,11 @@
 import { getDb } from "@/lib/db/connection";
+import { insert } from "@/lib/db/insert";
+import type { NewTask } from "@/lib/forms";
+
+export async function addTasks(studentId: number, tasks: NewTask[]) {
+  const db = await getDb();
+  return tasks.map((task) => insert(db, "tasks", { studentId, kind: "Task", ...task }));
+}
 
 export async function saveDoneOn(id: number, date: string | null) {
   const db = await getDb();
