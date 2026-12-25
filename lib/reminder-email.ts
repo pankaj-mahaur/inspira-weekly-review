@@ -1,4 +1,6 @@
-import type { StudentRecord } from "@/lib/types";
+import type { CheckedStudent } from "@/lib/checks";
+import type { Student, StudentRecord } from "@/lib/types";
+import { emailStep } from "./checks.ts";
 import { daysFromToday, distance, howLate, shortDate } from "./dates.ts";
 import { needsSession } from "./sessions.ts";
 
@@ -29,4 +31,15 @@ function dueText(dueOn: string | null) {
   return daysFromToday(dueOn) < 0
     ? `, ${howLate(dueOn)}`
     : `, due ${shortDate(dueOn)}, ${distance(dueOn)}`;
+}
+
+/** The first reason that an email to the student can solve. */
+export function reasonToRemind({ reasons }: CheckedStudent) {
+  return reasons.find(({ nextStep }) => nextStep === emailStep);
+}
+
+export function lastReminder({ lastReminderOn }: Student) {
+  return lastReminderOn
+    ? `Last reminder ${shortDate(lastReminderOn)}, ${distance(lastReminderOn)}`
+    : "No reminder recorded";
 }

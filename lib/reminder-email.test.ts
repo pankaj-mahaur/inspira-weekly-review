@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import type { Task } from "@/lib/types";
+import { checkStudents } from "./checks.ts";
 import { bookedSession, student, task } from "./records-for-tests.ts";
-import { reminderEmail } from "./reminder-email.ts";
+import { reasonToRemind, reminderEmail } from "./reminder-email.ts";
 
 // Today is always Dec 25, 2026.
 
@@ -38,4 +40,19 @@ test("checks in when nothing is open", () => {
   const link = decodeURIComponent(reminderEmail(student({ sessions: [bookedSession] })));
   assert.ok(link.includes("subject=Checking in"));
   assert.ok(link.includes("Nothing is due from you right now."));
+});
+
+test("reminds about late tasks and close deadlines, not what the counselor owes", () => {
+  const reasonFor = (changes: Partial<Task>) => {
+    const [checked] = checkStudents([student({ tasks: [task(changes)] })]);
+    return reasonToRemind(checked)?.text;
+  };
+
+  assert.equal(reasonFor({ dueOn: "2026-12-16" }), "Essay 9 days late (due Dec 16)");
+  assert.equal(
+    reasonFor({ kind: "Deadline", dueOn: "2026-12-31" }),
+    "Essay due in 6 days (Dec 31)",
+  );
+  assert.equal(reasonFor({ dueOn: "2026-12-31" }), undefined);
+  assert.equal(reasonFor({ dueOn: "2026-12-16", waitingOn: "Me" }), undefined);
 });

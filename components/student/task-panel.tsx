@@ -6,16 +6,13 @@ import { TaskFields } from "@/components/student/task-fields";
 import { DueDate } from "@/components/ui/due-date";
 import { TaskCheckbox } from "@/components/ui/task-checkbox";
 import type { CheckedStudent } from "@/lib/checks";
-import { distance, shortDate } from "@/lib/dates";
+import { lastReminder } from "@/lib/reminder-email";
 
 export function TaskPanel({ student }: { student: CheckedStudent }) {
-  const { tasks, lastReminderOn } = student;
-  const note = lastReminderOn
-    ? `Last reminder ${shortDate(lastReminderOn)}, ${distance(lastReminderOn)}`
-    : "No reminder recorded";
+  const { tasks } = student;
 
   return (
-    <Panel id="tasks" title="Tasks" note={note}>
+    <Panel id="tasks" title="Tasks" note={lastReminder(student)}>
       {tasks.length === 0 && <p>No tasks recorded.</p>}
       <ul>
         {tasks.map((task) => (

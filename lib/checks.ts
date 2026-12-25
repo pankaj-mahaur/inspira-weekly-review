@@ -14,6 +14,8 @@ import { lastSession, needsSession } from "./sessions.ts";
 
 export const groups = ["Needs attention", "Check soon", "Nothing flagged"] as const;
 
+export const emailStep = "email a reminder";
+
 export type Group = (typeof groups)[number];
 
 export type Reason = {
@@ -36,7 +38,7 @@ function checkTasks({ tasks }: StudentRecord): Reason[] {
     const due = shortDate(task.dueOn);
     const source = {
       nextStep:
-        task.waitingOn === "Me" ? "send it, then tick it off" : "email a reminder",
+        task.waitingOn === "Me" ? "send it, then tick it off" : emailStep,
       date: task.dueOn,
       anchor: `task-${task.id}`,
     };
