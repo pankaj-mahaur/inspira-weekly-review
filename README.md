@@ -13,6 +13,8 @@ npm install
 npm run dev
 ```
 
+Run the tests with `npm test`.
+
 ## Built with
 
 Next.js, TypeScript, Tailwind CSS and SQLite (built into Node).

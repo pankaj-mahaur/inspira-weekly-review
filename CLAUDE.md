@@ -37,7 +37,7 @@ docs/                     brief, research, screens, data, plan
 - SQL lives only in `lib/db`. The checks know nothing about the database or React.
 - One component per file. Split a file when it does two jobs.
 - File names in kebab-case (`student-list.tsx`), components in PascalCase, functions named after what they do (`getStudent`, `markReviewed`).
-- Import with `@/`. No `index.ts` files that only re-export.
+- Import with `@/`. Only code that the tests run imports its neighbour as `./dates.ts`, because Node cannot read `@/`. No `index.ts` files that only re-export.
 
 ## Code quality
 
@@ -61,7 +61,7 @@ docs/                     brief, research, screens, data, plan
 ## Before every commit
 
 - [ ] `npm run lint`, `npx tsc --noEmit` and `npm run build` pass with no new warnings
-- [ ] Tests pass, once there are any
+- [ ] `npm test` passes
 - [ ] A screen change was tried in the browser, on desktop and at 390px wide
 - [ ] The diff has nothing unused and nothing unrelated
 
