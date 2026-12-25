@@ -15,6 +15,7 @@ export function StudentList({ students }: { students: CheckedStudent[] }) {
         <span>Why now</span>
         <span>Next date</span>
         <span>Sessions</span>
+        <span />
       </div>
       {groups.map((group) => {
         const inGroup = students.filter((student) => student.group === group);

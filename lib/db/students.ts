@@ -22,3 +22,8 @@ export async function getStudent(id: number) {
     | Student
     | undefined;
 }
+
+export async function saveReviewedOn(id: number, date: string | null) {
+  const db = await getDb();
+  db.prepare("UPDATE students SET reviewedOn = ? WHERE id = ?").run(date, id);
+}

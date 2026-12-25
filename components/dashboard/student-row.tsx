@@ -1,15 +1,17 @@
 import Link from "next/link";
+import { ReviewButton } from "@/components/dashboard/review-button";
 import { groupColors } from "@/components/ui/group-colors";
 import { TextLink } from "@/components/ui/text-link";
 import type { CheckedStudent } from "@/lib/checks";
 import { distance, shortDate } from "@/lib/dates";
 import { nextDate } from "@/lib/upcoming";
+import { isReviewed } from "@/lib/reviews";
 import { lastSession, nextSession } from "@/lib/sessions";
 import { whereTheyStand } from "@/lib/where-they-stand";
 
 /** The column widths, shared with the headings above the list. */
 export const studentColumns =
-  "grid lg:grid-cols-[10.5rem_1.3fr_2.2fr_1fr_6rem] lg:gap-x-5 lg:px-6";
+  "grid grid-cols-[1fr_auto] lg:grid-cols-[10.5rem_1.2fr_2.2fr_1fr_6rem_8rem] lg:gap-x-5 lg:px-6";
 
 const dateLink = "underline decoration-field underline-offset-4 hover:decoration-ink";
 
@@ -21,10 +23,11 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
   const last = lastSession(sessions);
   const next = nextSession(sessions);
   const isFlagged = reasons.length > 0;
+  const reviewed = isReviewed(student);
 
   return (
     <li
-      className={`${studentColumns} border-line text-sm max-lg:gap-2 max-lg:rounded-card max-lg:border max-lg:bg-card max-lg:p-3.5 max-lg:shadow-xs lg:items-baseline lg:py-3 lg:hover:bg-page`}
+      className={`${studentColumns} border-line text-sm max-lg:gap-2 max-lg:rounded-card max-lg:border max-lg:p-3.5 max-lg:shadow-xs lg:items-baseline lg:py-3 lg:hover:bg-page ${reviewed ? "bg-page text-quiet [&_a]:font-normal [&_a]:text-quiet" : "max-lg:bg-card"}`}
     >
       <div>
         <TextLink href={page} className="block text-base">
@@ -35,12 +38,12 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
         </p>
       </div>
 
-      <p className={`text-balance ${isFlagged ? "max-lg:hidden" : ""}`}>
+      <p className={`text-balance max-lg:col-span-2 ${isFlagged ? "max-lg:hidden" : ""}`}>
         {whereTheyStand(student)}
       </p>
 
       {isFlagged ? (
-        <div>
+        <div className="max-lg:col-span-2">
           <ul className="space-y-1.5 lg:space-y-1">
             {reasons.map(({ group, text, anchor }) => (
               <li key={anchor} className="text-balance first:text-base">
@@ -60,7 +63,7 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
       )}
 
       {upcoming ? (
-        <Link href={`${page}#${upcoming.anchor}`} className="max-lg:py-1">
+        <Link href={`${page}#${upcoming.anchor}`} className="max-lg:col-span-2 max-lg:py-1">
           <span className={dateLink}>
             {shortDate(upcoming.date)}, {distance(upcoming.date)}
           </span>{" "}
@@ -70,7 +73,7 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
           </span>
         </Link>
       ) : (
-        <p className="text-quiet">No date recorded</p>
+        <p className="text-quiet max-lg:col-span-2">No date recorded</p>
       )}
 
       <div className="max-lg:hidden">
@@ -92,6 +95,10 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
             <span className="text-quiet">None booked</span>
           )}
         </p>
+      </div>
+
+      <div className="max-lg:col-start-2 max-lg:row-start-1">
+        <ReviewButton studentId={student.id} name={name} isReviewed={reviewed} />
       </div>
     </li>
   );
