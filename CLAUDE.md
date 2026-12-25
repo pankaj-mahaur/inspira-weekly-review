@@ -31,6 +31,9 @@ lib/
   where-they-stand.ts     one short line about a student's progress
   upcoming.ts             a student's next date, and the next 7 days
   todos.ts                what the counselor owes
+  reviews.ts              who is reviewed this week, and who is next
+  details-to-check.ts     details that disagree or are missing
+  reminder-email.ts       the draft email to a student
   sessions.ts             the last and the next session
   dates.ts, count.ts      small text and date helpers
   records-for-tests.ts    small records for the tests
