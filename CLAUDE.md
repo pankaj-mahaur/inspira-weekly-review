@@ -29,6 +29,7 @@ lib/
   db/                     connection, tables, sample data and all SQL
   checks.ts               the seven checks, plain functions
   dates.ts                date helpers
+  types.ts                shared types, same names as the database columns
 docs/                     brief, research, screens, data, plan
 ```
 
