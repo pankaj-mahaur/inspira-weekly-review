@@ -6,6 +6,16 @@ A tool for medical school admissions counselors. It shows where every student st
 
 All 36 students are fictional. "Today" is always Friday, Dec 25, 2026, so the sample dates keep making sense. Changes are saved and shared by everyone who opens the link.
 
+## One weekly review
+
+1. **See who is first.** The list opens with the most urgent student on top. Each row says why, and what to do next.
+2. **Open the student.** Click a reason to land on the exact task, session or school behind it.
+3. **Act.** Email a reminder, tick off a task, or log a session. Follow-ups from a session become tasks.
+4. **Move on.** "Reviewed, next student" opens the next most urgent one.
+5. **Finish.** The end-of-review summary lists what you owe, who has nothing booked and who to remind.
+
+It works on a phone too, with tabs for students, to-dos and coming up.
+
 ## Run it
 
 Needs Node 24 or newer.
