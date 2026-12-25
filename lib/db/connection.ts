@@ -1,7 +1,7 @@
 import { io } from "next/cache";
 import { DatabaseSync } from "node:sqlite";
-import { createTables } from "./schema";
-import { addSampleStudents } from "./seed";
+import { createTables } from "@/lib/db/schema";
+import { addSampleStudents } from "@/lib/db/seed";
 
 let db: DatabaseSync | undefined;
 

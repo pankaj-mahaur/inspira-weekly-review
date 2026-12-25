@@ -1,5 +1,5 @@
 import type { Student } from "@/lib/types";
-import { getDb } from "./connection";
+import { getDb } from "@/lib/db/connection";
 
 export async function listStudents() {
   const db = await getDb();

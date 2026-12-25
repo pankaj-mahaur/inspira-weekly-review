@@ -1,4 +1,4 @@
-import type { SampleStudent } from "./sample-student";
+import type { SampleStudent } from "@/lib/db/sample-data/sample-student";
 
 export const appliedStudents: SampleStudent[] = [
   {

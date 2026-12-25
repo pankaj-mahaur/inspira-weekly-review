@@ -1,10 +1,10 @@
 import type { DatabaseSync, SQLInputValue } from "node:sqlite";
-import { appliedStudents } from "./sample-data/applied";
-import { decisionStudents } from "./sample-data/decisions";
-import { interviewStudents } from "./sample-data/interviews";
-import { mcatPrepStudents } from "./sample-data/mcat-prep";
-import { pausedStudents } from "./sample-data/paused";
-import { writingStudents } from "./sample-data/writing";
+import { appliedStudents } from "@/lib/db/sample-data/applied";
+import { decisionStudents } from "@/lib/db/sample-data/decisions";
+import { interviewStudents } from "@/lib/db/sample-data/interviews";
+import { mcatPrepStudents } from "@/lib/db/sample-data/mcat-prep";
+import { pausedStudents } from "@/lib/db/sample-data/paused";
+import { writingStudents } from "@/lib/db/sample-data/writing";
 
 const sampleStudents = [
   ...mcatPrepStudents,
