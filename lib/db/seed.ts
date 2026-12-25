@@ -1,4 +1,5 @@
-import type { DatabaseSync, SQLInputValue } from "node:sqlite";
+import type { DatabaseSync } from "node:sqlite";
+import { insert } from "@/lib/db/insert";
 import { appliedStudents } from "@/lib/db/sample-data/applied";
 import { decisionStudents } from "@/lib/db/sample-data/decisions";
 import { interviewStudents } from "@/lib/db/sample-data/interviews";
@@ -14,18 +15,6 @@ const sampleStudents = [
   ...decisionStudents,
   ...pausedStudents,
 ];
-
-function insert(
-  db: DatabaseSync,
-  table: string,
-  row: Record<string, SQLInputValue>,
-) {
-  const columns = Object.keys(row);
-  const values = columns.map((column) => `:${column}`);
-  db.prepare(
-    `INSERT INTO ${table} (${columns.join(", ")}) VALUES (${values.join(", ")})`,
-  ).run(row);
-}
 
 export function addSampleStudents(db: DatabaseSync) {
   db.exec("BEGIN");
