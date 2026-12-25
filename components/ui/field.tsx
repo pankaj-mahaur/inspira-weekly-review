@@ -1,0 +1,13 @@
+import type { ReactNode } from "react";
+
+export const inputStyle =
+  "mt-1 block min-h-11 w-full rounded-lg border border-field bg-card px-3 py-2 text-base font-normal";
+
+export function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <label className="block text-sm font-medium">
+      {label}
+      {children}
+    </label>
+  );
+}
