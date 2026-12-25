@@ -1,11 +1,12 @@
 # Screens
 
-Two screens. Every panel leads somewhere.
+Two screens and one side panel. Every panel leads somewhere.
 
 ## 1. Home: "This week"
 
 ```
  Weekly Review     Friday, Dec 25, 2026          [ Next: Maya R. ]
+ 6 students need you first. You owe 5 items, 1 is late.
  [ Find a student ]              [ My to-dos 5 ] [ Coming up 9 ]
 +------------------+------------------+------------------+
 | 6                | 8                | 22               |   1. Counts
@@ -31,6 +32,8 @@ The search and the two buttons stay at the top while scrolling. **My to-dos** an
 | 4 | My to-dos (side panel) | What the counselor owes: item, student, due date, tick box | That task on the student page |
 | 5 | Coming up (side panel) | Next 7 days by day: sessions, interviews, MCATs, fixed deadlines | That item on the student page |
 
+The **summary line** under the title says the week in one sentence. Each part is a link: the students to the list, the owed items to My to-dos.
+
 **Student list columns**
 
 | Column | Example |
@@ -54,6 +57,18 @@ A reviewed row turns paler but stays in place. Reviews start fresh every Monday.
 | 4 | Sessions | Date · Type · Result · Notes, plus the next session | A follow-up from a session becomes a task |
 | 5 | Schools | School · Status · Interview date · Note | An interview date shows in Coming up |
 | 6 | Profile | Details to check first, then education, GPA, MCAT, experience, goals, own words | Every missing value opens "Edit details" |
+
+**Log a session** opens from the Sessions panel: held or missed, a short note, and follow-ups with a due date and who does them. Each follow-up becomes a task.
+
+## 3. End-of-review summary
+
+Opens in the side panel after the last student is reviewed, or any time from "12 of 36 reviewed".
+
+| Shows | Links to |
+|---|---|
+| What the counselor owes | That task on the student page |
+| Students with nothing booked | Their Sessions panel |
+| Students to remind, one by one | An email draft for that student |
 
 ## Why a student is flagged
 
