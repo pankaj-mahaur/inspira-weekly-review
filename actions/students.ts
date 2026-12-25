@@ -17,7 +17,7 @@ export async function reviewAndOpenNext(studentId: number) {
   refresh();
 
   const next = nextToReview(checkStudents(await listStudents()));
-  redirect(next ? `/students/${next.id}` : "/");
+  redirect(next ? `/students/${next.id}` : "/?view=summary");
 }
 
 export async function recordReminder(studentId: number) {
