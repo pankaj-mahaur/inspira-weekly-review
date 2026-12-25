@@ -18,7 +18,7 @@ Each step is made of small commits.
 - [x] 4. Our fonts and colours in place of the starter ones, unused starter code removed
 - [x] 5. SQLite tables and the 36 students
 - [x] 6. The seven checks, with a few tests. Equally urgent students are sorted by date.
-- [ ] 7. Home: summary line, counts, stages, search and the student list
+- [x] 7. Home: summary line, counts, stages, search and the student list
 - [ ] 8. To-dos and coming up: side panel, and tabs on a phone
 - [ ] 9. Student page, reviewed, tick a task, email reminder
 - [ ] 10. Log a session, with follow-ups that become tasks, and add a task
