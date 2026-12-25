@@ -1,13 +1,16 @@
 // Field names match the database columns. null means "not recorded".
 // Dates are "YYYY-MM-DD" and session times are "YYYY-MM-DD HH:MM".
 
-export type Stage =
-  | "MCAT prep"
-  | "Writing"
-  | "Applied"
-  | "Interviews"
-  | "Decisions"
-  | "Paused";
+export const stages = [
+  "MCAT prep",
+  "Writing",
+  "Applied",
+  "Interviews",
+  "Decisions",
+  "Paused",
+] as const;
+
+export type Stage = (typeof stages)[number];
 
 export type Student = {
   id: number;
