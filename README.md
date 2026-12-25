@@ -16,6 +16,16 @@ All 36 students are fictional. "Today" is always Friday, Dec 25, 2026, so the sa
 
 It works on a phone too, with tabs for students, to-dos and coming up.
 
+## Main choices
+
+- **Reasons, not scores.** Seven plain date checks flag a student, for example "Personal statement draft 9 days late". A counselor can see at once why someone is on top. No AI is involved.
+- **Few flags.** 14 of the 36 students are flagged. If most were, the flags would be ignored.
+- **Everything is linked.** Every count, name, task and session leads to the matching list or student.
+- **Messy records stay visible.** When a GPA or MCAT score from the student differs from the official one, both are shown with "Check with student". Missing details say "Not recorded", and free text is kept as typed.
+- **The counselor sends the email.** The app only opens a draft in their own email program.
+
+Left out on purpose: login, charts, scores, a board view, calendar sync and adding a student.
+
 ## Run it
 
 Needs Node 24 or newer.
