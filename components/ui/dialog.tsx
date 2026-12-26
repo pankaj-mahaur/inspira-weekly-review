@@ -27,9 +27,10 @@ export function Dialog({ ref, className = "", children, ...props }: DialogProps)
         event.preventDefault();
         ref.current?.close();
       }}
-      className={`m-auto max-w-[calc(100vw-2rem)] rounded-card bg-card text-base font-normal text-ink shadow-lg transition-opacity duration-200 backdrop:bg-ink/45 starting:opacity-0 ${className}`}
+      className={`m-auto max-w-[calc(100vw-2rem)] overflow-hidden rounded-card bg-card text-base font-normal text-ink shadow-lg transition-opacity duration-200 backdrop:bg-ink/45 starting:opacity-0 ${className}`}
     >
-      <div className="p-6">{children}</div>
+      {/* This part scrolls, because a press on a scrollbar of the dialog counts as outside. */}
+      <div className="max-h-[calc(100dvh-2.5rem)] overflow-y-auto p-6">{children}</div>
     </dialog>
   );
 }
