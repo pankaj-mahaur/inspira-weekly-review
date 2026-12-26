@@ -12,11 +12,12 @@ export async function POST(request: Request) {
   const students = checkStudents(await listStudents());
   const openStudent = students.find(({ id }) => id === studentId);
 
+  // What changes most comes last. Models charge less for a start they have read before.
   const content = [
     instructions,
+    `RECORDS\n${caseloadText(students)}`,
     openStudent &&
       `The counselor has the page of ${openStudent.name} open. "This student" means ${openStudent.name}: start the answer with the full name.`,
-    `RECORDS\n${caseloadText(students)}`,
   ]
     .filter(Boolean)
     .join("\n\n");
