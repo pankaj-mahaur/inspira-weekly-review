@@ -37,6 +37,7 @@ lib/
   forms.ts                reads what a form sends
   sessions.ts             the last and next session, and who needs one
   dashboard-address.ts    the filters in the address
+  show-changes.ts         shows a save on every page
   dates.ts, count.ts      small text and date helpers
   records-for-tests.ts    small records for the tests
   types.ts                shared types, same names as the database columns
@@ -61,7 +62,7 @@ docs/                     brief, research, screens, data, plan
 ## Next.js
 
 - Server Components by default. Put `"use client"` only on the small part that needs clicks or typing, and pass it only the fields it uses.
-- Read data in Server Components through `lib/db`. Change data with Server Actions, then call `refresh()`. No API routes for our own pages.
+- Read data in Server Components through `lib/db`. Change data with Server Actions, then call `showChanges()`. No API routes for our own pages.
 - Always open the database with `await getDb()`. It stops Next.js from saving query results at build time. Wrap components that read data in `<Suspense>`.
 - Anyone can call a Server Action, so set dates and statuses on the server and check any text a form sends.
 - Filters, search and the open student live in the URL, so Back and refresh work. On the dashboard they change with `SwitchLink`, without asking the server.
