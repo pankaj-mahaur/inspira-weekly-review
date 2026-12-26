@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { focusItem } from "@/components/student/focus-item";
+import { focusItem, scrollToItem } from "@/components/student/focus-item";
 import { plainButton } from "@/components/ui/button-styles";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { SaveButton } from "@/components/ui/save-button";
@@ -76,7 +76,10 @@ export function FormDisclosure({
     <details
       ref={detailsRef}
       onToggle={(event) => {
-        if (event.currentTarget.open) openedWithRef.current = readForm();
+        if (!event.currentTarget.open || !formRef.current) return;
+        openedWithRef.current = readForm();
+        // A long text above the form can push it off the screen.
+        scrollToItem(formRef.current, "nearest");
       }}
       className={`text-base ${deleteButton ? "col-span-full" : "mt-3"}`}
     >
