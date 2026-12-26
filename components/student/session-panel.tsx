@@ -69,8 +69,7 @@ export function SessionPanel({ studentId, sessions }: SessionPanelProps) {
         label="Log or book a session"
         action={logNewSession.bind(null, studentId)}
       >
-        {/* The key empties the fields after a session is saved. */}
-        <SessionFields key={sessions.length} isBooked={false} />
+        <SessionFields isBooked={false} />
       </FormDisclosure>
     </Panel>
   );
