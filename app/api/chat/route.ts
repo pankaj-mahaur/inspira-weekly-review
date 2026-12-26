@@ -12,18 +12,21 @@ export async function POST(request: Request) {
   const students = checkStudents(await listStudents());
   const openStudent = students.find(({ id }) => id === studentId);
 
-  // What changes most comes last. Models charge less for a start they have read before.
-  const content = [
-    instructions,
-    `RECORDS\n${caseloadText(students)}`,
-    openStudent &&
-      `The counselor has the page of ${openStudent.name} open. "This student" means ${openStudent.name}: start the answer with the full name.`,
-  ]
-    .filter(Boolean)
-    .join("\n\n");
+  // The records come first, because models charge less for a start they have read before.
+  const conversation: Message[] = [
+    { role: "system", content: `${instructions}\n\nRECORDS\n${caseloadText(students)}` },
+    ...messages,
+  ];
+  if (openStudent) {
+    // Comes last, because the talk before it may be about another student.
+    conversation.push({
+      role: "system",
+      content: `The counselor has the page of ${openStudent.name} open. "This student" means ${openStudent.name}: start the answer with the full name.`,
+    });
+  }
 
   try {
-    const answer = await askModels([{ role: "system", content }, ...messages]);
+    const answer = await askModels(conversation);
     const named = students.filter(({ name }) => answer.includes(name));
     return Response.json({ answer, students: named.map(({ id, name }) => ({ id, name })) });
   } catch (error) {
