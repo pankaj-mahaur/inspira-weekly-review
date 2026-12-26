@@ -2,16 +2,18 @@ export type Message = { role: "system" | "user" | "assistant"; content: string }
 
 type Model = { id: string; effort: "low" | "none" };
 
-// Free models are often busy, so two are asked at the same time.
+// Free models are often busy, so three are asked at the same time.
 const smartModels: Model[] = [
+  { id: "prime-intellect/intellect-4:free", effort: "low" },
   { id: "particle-ai/particle-1:free", effort: "low" },
   { id: "nvidia/nemotron-3.5-super-vl:free", effort: "low" },
 ];
 
-// Less clever, but nearly always there. Lightning takes too long when it thinks first.
+// Less clever or slower. Lightning takes too long when it thinks first.
 const backupModels: Model[] = [
   { id: "nvidia/nemotron-3.5-lightning:free", effort: "none" },
   { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", effort: "low" },
+  { id: "recursive/flint-v1.1:free", effort: "low" },
 ];
 
 /** The server stops a request after 30 seconds, so both rounds together take 25 at most. */

@@ -40,5 +40,5 @@ Each step is made of small commits.
 | Opening a student | Loaded when the counselor points at the name, kept in the browser for a minute | The page opens at once, and every save clears it |
 | Tour on the first visit | Remembered in the browser, not by IP address | People in one office share an address, and we store nothing about visitors |
 | AI helper | Explains the app's own order, answers only from the records, cannot change anything | The checks stay easy to trust, and a counselor can still ask in plain words |
-| AI models | Two good free models are asked at the same time, two quick ones if both fail | Free models are often busy, and one answer is enough |
+| AI models | Three good free models are asked at the same time, three others if all fail | Free models are often busy, and one answer is enough |
 | Hosting | Our own server, at inspira.pankaj-mahaur.com | SQLite is a file, so saved changes need a permanent disk |
