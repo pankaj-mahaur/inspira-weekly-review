@@ -10,7 +10,7 @@ import {
   shortDate,
   today,
 } from "./dates.ts";
-import { lastSession, needsSession } from "./sessions.ts";
+import { hasMockBefore, lastSession, needsSession } from "./sessions.ts";
 
 export const groups = ["Needs attention", "Check soon", "Nothing flagged"] as const;
 
@@ -65,15 +65,10 @@ function checkTasks({ tasks }: StudentRecord): Reason[] {
 }
 
 function checkMockInterview({ schools, sessions }: StudentRecord): Reason[] {
-  const mocks = sessions.filter(
-    (session) => session.type === "Mock interview" && session.status !== "Missed",
-  );
-
   return schools.flatMap(({ id, name, interviewOn }): Reason[] => {
     if (!interviewOn) return [];
     const days = daysFromToday(interviewOn);
-    const hasMock = mocks.some(({ startsAt }) => startsAt < interviewOn);
-    if (days < 0 || days > 14 || hasMock) return [];
+    if (days < 0 || days > 14 || hasMockBefore(sessions, interviewOn)) return [];
     return [
       {
         group: "Needs attention",

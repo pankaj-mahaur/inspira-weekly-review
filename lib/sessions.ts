@@ -22,6 +22,14 @@ export function nextSession(sessions: Session[]) {
     .at(0);
 }
 
+/** A mock interview that was held or booked before the date. */
+export function hasMockBefore(sessions: Session[], date: string) {
+  return sessions.some(
+    ({ type, status, startsAt }) =>
+      type === "Mock interview" && status !== "Missed" && startsAt < date,
+  );
+}
+
 /** Paused students and students waiting on decisions do not need one. */
 export function needsSession({ stage, sessions }: StudentRecord) {
   return stage !== "Paused" && stage !== "Decisions" && !nextSession(sessions);
