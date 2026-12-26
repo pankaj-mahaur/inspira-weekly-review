@@ -32,7 +32,7 @@ export const writingStudents: SampleStudent[] = [
     reviewedOn: null,
     tasks: [
       { title: "Personal statement draft", kind: "Task", dueOn: "2026-12-16", waitingOn: "Student", note: "Second draft. The first was a list of duties.", doneOn: null },
-      { title: "Activities list", kind: "Task", dueOn: "2027-01-10", waitingOn: "Student", note: "6 entries so far", doneOn: null },
+      { title: "Activities list", kind: "Task", dueOn: "2027-01-10", waitingOn: "Student", note: "Say what changed, not only what she did", doneOn: null },
       { title: "Letter from Dr. Hale", kind: "Task", dueOn: "2027-01-20", waitingOn: "Letter writer", note: null, doneOn: null },
     ],
     sessions: [
@@ -74,7 +74,7 @@ export const writingStudents: SampleStudent[] = [
     lastReminderOn: null,
     reviewedOn: null,
     tasks: [
-      { title: "Activities list", kind: "Task", dueOn: "2026-12-22", waitingOn: "Student", note: "9 of 15 entries", doneOn: null },
+      { title: "Activities list", kind: "Task", dueOn: "2026-12-22", waitingOn: "Student", note: "Outcomes, not duties", doneOn: null },
       { title: "Research essay outline", kind: "Task", dueOn: "2027-01-14", waitingOn: "Student", note: null, doneOn: null },
     ],
     sessions: [
@@ -231,7 +231,7 @@ export const writingStudents: SampleStudent[] = [
     reviewedOn: null,
     tasks: [
       { title: "Review school list", kind: "Task", dueOn: "2027-01-05", waitingOn: "Me", note: "He sent 24 schools, 3 added here so far", doneOn: null },
-      { title: "Activities list", kind: "Task", dueOn: "2027-01-18", waitingOn: "Student", note: "4 of 15 entries", doneOn: null },
+      { title: "Activities list", kind: "Task", dueOn: "2027-01-18", waitingOn: "Student", note: "Descriptions are missing", doneOn: null },
     ],
     sessions: [
       { startsAt: "2027-01-12 16:00", type: "Planning", status: "Booked", notes: null },
@@ -276,7 +276,7 @@ export const writingStudents: SampleStudent[] = [
     lastReminderOn: null,
     reviewedOn: null,
     tasks: [
-      { title: "Activities list", kind: "Task", dueOn: "2027-01-06", waitingOn: "Student", note: "11 of 15 entries", doneOn: null },
+      { title: "Activities list", kind: "Task", dueOn: "2027-01-06", waitingOn: "Student", note: "Two descriptions are too short", doneOn: null },
     ],
     sessions: [
       { startsAt: "2026-12-28 13:00", type: "Essay review", status: "Booked", notes: null },
