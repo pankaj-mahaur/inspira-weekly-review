@@ -34,6 +34,8 @@ The search and the two buttons stay at the top while scrolling. **My to-dos** an
 
 The **summary line** under the title says the week in one sentence. Each part is a link: the students to the list, the owed items to My to-dos, "5 of 36 reviewed" to the end-of-review summary.
 
+**The tour** starts by itself on the first visit. It explains five sections, one at a time: the counts, a student, Mark reviewed, the two buttons and Next. On a phone there are four, because the Next button is not there. **Skip tour** or Escape ends it, and **Show tour** next to the date starts it again.
+
 **Student list columns**
 
 | Column | Example |

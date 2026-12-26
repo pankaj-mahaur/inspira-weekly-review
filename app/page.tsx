@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Dashboard } from "@/components/dashboard/dashboard";
+import { ShowTourButton } from "@/components/dashboard/show-tour-button";
 import { TodayDate } from "@/components/dashboard/today-date";
 
 export default function DashboardPage() {
@@ -12,6 +13,7 @@ export default function DashboardPage() {
             <TodayDate />
           </Suspense>
         </p>
+        <ShowTourButton />
       </header>
       {/* As tall as the list, so Back returns to the same place while the list loads. */}
       <Suspense fallback={<p className="h-[1200vh] text-quiet">Loading students...</p>}>
