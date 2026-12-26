@@ -1,23 +1,12 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentProps } from "react";
+import { SwitchLink } from "@/components/dashboard/switch-link";
 
-type FilterLinkProps = {
-  filter: { group?: string; stage?: string };
-  isSelected: boolean;
-  className: string;
-  children: ReactNode;
-};
-
-/** Shows only some of the students. The filter lives in the address, so Back works. */
-export function FilterLink({ filter, isSelected, className, children }: FilterLinkProps) {
+/** A button that shows only some of the students, and is coloured while it does. */
+export function FilterLink({ className, ...props }: ComponentProps<typeof SwitchLink>) {
   return (
-    <Link
-      href={{ pathname: "/", query: filter }}
-      scroll={false}
-      aria-current={isSelected}
+    <SwitchLink
+      {...props}
       className={`border hover:border-field aria-[current=true]:border-brand aria-[current=true]:bg-selected aria-[current=true]:text-selected-ink ${className}`}
-    >
-      {children}
-    </Link>
+    />
   );
 }

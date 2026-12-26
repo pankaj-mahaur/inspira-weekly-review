@@ -1,8 +1,31 @@
-import { groupColors } from "@/components/ui/group-colors";
-import { StudentRow, studentColumns } from "@/components/dashboard/student-row";
-import { type CheckedStudent, groups } from "@/lib/checks";
+"use client";
 
-export function StudentList({ students }: { students: CheckedStudent[] }) {
+import { useSearchParams } from "next/navigation";
+import { Fragment, type ReactNode } from "react";
+import { ResultLine } from "@/components/dashboard/result-line";
+import { studentColumns } from "@/components/dashboard/student-row";
+import { groupColors } from "@/components/ui/group-colors";
+import { type CheckedStudent, groups } from "@/lib/checks";
+import { isShown } from "@/lib/dashboard-address";
+
+type ListedStudent = Pick<CheckedStudent, "id" | "name" | "group" | "stage"> & {
+  row: ReactNode;
+};
+
+/** Gets a finished row for every student, and shows those that the address asks for. */
+export function StudentList({ students }: { students: ListedStudent[] }) {
+  const params = useSearchParams();
+  const shown = students.filter((student) => isShown(student, params));
+
+  return (
+    <>
+      <ResultLine shown={shown.length} total={students.length} />
+      {shown.length > 0 && <StudentTable students={shown} />}
+    </>
+  );
+}
+
+function StudentTable({ students }: { students: ListedStudent[] }) {
   return (
     <div className="mt-3 lg:overflow-clip lg:rounded-card lg:border lg:border-line lg:bg-card lg:shadow-xs">
       {/* 68px (top-17) is the height of the search bar that stays above it. */}
@@ -29,8 +52,8 @@ export function StudentList({ students }: { students: CheckedStudent[] }) {
                 {group} <span className="font-normal">{inGroup.length}</span>
               </h2>
               <ul className="max-lg:space-y-2 lg:divide-y">
-                {inGroup.map((student) => (
-                  <StudentRow key={student.id} student={student} />
+                {inGroup.map(({ id, row }) => (
+                  <Fragment key={id}>{row}</Fragment>
                 ))}
               </ul>
             </section>

@@ -1,13 +1,13 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
+import { dashboardAddress } from "@/lib/dashboard-address";
 
 type SidePanelProps = { tabs: ReactNode; children: ReactNode };
 
 export function SidePanel({ tabs, children }: SidePanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function SidePanel({ tabs, children }: SidePanelProps) {
 
     const filter = new URLSearchParams(searchParams);
     filter.delete("view");
-    router.replace(`/?${filter}`, { scroll: false });
+    window.history.replaceState(null, "", dashboardAddress(filter));
   }
 
   return (

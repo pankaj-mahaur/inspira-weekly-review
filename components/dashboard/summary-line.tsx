@@ -1,5 +1,5 @@
-import type { ViewTab } from "@/components/dashboard/view-tabs";
-import { TextLink } from "@/components/ui/text-link";
+import { SwitchLink } from "@/components/dashboard/switch-link";
+import { textLink } from "@/components/ui/text-link";
 import type { CheckedStudent, Group } from "@/lib/checks";
 import { count } from "@/lib/count";
 import { isReviewed } from "@/lib/reviews";
@@ -7,31 +7,24 @@ import { isLate, type Todo } from "@/lib/todos";
 
 const urgent: Group = "Needs attention";
 
-type SummaryLineProps = {
-  students: CheckedStudent[];
-  todos: Todo[];
-  filter: ViewTab["query"];
-};
+type SummaryLineProps = { students: CheckedStudent[]; todos: Todo[] };
 
-export function SummaryLine({ students, todos, filter }: SummaryLineProps) {
+export function SummaryLine({ students, todos }: SummaryLineProps) {
   const urgentCount = students.filter(({ group }) => group === urgent).length;
 
   return (
     <p>
-      <TextLink href={{ pathname: "/", query: { group: urgent } }} scroll={false}>
+      <SwitchLink filter={{ group: urgent }} className={textLink}>
         {`${count(urgentCount, "student")} ${urgentCount === 1 ? "needs" : "need"} you first`}
-      </TextLink>
+      </SwitchLink>
       .{" "}
-      <TextLink href={{ pathname: "/", query: { ...filter, view: "todos" } }} scroll={false}>
+      <SwitchLink view="todos" className={textLink}>
         You owe {count(todos.length, "item")}
-      </TextLink>
+      </SwitchLink>
       , {todos.filter(isLate).length} late.{" "}
-      <TextLink
-        href={{ pathname: "/", query: { ...filter, view: "summary" } }}
-        scroll={false}
-      >
+      <SwitchLink view="summary" className={textLink}>
         {students.filter(isReviewed).length} of {students.length} reviewed
-      </TextLink>{" "}
+      </SwitchLink>{" "}
       this week.
     </p>
   );

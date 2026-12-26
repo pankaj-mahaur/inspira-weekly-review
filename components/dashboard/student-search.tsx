@@ -1,17 +1,19 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { startTransition, useOptimistic } from "react";
+import { dashboardAddress } from "@/lib/dashboard-address";
 
-export function StudentSearch({ query }: { query: string }) {
-  const router = useRouter();
-  // Shows every letter at once, while the server is still finding the students.
+export function StudentSearch() {
+  const query = useSearchParams().get("q") ?? "";
+  // Shows every letter at once, because Next.js reads the new address a moment later.
   const [text, setText] = useOptimistic(query);
 
   function search(value: string) {
     startTransition(() => {
       setText(value);
-      router.replace(value ? `/?q=${encodeURIComponent(value)}` : "/");
+      const params = new URLSearchParams(value ? { q: value } : {});
+      window.history.replaceState(null, "", dashboardAddress(params));
     });
   }
 

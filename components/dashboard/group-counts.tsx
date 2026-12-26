@@ -8,16 +8,13 @@ const hints: Record<Group, string> = {
   "Nothing flagged": "Read these when you have time",
 };
 
-type GroupCountsProps = { students: CheckedStudent[]; selected: string };
-
-export function GroupCounts({ students, selected }: GroupCountsProps) {
+export function GroupCounts({ students }: { students: CheckedStudent[] }) {
   return (
     <nav aria-label="Show one group" className="grid grid-cols-3 gap-2 lg:gap-6">
       {groups.map((group) => (
         <FilterLink
           key={group}
           filter={{ group }}
-          isSelected={group === selected}
           className="rounded-card border-line bg-card px-2.5 py-2 shadow-xs lg:flex lg:items-center lg:gap-4 lg:px-5 lg:py-3"
         >
           <span className={`text-title font-semibold ${groupColors[group].text}`}>

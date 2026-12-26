@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Dashboard } from "@/components/dashboard/dashboard";
 import { longDate, TODAY } from "@/lib/dates";
 
-export default function DashboardPage({ searchParams }: PageProps<"/">) {
+export default function DashboardPage() {
   return (
     <main className="relative mx-auto max-w-360 px-4 pt-5 pb-16 lg:px-10">
       <header className="flex flex-wrap items-baseline gap-x-4">
@@ -10,7 +10,7 @@ export default function DashboardPage({ searchParams }: PageProps<"/">) {
         <p className="text-sm text-quiet">{longDate(TODAY)}</p>
       </header>
       <Suspense fallback={<p className="text-quiet">Loading students...</p>}>
-        <Dashboard searchParams={searchParams} />
+        <Dashboard />
       </Suspense>
     </main>
   );
