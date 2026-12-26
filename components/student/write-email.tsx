@@ -53,7 +53,7 @@ export function WriteEmail({ studentId, name, address, draft }: WriteEmailProps)
           Email to {name}
         </h2>
         <p id={`${id}-more`} className="mt-1 text-quiet wrap-anywhere">
-          To {address}, sent from your own email.
+          To {address}. You send it from your own email.
         </p>
         <form
           ref={formRef}

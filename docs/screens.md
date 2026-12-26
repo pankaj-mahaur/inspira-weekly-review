@@ -70,7 +70,7 @@ A follow-up can be taken out again before saving.
 
 **Add a note** opens a form in My notes with one text field.
 
-**Write email** opens a window with a ready draft. The subject and message can be changed. **Open in my email** opens it in the counselor's own email program and keeps the text in History. The app does not send anything itself: that needs an email service and a login. Closing the window keeps what was typed.
+**Write email** opens a window with a ready draft. The subject and message can be changed. **Open in my email** opens it in the counselor's own email program and keeps the text in History. The app does not send anything itself: that needs an email service and a login. Closing the window keeps what was typed until the next student is opened.
 
 **Edit** in the corner of a task, session or note opens the same form, filled in. **Delete** is inside it and asks first.
 

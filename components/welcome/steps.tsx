@@ -7,7 +7,7 @@ const steps = [
   {
     color: "bg-[#f2c71c]",
     title: "Act right there",
-    text: "Email a reminder, tick off a task or log a session, then go to the next student.",
+    text: "Write an email, tick off a task, log a session or add a note, then go to the next student.",
   },
   {
     color: "bg-[#6cc3d8]",
