@@ -36,6 +36,7 @@ lib/
   reminder-email.ts       who to remind, and the draft email
   forms.ts                reads what a form sends
   sessions.ts             the last and next session, and who needs one
+  dashboard-address.ts    the filters in the address
   dates.ts, count.ts      small text and date helpers
   records-for-tests.ts    small records for the tests
   types.ts                shared types, same names as the database columns
@@ -63,7 +64,7 @@ docs/                     brief, research, screens, data, plan
 - Read data in Server Components through `lib/db`. Change data with Server Actions, then call `refresh()`. No API routes for our own pages.
 - Always open the database with `await getDb()`. It stops Next.js from saving query results at build time. Wrap components that read data in `<Suspense>`.
 - Anyone can call a Server Action, so set dates and statuses on the server and check any text a form sends.
-- Filters, search and the open student live in the URL, so Back and refresh work.
+- Filters, search and the open student live in the URL, so Back and refresh work. On the dashboard they change with `SwitchLink`, without asking the server.
 - Use `next/link`, `next/font` and `metadata`. Every route handles loading, errors and "not found".
 - Semantic HTML, a label on every field, and everything works with the keyboard.
 
