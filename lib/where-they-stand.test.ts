@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { school, student, task } from "./records-for-tests.ts";
+import { activity, school, student } from "./records-for-tests.ts";
 import { whereTheyStand } from "./where-they-stand.ts";
 
 // In the tests today is Dec 25, 2026. See records-for-tests.ts.
@@ -14,14 +14,22 @@ test("MCAT prep shows the test date", () => {
   assert.equal(whereTheyStand(student({ stage })), "No MCAT date recorded");
 });
 
-test("Writing shows what the student is working on", () => {
-  const tasks = [
-    task({ title: "Review school list", waitingOn: "Me" }),
-    task({ title: "Activities list", note: "9 of 15 entries. Needs dates." }),
-  ];
+test("Writing shows how far the application is", () => {
+  const activities = [activity({}), activity({ status: "Ready" })];
+  const statement = {
+    studentId: 1,
+    draft: 2,
+    status: "In progress" as const,
+    text: null,
+    feedback: null,
+  };
   assert.equal(
-    whereTheyStand(student({ tasks })),
-    "Activities list · 9 of 15 entries",
+    whereTheyStand(student({ statement, activities })),
+    "Personal statement in progress, 1 of 2 activities ready",
+  );
+  assert.equal(
+    whereTheyStand(student()),
+    "Personal statement not recorded, no activities recorded",
   );
 });
 

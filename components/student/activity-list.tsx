@@ -1,7 +1,7 @@
 import { PanelRow } from "@/components/student/panel-row";
 import { rowLink } from "@/components/student/read-text";
 import { WorkDetails } from "@/components/student/work-details";
-import { activityLimit } from "@/lib/application";
+import { activitiesReady, activityLimit } from "@/lib/application";
 import type { Activity } from "@/lib/types";
 
 /** Closed at first, because a student can have 15 activities. */
@@ -39,7 +39,6 @@ export function ActivityList({ activities }: { activities: Activity[] }) {
 
 function progress(activities: Activity[]) {
   if (!activities.length) return "None recorded";
-  const inProgress = activities.filter(({ status }) => status === "In progress").length;
   const mostMeaningful = activities.filter((activity) => activity.isMostMeaningful).length;
-  return `${activities.length} recorded · ${inProgress} in progress · ${mostMeaningful} most meaningful`;
+  return `${activitiesReady(activities)}, ${mostMeaningful} most meaningful`;
 }
