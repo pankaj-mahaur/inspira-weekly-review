@@ -2,28 +2,42 @@ export type Message = { role: "system" | "user" | "assistant"; content: string }
 
 type Model = { id: string; effort: "low" | "none" };
 
-// Free models are often busy, so three are asked at the same time.
-const smartModels: Model[] = [
-  { id: "prime-intellect/intellect-4:free", effort: "low" },
-  { id: "particle-ai/particle-1:free", effort: "low" },
-  { id: "nvidia/nemotron-3.5-super-vl:free", effort: "low" },
+/** Asked one after the other. The server stops a request after 30 seconds, so they take 25 at most. */
+const rounds: { time: number; models: Model[] }[] = [
+  // Paid, and served by many companies, so it nearly always answers.
+  {
+    time: 8_000,
+    models: [{ id: "deepseek/deepseek-v4.1-flash-1214", effort: "low" }],
+  },
+  // Free models are often busy, so three are asked at the same time.
+  {
+    time: 9_000,
+    models: [
+      { id: "prime-intellect/intellect-4:free", effort: "low" },
+      { id: "particle-ai/particle-1:free", effort: "low" },
+      { id: "nvidia/nemotron-3.5-super-vl:free", effort: "low" },
+    ],
+  },
+  // Less clever or slower. Lightning takes too long when it thinks first.
+  {
+    time: 8_000,
+    models: [
+      { id: "nvidia/nemotron-3.5-lightning:free", effort: "none" },
+      { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", effort: "low" },
+      { id: "recursive/flint-v1.1:free", effort: "low" },
+    ],
+  },
 ];
 
-// Less clever or slower. Lightning takes too long when it thinks first.
-const backupModels: Model[] = [
-  { id: "nvidia/nemotron-3.5-lightning:free", effort: "none" },
-  { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", effort: "low" },
-  { id: "recursive/flint-v1.1:free", effort: "low" },
-];
-
-/** The server stops a request after 30 seconds, so both rounds together take 25 at most. */
 export async function askModels(messages: Message[]) {
-  try {
-    return await firstAnswer(smartModels, messages, 10_000);
-  } catch (error) {
-    console.error("The smart models did not answer", error);
-    return await firstAnswer(backupModels, messages, 15_000);
+  for (const { models, time } of rounds) {
+    try {
+      return await firstAnswer(models, messages, time);
+    } catch (error) {
+      console.error("No answer in this round", error);
+    }
   }
+  throw new Error("No model answered");
 }
 
 /** Stops the other models as soon as one has answered. */

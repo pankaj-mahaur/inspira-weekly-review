@@ -44,7 +44,7 @@ The AI helper needs a key from [OpenRouter](https://openrouter.ai). Put it in a 
 OPENROUTER_API_KEY=your-key
 ```
 
-The helper uses free models, and their providers may keep what they are sent. That is fine for invented students. Real students would need a sign-in and a paid model that keeps nothing.
+The helper asks DeepSeek first, which needs a few cents of credit, and then free models. Their providers may keep what they are sent. That is fine for invented students. Real students would need a sign-in and a provider that keeps nothing.
 
 Run the tests with `npm test`.
 
