@@ -10,7 +10,7 @@ All 36 students are fictional, and their dates move along every week. Changes ar
 
 1. **See who is first.** The most urgent student is on top, with the reason and the next step.
 2. **Open the student.** A click on a reason goes straight to the task, session or school behind it.
-3. **Act.** Write an email, tick off a task, log a session or add a note. The history shows what already happened.
+3. **Act.** Write an email, tick off a task, log a session or add a note. For students who are writing, read the personal statement and activities and give feedback. The history shows what already happened.
 4. **Go on.** "Reviewed, next student" opens the next one.
 5. **Finish.** A summary shows what you owe, who has no session booked and who to remind.
 
