@@ -1,0 +1,53 @@
+export type Message = { role: "system" | "user" | "assistant"; content: string };
+
+type Model = { id: string; effort: "low" | "none" };
+
+// Free models are often busy, so two are asked at the same time.
+const smartModels: Model[] = [
+  { id: "particle-ai/particle-1:free", effort: "low" },
+  { id: "nvidia/nemotron-3.5-super-vl:free", effort: "low" },
+];
+
+// Less clever, but nearly always there. Lightning takes too long when it thinks first.
+const backupModels: Model[] = [
+  { id: "nvidia/nemotron-3.5-lightning:free", effort: "none" },
+  { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", effort: "low" },
+];
+
+/** The server stops a request after 30 seconds, so both rounds together take 25 at most. */
+export async function askModels(messages: Message[]) {
+  try {
+    return await firstAnswer(smartModels, messages, 10_000);
+  } catch {
+    return await firstAnswer(backupModels, messages, 15_000);
+  }
+}
+
+/** Stops the other models as soon as one has answered. */
+async function firstAnswer(models: Model[], messages: Message[], time: number) {
+  const answered = new AbortController();
+  const signal = AbortSignal.any([answered.signal, AbortSignal.timeout(time)]);
+
+  try {
+    return await Promise.any(models.map((model) => ask(model, messages, signal)));
+  } finally {
+    answered.abort();
+  }
+}
+
+async function ask({ id, effort }: Model, messages: Message[], signal: AbortSignal) {
+  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}` },
+    body: JSON.stringify({ model: id, messages, reasoning: { effort }, max_tokens: 3000 }),
+    signal,
+  });
+  const { choices, error } = await response.json();
+
+  // An answer that was cut off or is empty counts as no answer.
+  const [choice] = choices ?? [];
+  if (choice?.finish_reason !== "stop" || !choice.message.content) {
+    throw new Error(`${id}: ${error?.message ?? choice?.finish_reason}`);
+  }
+  return choice.message.content as string;
+}
