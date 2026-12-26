@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkStudents } from "../checks.ts";
-import { bookedSession, school, student, task } from "../records-for-tests.ts";
+import { bookedSession, email, school, student, task } from "../records-for-tests.ts";
 import { caseloadText } from "./caseload-text.ts";
 
 // In the tests today is Dec 25, 2026. See records-for-tests.ts.
@@ -56,6 +56,16 @@ test("leaves out finished tasks and email addresses", () => {
 test("says when a detail is not recorded", () => {
   assert.match(text, /No email recorded/);
   assert.match(text, /GPA: not recorded from the student, not recorded official/);
+});
+
+test("gives the counselor's own notes, but not the texts of emails", () => {
+  const notes = [{ id: 3, studentId: 1, writtenOn: "2026-12-16", text: "Call after 4 PM." }];
+  const record = student({ notes, emails: [email({ text: "Hi Test, any news?" })] });
+  const text = caseloadText(checkStudents([record]));
+
+  assert.match(text, /Counselor's note, Dec 16 \(9 days ago\): Call after 4 PM\./);
+  assert.match(text, /Last email Dec 25, today/);
+  assert.doesNotMatch(text, /any news/);
 });
 
 test("gives the notes and the time of a session", () => {

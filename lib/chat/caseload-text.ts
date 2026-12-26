@@ -70,6 +70,7 @@ function studentText(student: CheckedStudent) {
     `Stage: ${student.stage}. Goal: ${student.goal}, starts ${student.startYear}. Interests: ${student.interests}`,
     `Why now: ${whyNow(student)}`,
     ...tasks.filter(({ doneOn }) => !doneOn).map((task) => `Open ${taskText(task)}`),
+    ...student.notes.map((note) => `Counselor's note, ${when(note.writtenOn)}: ${note.text}`),
     lastEmail(student),
     ...sessions.map(sessionText),
     ...schools.map(schoolText),
