@@ -43,6 +43,7 @@ These text pairs pass WCAG AA (4.5:1). Check any new pair. Light theme only.
 - **Shape:** cards 10px corners and a light shadow, buttons fully round, 24px between panels.
 - **Fields:** dates use `DateField`, with our own calendar that can also be skipped by typing. Dropdowns are a plain `<select>`, styled in `globals.css`.
 - **No** gradients, charts, emoji or decorative icons.
+- **The welcome page** may use larger headings, and the three colours of the app icon for its steps.
 
 ## Status
 

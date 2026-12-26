@@ -38,7 +38,7 @@ Sources: [Rutgers timeline](https://hpo.rutgers.edu/images/documents/General_tim
 
 ## What to add, and what not to
 
-- **No separate homepage.** Comparable tools open on the work itself: priorities, tasks and meetings. ([HubSpot](https://knowledge.hubspot.com/prospecting/review-sales-activity-in-the-sales-workspace), [CounselMore](https://helpdesk.counselmore.com/settings-dashboard)) Pages that stand in front of the content are disliked. ([NN/g](https://nngroup.com/articles/homepage-design-principles/))
+- **The app opens on the work, not on a homepage.** Comparable tools open on the work itself: priorities, tasks and meetings. ([HubSpot](https://knowledge.hubspot.com/prospecting/review-sales-activity-in-the-sales-workspace), [CounselMore](https://helpdesk.counselmore.com/settings-dashboard)) Pages that stand in front of the content are disliked. ([NN/g](https://nngroup.com/articles/homepage-design-principles/))
 - **A caseload review ends with clear actions and owners.** ([University of Washington](https://ictp.uw.edu/wp-content/uploads/2024/04/PCLC-Nov-2020_BestCaseloadReviewStrategies_JessieWhitfield.pdf))
 - **Personal reminders, not a bulk send.** ([Brookings](https://www.brookings.edu/articles/best-practices-in-nudging-lessons-from-college-success-interventions))
 - **AI may draft, a person approves.** Universities that use AI for advising notes require advisor review. ([Utah](https://ai.utah.edu/blog/posts/2026/streamlining-advising-zoom-ai.php))

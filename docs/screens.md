@@ -1,6 +1,6 @@
 # Screens
 
-Two screens and one side panel. Every panel leads somewhere.
+Two screens and one side panel, plus a welcome page for new people. Every panel leads somewhere.
 
 ## 1. Home: "This week"
 
@@ -89,6 +89,10 @@ The round button at the bottom right of every page opens a small chat. It stays 
 - **It remembers** the whole conversation, on every page, until the browser reloads. Nothing is saved.
 - **It cannot** change anything, make its own order or talk about anything else.
 - **When no model answers**, it says so, offers Try again and points to the sorted list.
+
+## 5. The welcome page
+
+At `/welcome`, linked as **About** on the first screen. It explains the app in one minute: the first three flagged students not yet reviewed, live from the app, the three steps of a review and why it is built this way. **Start this week's review** opens the student list.
 
 ## Why a student is flagged
 

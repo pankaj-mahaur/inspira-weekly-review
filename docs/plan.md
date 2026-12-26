@@ -25,6 +25,7 @@ Each step is made of small commits.
 - [x] 11. End-of-review summary
 - [x] 12. Put it online, finish the README, do one timed 20 minute review
 - [x] 13. A small AI helper that answers questions about the students. It takes the place of AI that suggests tasks
+- [x] 14. A welcome page that explains the app
 
 ## Decisions
 
@@ -34,7 +35,7 @@ Each step is made of small commits.
 | Design | Final: design 4, dashboard + student page, to-dos and dates in a side panel | [Comparison](options.md), then four prototypes |
 | Look | Inspired by inspiraadvantage.com | Familiar to the counselors |
 | Additions | Log a session, summary line, end-of-review summary | The counselor can record what happened and leaves with clear next steps |
-| Homepage | None, the app opens on the dashboard | An extra page puts a click before the urgent students |
+| Welcome page | On its own address, `/welcome`. The main link opens the dashboard | Explains the app to new people, without a click before the urgent students |
 | "Today" in the app | The real date in New York. The sample dates move forward by whole weeks | Works like the real thing, and the sample students never all look late |
 | Filters, search and tabs | Switch in the browser, the address changes too | All students are on the page already, so nobody waits for the server. A second open tab shows new changes when the counselor comes back to it |
 | Opening a student | Loaded when the counselor points at the name, kept in the browser for a minute | The page opens at once, and every save clears it |

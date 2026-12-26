@@ -20,11 +20,13 @@ Create a folder only when its first file is needed.
 app/                      routes only: page, layout, loading, error, not-found
   page.tsx                the dashboard
   students/[id]/page.tsx  one student
+  welcome/page.tsx        explains the app to new people
   api/chat/route.ts       answers a question to the AI helper
 components/
   ui/                     small shared pieces, such as a button or a badge
   dashboard/              parts used only by the dashboard
   student/                parts used only by the student page
+  welcome/                parts used only by the welcome page
   chat/                   the round button and the AI helper it opens
 actions/                  Server Actions, one file per subject
 lib/
