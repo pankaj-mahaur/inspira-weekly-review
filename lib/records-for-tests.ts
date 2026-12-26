@@ -48,6 +48,7 @@ export function student(changes: Partial<StudentRecord> = {}): StudentRecord {
     tasks: [],
     sessions: [bookedSession],
     schools: [],
+    notes: [],
     ...changes,
   };
 }

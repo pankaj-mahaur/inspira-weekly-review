@@ -91,8 +91,17 @@ export type School = {
   note: string | null;
 };
 
+/** What the counselor writes down about a student. */
+export type Note = {
+  id: number;
+  studentId: number;
+  writtenOn: string;
+  text: string;
+};
+
 export type StudentRecord = Student & {
   tasks: Task[];
   sessions: Session[];
   schools: School[];
+  notes: Note[];
 };

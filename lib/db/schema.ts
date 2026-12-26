@@ -58,4 +58,11 @@ export const createTables = `
     interviewOn TEXT,
     note TEXT
   ) STRICT;
+
+  CREATE TABLE IF NOT EXISTS notes (
+    id INTEGER PRIMARY KEY,
+    studentId INTEGER NOT NULL REFERENCES students (id),
+    writtenOn TEXT NOT NULL,
+    text TEXT NOT NULL
+  ) STRICT;
 `;

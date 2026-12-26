@@ -35,8 +35,13 @@ export function readSession(form: FormData): NewSession {
 export function readResult(form: FormData): Pick<Session, "status" | "notes"> {
   return {
     status: readOption(sessionStatuses, form.get("status")),
-    notes: String(form.get("notes") ?? "").trim() || null,
+    notes: readText(form, "notes") || null,
   };
+}
+
+/** Empty when nothing was typed. */
+export function readText(form: FormData, name: string) {
+  return String(form.get(name) ?? "").trim();
 }
 
 // Our own forms only send valid dates and options. These stop anything else.
