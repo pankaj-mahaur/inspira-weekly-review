@@ -16,17 +16,19 @@ export function focusItem(id: string) {
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (lessMotion) return;
   const delay = scrollY === from ? 0 : scrollTime;
-  scrollSlowly(from, scrollY);
+  scrollSlowly(item, from, scrollY);
   // Blinks twice when it has arrived.
   item.animate({ opacity: [1, 0.2, 1] }, { delay, duration: 500, iterations: 2 });
 }
 
 /** Browsers have no setting for the speed of a smooth scroll. */
-function scrollSlowly(from: number, to: number) {
+function scrollSlowly(item: HTMLElement, from: number, to: number) {
   cancelAnimationFrame(frame);
   const start = performance.now();
 
   function step(now: number) {
+    // Stops when the counselor leaves for another page.
+    if (!item.checkVisibility()) return;
     const part = Math.min((now - start) / scrollTime, 1);
     // Starts and ends softly.
     const eased = (1 - Math.cos(Math.PI * part)) / 2;
