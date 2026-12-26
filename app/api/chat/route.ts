@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const content = [
     instructions,
     openStudent &&
-      `The counselor has the page of ${openStudent.name} open. "This student" means ${openStudent.name}.`,
+      `The counselor has the page of ${openStudent.name} open. "This student" means ${openStudent.name}: start the answer with the full name.`,
     `RECORDS\n${caseloadText(students)}`,
   ]
     .filter(Boolean)
