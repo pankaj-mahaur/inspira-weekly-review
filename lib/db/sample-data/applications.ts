@@ -1,9 +1,9 @@
-import type { Activity, Statement } from "@/lib/types";
+import type { NewActivity, NewStatement } from "@/lib/forms";
 
 type SampleApplication = {
   studentId: number;
-  statement?: Omit<Statement, "studentId">;
-  activities: Omit<Activity, "id" | "studentId">[];
+  statement?: NewStatement;
+  activities: NewActivity[];
 };
 
 const mayaDraft = `I am a medical assistant in a community clinic in Austin. I have worked there since I finished college. I take vital signs, I give injections and I prepare the rooms. I also help patients fill in their forms. On most days we see about forty patients.

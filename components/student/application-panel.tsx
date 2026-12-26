@@ -63,7 +63,7 @@ export function ApplicationPanel({ student }: { student: StudentRecord }) {
           </FormDisclosure>
         </PanelRow>
         <li className="-mx-2 border-t border-line px-2">
-          <ActivityList activities={activities} />
+          <ActivityList studentId={id} activities={activities} />
         </li>
       </ul>
     </Panel>

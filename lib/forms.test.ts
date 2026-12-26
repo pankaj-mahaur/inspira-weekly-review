@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readSession, readStatement, readTasks } from "./forms.ts";
+import { readActivity, readSession, readStatement, readTasks } from "./forms.ts";
 
 function form(...fields: [string, string][]) {
   const data = new FormData();
@@ -65,4 +65,18 @@ test("reads a statement and counts a line break once", () => {
     feedback: null,
   });
   assert.throws(() => readStatement(form(["draft", "0"], ["status", "Ready"])));
+});
+
+test("reads an activity, with or without the tick", () => {
+  const fields: [string, string][] = [
+    ["title", " Food pantry "],
+    ["status", "Ready"],
+  ];
+  const read = { title: "Food pantry", status: "Ready", text: null, feedback: null };
+
+  assert.deepEqual(readActivity(form(...fields)), { ...read, isMostMeaningful: 0 });
+  assert.deepEqual(readActivity(form(...fields, ["isMostMeaningful", "on"])), {
+    ...read,
+    isMostMeaningful: 1,
+  });
 });

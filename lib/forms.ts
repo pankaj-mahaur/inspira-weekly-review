@@ -1,4 +1,5 @@
 import {
+  type Activity,
   progressOptions,
   type Session,
   sessionStatuses,
@@ -11,6 +12,7 @@ import {
 export type NewTask = Pick<Task, "title" | "dueOn" | "waitingOn">;
 export type NewSession = Pick<Session, "startsAt" | "type" | "status" | "notes">;
 export type NewStatement = Omit<Statement, "studentId">;
+export type NewActivity = Omit<Activity, "id" | "studentId">;
 
 /** One task for every title that is filled in. */
 export function readTasks(form: FormData): NewTask[] {
@@ -46,6 +48,14 @@ export function readStatement(form: FormData): NewStatement {
   const draft = Number(form.get("draft"));
   if (!Number.isInteger(draft) || draft < 1) throw new Error("Not a draft number");
   return { draft, ...readWork(form) };
+}
+
+export function readActivity(form: FormData): NewActivity {
+  return {
+    title: readText(form, "title"),
+    isMostMeaningful: form.has("isMostMeaningful") ? 1 : 0,
+    ...readWork(form),
+  };
 }
 
 function readWork(form: FormData) {

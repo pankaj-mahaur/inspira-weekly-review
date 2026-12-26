@@ -1,11 +1,17 @@
+import { addActivity, deleteActivity, editActivity } from "@/actions/application";
+import { ActivityFields } from "@/components/student/activity-fields";
+import { DeleteButton } from "@/components/student/delete-button";
+import { FormDisclosure } from "@/components/student/form-disclosure";
 import { PanelRow } from "@/components/student/panel-row";
 import { rowLink } from "@/components/student/read-text";
 import { WorkDetails } from "@/components/student/work-details";
 import { activitiesReady, activityLimit } from "@/lib/application";
 import type { Activity } from "@/lib/types";
 
+type ActivityListProps = { studentId: number; activities: Activity[] };
+
 /** Closed at first, because a student can have 15 activities. */
-export function ActivityList({ activities }: { activities: Activity[] }) {
+export function ActivityList({ studentId, activities }: ActivityListProps) {
   return (
     <details className="group/list">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-x-4 py-3">
@@ -30,9 +36,28 @@ export function ActivityList({ activities }: { activities: Activity[] }) {
               )}
             </div>
             <WorkDetails work={activity} limit={activityLimit} />
+            <FormDisclosure
+              label={
+                <>
+                  Edit<span className="sr-only">: {activity.title}</span>
+                </>
+              }
+              action={editActivity.bind(null, activity.id)}
+              deleteButton={
+                <DeleteButton
+                  question={`Delete the activity "${activity.title}"?`}
+                  action={deleteActivity.bind(null, activity.id)}
+                />
+              }
+            >
+              <ActivityFields activity={activity} />
+            </FormDisclosure>
           </PanelRow>
         ))}
       </ul>
+      <FormDisclosure label="Add an activity" action={addActivity.bind(null, studentId)}>
+        <ActivityFields />
+      </FormDisclosure>
     </details>
   );
 }
