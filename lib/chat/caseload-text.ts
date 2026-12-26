@@ -1,8 +1,17 @@
 import type { CheckedStudent } from "@/lib/checks";
 import type { School, Session, Task } from "@/lib/types";
-import { daysFromToday, distance, longDate, shortDate, timeOfDay, today } from "../dates.ts";
+import {
+  compareDates,
+  daysFromToday,
+  distance,
+  longDate,
+  shortDate,
+  timeOfDay,
+  today,
+} from "../dates.ts";
 import { findDetailsToCheck } from "../details-to-check.ts";
 import { isReviewed } from "../reviews.ts";
+import { hasMockBefore } from "../sessions.ts";
 import { findTodos } from "../todos.ts";
 import { comingUp } from "../upcoming.ts";
 
@@ -11,11 +20,12 @@ export function caseloadText(students: CheckedStudent[]) {
   const toReview = students.filter((student) => !isReviewed(student));
   const todos = findTodos(students).filter(({ doneOn }) => !doneOn);
   const dates = comingUp(students);
+  const interviews = interviewsAhead(students);
 
   return [
     `Today is ${longDate(today())}.`,
     list(
-      `NEXT TO REVIEW, most urgent first. ${toReview.length} of ${students.length} are left. The first 5:`,
+      `STUDENT LIST, most urgent first. ${toReview.length} of ${students.length} are not reviewed yet. The first 5 of them:`,
       toReview.slice(0, 5).map((student) => `${student.name}: ${whyNow(student)}`),
     ),
     list(
@@ -26,9 +36,23 @@ export function caseloadText(students: CheckedStudent[]) {
       `COMING UP in the next 7 days, ${dates.length} dates, tasks not included:`,
       dates.map(({ student, kind, text, date }) => `${student.name}: ${kind}, ${text}, ${when(date)}`),
     ),
+    list(`INTERVIEWS AHEAD at medical schools, ${interviews.length} dates:`, interviews),
     `ALL ${students.length} STUDENTS, in the order of the student list:`,
     ...students.map(studentText),
   ].join("\n\n");
+}
+
+function interviewsAhead(students: CheckedStudent[]) {
+  return students
+    .flatMap(({ name, sessions, schools }) =>
+      schools.map((school) => ({ name, sessions, school: school.name, date: school.interviewOn })),
+    )
+    .sort((a, b) => compareDates(a.date, b.date))
+    .flatMap(({ name, sessions, school, date }) => {
+      if (!date || daysFromToday(date) < 0) return [];
+      const mock = hasMockBefore(sessions, date) ? "mock interview held or booked" : "no mock interview yet";
+      return `${name}: ${school}, ${when(date)}, ${mock}`;
+    });
 }
 
 function list(title: string, lines: string[]) {

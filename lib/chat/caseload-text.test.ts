@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkStudents } from "../checks.ts";
-import { bookedSession, student, task } from "../records-for-tests.ts";
+import { bookedSession, school, student, task } from "../records-for-tests.ts";
 import { caseloadText } from "./caseload-text.ts";
 
 // In the tests today is Dec 25, 2026. See records-for-tests.ts.
@@ -23,7 +23,7 @@ const text = caseloadText(checkStudents([reviewed, daniel, maya]));
 
 test("starts with the students to review, in the order of the app", () => {
   assert.match(text, /^Today is Friday, Dec 25, 2026\./);
-  assert.match(text, /2 of 3 are left\. The first 5:\n1\. Maya: .*\n2\. Daniel: .*\n\n/);
+  assert.match(text, /2 of 3 are not reviewed yet\. The first 5 of them:\n1\. Maya: .*\n2\. Daniel: .*\n\n/);
 });
 
 test("lists what the counselor owes and what is coming up", () => {
@@ -32,7 +32,21 @@ test("lists what the counselor owes and what is coming up", () => {
 });
 
 test("says so when a list is empty", () => {
-  assert.match(caseloadText(checkStudents([reviewed])), /0 of 1 are left\. The first 5:\nNothing/);
+  assert.match(caseloadText(checkStudents([reviewed])), /0 of 1 are not reviewed yet\. The first 5 of them:\nNothing/);
+});
+
+test("says which interviews ahead have no mock interview", () => {
+  const schools = [school({ name: "Rush", interviewOn: "2027-01-07" })];
+  const past = [school({ name: "Drexel", interviewOn: "2026-12-01" })];
+  const mock = { ...bookedSession, type: "Mock interview" as const };
+  const text = caseloadText(
+    checkStudents([
+      student({ name: "Fatima", schools, sessions: [mock] }),
+      student({ name: "Jordan", schools: [...past, school({ interviewOn: "2027-01-06" })] }),
+    ]),
+  );
+
+  assert.match(text, /2 dates:\n1\. Jordan: .*, no mock interview yet\n2\. Fatima: Rush, .*, mock interview held or booked/);
 });
 
 test("leaves out finished tasks and email addresses", () => {
