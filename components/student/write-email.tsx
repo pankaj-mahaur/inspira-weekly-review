@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useId, useRef } from "react";
 import { saveEmail } from "@/actions/emails";
 import { plainButton } from "@/components/ui/button-styles";
 import { Dialog } from "@/components/ui/dialog";
@@ -23,12 +23,6 @@ export function WriteEmail({ studentId, name, address, draft }: WriteEmailProps)
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const isTypedRef = useRef(false);
-
-  // Next.js keeps a page that was left. A window open there would block the next page.
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    return () => dialog?.close();
-  }, []);
 
   function open() {
     // The draft can be newer than the fields, for example after a task was ticked.
