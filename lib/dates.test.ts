@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, daysFromToday, distance, shortDate, timeOfDay } from "./dates.ts";
+import {
+  addDays,
+  daysFromToday,
+  daysOfMonth,
+  distance,
+  shortDate,
+  timeOfDay,
+} from "./dates.ts";
 
 // Today is always Dec 25, 2026.
 
@@ -35,4 +42,11 @@ test("shows the time of a session", () => {
   // \s, because the space before PM is a special narrow one.
   assert.match(timeOfDay("2026-12-29 17:30"), /^5:30\sPM$/);
   assert.match(timeOfDay("2026-12-29 12:00"), /^12:00\sPM$/);
+});
+
+test("lists every day of a month", () => {
+  assert.equal(daysOfMonth("2027-01").length, 31);
+  assert.equal(daysOfMonth("2027-04").at(-1), "2027-04-30");
+  assert.equal(daysOfMonth("2027-02").at(-1), "2027-02-28");
+  assert.equal(daysOfMonth("2028-02").at(-1), "2028-02-29");
 });

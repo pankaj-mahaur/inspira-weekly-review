@@ -26,6 +26,13 @@ export function addDays(date: string, days: number) {
   return new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10);
 }
 
+/** Every day of a month such as "2027-01". */
+export function daysOfMonth(month: string) {
+  return Array.from({ length: 31 }, (_, index) => addDays(`${month}-01`, index)).filter(
+    (day) => day.startsWith(month),
+  );
+}
+
 /** The earliest date first, and no date last. */
 export function compareDates(a: string | null, b: string | null) {
   return (a ?? "9999").localeCompare(b ?? "9999");
@@ -42,6 +49,11 @@ function format(date: string, options: Intl.DateTimeFormatOptions) {
 export function shortDate(date: string) {
   const year = daysFromToday(date) < -300 ? "numeric" : undefined;
   return format(date, { month: "short", day: "numeric", year });
+}
+
+/** "2027-01" becomes "January 2027". */
+export function monthName(month: string) {
+  return format(`${month}-01`, { month: "long", year: "numeric" });
 }
 
 /** "Wednesday, Dec 16" */
