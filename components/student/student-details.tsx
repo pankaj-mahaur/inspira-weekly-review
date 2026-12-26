@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { FocusLinkedItem } from "@/components/student/focus-linked-item";
+import { HistoryPanel } from "@/components/student/history-panel";
 import { NotesPanel } from "@/components/student/notes-panel";
 import { ProfilePanel } from "@/components/student/profile-panel";
 import { SchoolPanel } from "@/components/student/school-panel";
@@ -32,6 +33,7 @@ export async function StudentDetails({ params }: StudentDetailsProps) {
           <TaskPanel student={student} />
           <SessionPanel studentId={student.id} sessions={student.sessions} />
           <SchoolPanel schools={student.schools} />
+          <HistoryPanel student={student} />
         </div>
         <div className="space-y-5 lg:space-y-6">
           <NotesPanel studentId={student.id} notes={student.notes} />
