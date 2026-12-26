@@ -18,7 +18,8 @@ const backupModels: Model[] = [
 export async function askModels(messages: Message[]) {
   try {
     return await firstAnswer(smartModels, messages, 10_000);
-  } catch {
+  } catch (error) {
+    console.error("The smart models did not answer", error);
     return await firstAnswer(backupModels, messages, 15_000);
   }
 }
@@ -46,8 +47,9 @@ async function ask({ id, effort }: Model, messages: Message[], signal: AbortSign
 
   // An answer that was cut off or is empty counts as no answer.
   const [choice] = choices ?? [];
-  if (choice?.finish_reason !== "stop" || !choice.message.content) {
+  const answer: string | undefined = choice?.message.content?.trim();
+  if (choice?.finish_reason !== "stop" || !answer) {
     throw new Error(`${id}: ${error?.message ?? choice?.finish_reason}`);
   }
-  return choice.message.content as string;
+  return answer;
 }
