@@ -28,7 +28,7 @@ Optional ideas: managing sessions, essay prep, AMCAS experiences, application re
 
 ## Deliver
 
-- [ ] Public URL that opens without a login
-- [ ] GitHub repository with a clear commit history
+- [x] Public URL that opens without a login
+- [x] GitHub repository with a clear commit history
 
 In the interview: present the project, explain the design with counselors in mind, and maybe build a feature live.
