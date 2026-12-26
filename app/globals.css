@@ -156,6 +156,31 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
+/* The chat fills the bottom of a phone, and sits above its round button on a wider screen. */
+.chat {
+  inset: auto 0 0;
+  width: 100%;
+  height: 85dvh;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-page);
+  color: var(--color-ink);
+  box-shadow: 0 0 2rem rgb(20 35 33 / 0.25);
+
+  @media (width >= 40rem) {
+    inset: auto 1rem 9.25rem auto;
+    width: 24rem;
+    height: min(35rem, 100dvh - 10.25rem);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+
+  /* Leaves the bar at the top of the page free. */
+  @media (width >= 64rem) {
+    inset: auto 0.5rem 5.75rem auto;
+    height: min(35rem, 100dvh - 11rem);
+  }
+}
+
 /* The tour darkens the page around one section, or all of it in a browser without position-area. */
 .tour-frame {
   position: fixed;

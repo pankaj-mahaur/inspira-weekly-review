@@ -5,7 +5,7 @@ import { TodayDate } from "@/components/dashboard/today-date";
 
 export default function DashboardPage() {
   return (
-    <main className="relative mx-auto max-w-360 px-4 pt-5 pb-16 lg:px-10">
+    <main className="relative mx-auto max-w-360 px-4 pt-5 pb-24 lg:px-10">
       <header className="flex flex-wrap items-baseline gap-x-4">
         <h1 className="font-serif text-title font-semibold">Weekly Review</h1>
         <p className="text-sm text-quiet">

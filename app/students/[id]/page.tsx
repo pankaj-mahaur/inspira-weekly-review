@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: StudentPageProps): Promise<Me
 
 export default function StudentPage({ params }: StudentPageProps) {
   return (
-    <main className="mx-auto max-w-360 px-4 pt-3 pb-28 lg:px-10 lg:pb-16">
+    <main className="mx-auto max-w-360 px-4 pt-3 pb-36 lg:px-10 lg:pb-24">
       <TextLink href="/" className="inline-flex min-h-11 items-center">
         All students
       </TextLink>

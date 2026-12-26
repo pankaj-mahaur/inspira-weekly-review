@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Figtree, Lora } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
+import { Chat } from "@/components/chat/chat";
 import { RefreshOnReturn } from "@/components/ui/refresh-on-return";
 
 const figtree = Figtree({
@@ -27,6 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         {children}
+        <Suspense>
+          <Chat />
+        </Suspense>
         <RefreshOnReturn />
       </body>
     </html>
