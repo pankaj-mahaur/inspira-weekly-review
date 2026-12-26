@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { school, student, task } from "./records-for-tests.ts";
 import { whereTheyStand } from "./where-they-stand.ts";
 
-// Today is always Dec 25, 2026.
+// In the tests today is Dec 25, 2026. See records-for-tests.ts.
 
 test("MCAT prep shows the test date", () => {
   const stage = "MCAT prep";

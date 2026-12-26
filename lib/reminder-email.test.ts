@@ -5,7 +5,7 @@ import { checkStudents } from "./checks.ts";
 import { bookedSession, student, task } from "./records-for-tests.ts";
 import { reasonToRemind, reminderEmail } from "./reminder-email.ts";
 
-// Today is always Dec 25, 2026.
+// In the tests today is Dec 25, 2026. See records-for-tests.ts.
 
 test("lists what is open for the student, not what the counselor owes", () => {
   const link = reminderEmail(

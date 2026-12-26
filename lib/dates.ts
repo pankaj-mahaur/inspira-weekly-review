@@ -1,13 +1,18 @@
 import { count } from "./count.ts";
 
-// The sample records are written around this day, so the app always shows it as today.
-export const TODAY = "2026-12-25";
-
 const DAY = 24 * 60 * 60 * 1000;
+
+// Swedish dates look like "2026-12-25", the same as in the database.
+const newYorkDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" });
+
+/** Today on the East Coast, where the application deadlines are counted. */
+export function today() {
+  return newYorkDate.format(new Date());
+}
 
 /** Negative when the date has passed. Takes a date or a session time. */
 export function daysFromToday(date: string) {
-  return (Date.parse(date.slice(0, 10)) - Date.parse(TODAY)) / DAY;
+  return (Date.parse(date.slice(0, 10)) - Date.parse(today())) / DAY;
 }
 
 /** "today", "in 12 days" or "3 days ago". */

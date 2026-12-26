@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import {
   addDays,
   daysFromToday,
@@ -7,9 +7,20 @@ import {
   distance,
   shortDate,
   timeOfDay,
+  today,
 } from "./dates.ts";
+import "./records-for-tests.ts";
 
-// Today is always Dec 25, 2026.
+// In the tests today is Dec 25, 2026. See records-for-tests.ts.
+
+test("starts a new day at midnight in New York", () => {
+  const noon = Date.now();
+  mock.timers.setTime(Date.parse("2026-12-26T04:59Z"));
+  assert.equal(today(), "2026-12-25");
+  mock.timers.setTime(Date.parse("2026-12-26T05:00Z"));
+  assert.equal(today(), "2026-12-26");
+  mock.timers.setTime(noon);
+});
 
 test("counts days from today, before and after", () => {
   assert.equal(daysFromToday("2026-12-25"), 0);

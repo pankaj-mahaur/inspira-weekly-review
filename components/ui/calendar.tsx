@@ -1,7 +1,7 @@
 "use client";
 
 import { type ComponentProps, useState } from "react";
-import { addDays, daysOfMonth, longDate, monthName, TODAY } from "@/lib/dates";
+import { addDays, daysOfMonth, longDate, monthName, today } from "@/lib/dates";
 
 type CalendarProps = {
   /** The date in the field, or "" when it is empty. */
@@ -17,7 +17,7 @@ const weekdays = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 export function Calendar({ value, min, max, popoverTarget, onPick }: CalendarProps) {
   // An empty or impossible date opens on the current month.
-  const start = value < min || value > max ? TODAY : value;
+  const start = value < min || value > max ? today() : value;
   const [month, setMonth] = useState(start.slice(0, 7));
   const days = daysOfMonth(month);
   const dayBefore = addDays(days[0], -1);
@@ -57,7 +57,7 @@ export function Calendar({ value, min, max, popoverTarget, onPick }: CalendarPro
             popoverTarget={popoverTarget}
             popoverTargetAction="hide"
             aria-label={longDate(day)}
-            aria-current={day === TODAY ? "date" : undefined}
+            aria-current={day === today() ? "date" : undefined}
             aria-pressed={day === value}
             disabled={day < min || day > max}
             onClick={() => onPick(day)}

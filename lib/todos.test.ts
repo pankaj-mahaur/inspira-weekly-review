@@ -4,7 +4,7 @@ import { checkStudents } from "./checks.ts";
 import { student, task } from "./records-for-tests.ts";
 import { findTodos, isLate } from "./todos.ts";
 
-// Today is always Dec 25, 2026.
+// In the tests today is Dec 25, 2026. See records-for-tests.ts.
 
 test("lists what the counselor owes or did today, first due date first", () => {
   const mine = (id: number, dueOn: string | null) => task({ id, dueOn, waitingOn: "Me" });

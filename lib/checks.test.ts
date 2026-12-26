@@ -4,7 +4,7 @@ import type { Session, StudentRecord, Task } from "@/lib/types";
 import { checkStudents, findReasons } from "./checks.ts";
 import { bookedSession, school, session, student, task } from "./records-for-tests.ts";
 
-// Today is always Dec 25, 2026.
+// In the tests today is Dec 25, 2026. See records-for-tests.ts.
 
 /** The reasons as "group: text", which is what the counselor reads. */
 const reasonsFor = (changes: Partial<StudentRecord>) =>

@@ -8,7 +8,7 @@ import {
   distance,
   howLate,
   shortDate,
-  TODAY,
+  today,
 } from "./dates.ts";
 import { lastSession, needsSession } from "./sessions.ts";
 
@@ -111,7 +111,7 @@ function checkInvitations({ stage, startYear, schools }: StudentRecord): Reason[
   const hasInterview = schools.some(
     (school) => school.status === "Interview" || school.interviewOn,
   );
-  const tooEarly = TODAY < `${startYear - 1}-11-01`;
+  const tooEarly = today() < `${startYear - 1}-11-01`;
   if (stage !== "Applied" || !schools.length || hasInterview || tooEarly) return [];
 
   const text = `No interviews recorded from ${count(schools.length, "school")}`;

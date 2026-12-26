@@ -1,5 +1,9 @@
 // Small records for the tests. Each test changes only what it is about.
+import { mock } from "node:test";
 import type { School, Session, StudentRecord, Task } from "@/lib/types";
+
+// In the tests it is always Friday, Dec 25, 2026, at noon in New York.
+mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-25T17:00Z") });
 
 export const bookedSession: Session = {
   id: 1,

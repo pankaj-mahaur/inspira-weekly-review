@@ -1,12 +1,11 @@
 import type { Student } from "@/lib/types";
-import { addDays, TODAY } from "./dates.ts";
+import { addDays, today } from "./dates.ts";
 
-// Reviews start fresh every Monday. getUTCDay() is 0 on a Sunday.
-const daysSinceMonday = (new Date(TODAY).getUTCDay() + 6) % 7;
-const MONDAY = addDays(TODAY, -daysSinceMonday);
-
+/** Reviews start fresh every Monday. */
 export function isReviewed({ reviewedOn }: Student) {
-  return reviewedOn !== null && reviewedOn >= MONDAY;
+  // getUTCDay() is 0 on a Sunday.
+  const daysSinceMonday = (new Date(today()).getUTCDay() + 6) % 7;
+  return reviewedOn !== null && reviewedOn >= addDays(today(), -daysSinceMonday);
 }
 
 /** The students come in order of urgency, so the first one left is the next one. */

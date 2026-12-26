@@ -4,7 +4,7 @@ import type { StudentRecord } from "@/lib/types";
 import { findDetailsToCheck } from "./details-to-check.ts";
 import { school, session, student } from "./records-for-tests.ts";
 
-// Today is always Dec 25, 2026.
+// In the tests today is Dec 25, 2026. See records-for-tests.ts.
 
 const detailsFor = (changes: Partial<StudentRecord>) =>
   findDetailsToCheck(student({ appliedBefore: "No", ...changes }));

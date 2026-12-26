@@ -2,18 +2,18 @@
 
 import { redirect } from "next/navigation";
 import { checkStudents } from "@/lib/checks";
-import { TODAY } from "@/lib/dates";
+import { today } from "@/lib/dates";
 import { listStudents, saveLastReminderOn, saveReviewedOn } from "@/lib/db/students";
 import { nextToReview } from "@/lib/reviews";
 import { showChanges } from "@/lib/show-changes";
 
 export async function setReviewed(studentId: number, isReviewed: boolean) {
-  await saveReviewedOn(studentId, isReviewed ? TODAY : null);
+  await saveReviewedOn(studentId, isReviewed ? today() : null);
   showChanges();
 }
 
 export async function reviewAndOpenNext(studentId: number) {
-  await saveReviewedOn(studentId, TODAY);
+  await saveReviewedOn(studentId, today());
   showChanges();
 
   const next = nextToReview(checkStudents(await listStudents()));
@@ -21,6 +21,6 @@ export async function reviewAndOpenNext(studentId: number) {
 }
 
 export async function recordReminder(studentId: number) {
-  await saveLastReminderOn(studentId, TODAY);
+  await saveLastReminderOn(studentId, today());
   showChanges();
 }

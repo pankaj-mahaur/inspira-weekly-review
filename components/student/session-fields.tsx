@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FollowUps } from "@/components/student/follow-ups";
 import { DateField } from "@/components/ui/date-field";
 import { Field, inputStyle } from "@/components/ui/field";
-import { timeOfDay, TODAY } from "@/lib/dates";
+import { timeOfDay, today } from "@/lib/dates";
 import { type Session, sessionStatuses, sessionTypes } from "@/lib/types";
 
 const labels: Record<Session["status"], string> = {
@@ -27,7 +27,7 @@ type SessionFieldsProps = {
 
 export function SessionFields({ isBooked, session }: SessionFieldsProps) {
   const [status, setStatus] = useState<Session["status"]>(session?.status ?? "Held");
-  const [date, time] = session?.startsAt.split(" ") ?? [TODAY];
+  const [date, time] = session?.startsAt.split(" ") ?? [today()];
   // A session can have another time, which then has to be in the list too.
   const times = !time || quarters.includes(time) ? quarters : [...quarters, time].sort();
   const statuses = sessionStatuses.filter((option) => !isBooked || option !== "Booked");
@@ -67,8 +67,8 @@ export function SessionFields({ isBooked, session }: SessionFieldsProps) {
             name="date"
             required
             defaultValue={date}
-            min={isNewBooking ? TODAY : "2000-01-01"}
-            max={isLater ? "2099-12-31" : TODAY}
+            min={isNewBooking ? today() : "2000-01-01"}
+            max={isLater ? "2099-12-31" : today()}
           />
           <Field label="Time">
             <select

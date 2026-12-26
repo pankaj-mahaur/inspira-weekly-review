@@ -4,7 +4,7 @@ import { checkStudents } from "./checks.ts";
 import { bookedSession, school, student, task } from "./records-for-tests.ts";
 import { comingUp, nextDate } from "./upcoming.ts";
 
-// Today is always Dec 25, 2026.
+// In the tests today is Dec 25, 2026. See records-for-tests.ts.
 
 const tasks = [
   task({ id: 1, dueOn: "2026-12-20" }),

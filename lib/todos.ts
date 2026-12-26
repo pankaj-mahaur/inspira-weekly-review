@@ -1,6 +1,6 @@
 import type { CheckedStudent } from "@/lib/checks";
 import type { Task } from "@/lib/types";
-import { compareDates, daysFromToday, TODAY } from "./dates.ts";
+import { compareDates, daysFromToday, today } from "./dates.ts";
 
 export type Todo = Task & { student: CheckedStudent };
 
@@ -8,7 +8,7 @@ export type Todo = Task & { student: CheckedStudent };
 export function findTodos(students: CheckedStudent[]): Todo[] {
   return students
     .flatMap((student) => student.tasks.map((task) => ({ ...task, student })))
-    .filter(({ waitingOn, doneOn }) => waitingOn === "Me" && (!doneOn || doneOn === TODAY))
+    .filter(({ waitingOn, doneOn }) => waitingOn === "Me" && (!doneOn || doneOn === today()))
     .sort((a, b) => compareDates(a.dueOn, b.dueOn));
 }
 

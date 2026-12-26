@@ -4,7 +4,7 @@ import { TodoCard } from "@/components/dashboard/todo-card";
 import { EmailReminder } from "@/components/ui/email-reminder";
 import { TextLink } from "@/components/ui/text-link";
 import type { CheckedStudent } from "@/lib/checks";
-import { distance, shortDate, TODAY } from "@/lib/dates";
+import { distance, shortDate, today } from "@/lib/dates";
 import { lastReminder, reasonToRemind, reminderEmail } from "@/lib/reminder-email";
 import { isReviewed, nextToReview } from "@/lib/reviews";
 import { lastSession, needsSession } from "@/lib/sessions";
@@ -18,7 +18,7 @@ export function ReviewSummary({ students, todos }: ReviewSummaryProps) {
   const openTodos = todos.filter(({ doneOn }) => !doneOn);
   const toBook = students.filter(needsSession);
   const toRemind = students.filter(reasonToRemind);
-  const notReminded = toRemind.filter(({ lastReminderOn }) => lastReminderOn !== TODAY);
+  const notReminded = toRemind.filter(({ lastReminderOn }) => lastReminderOn !== today());
 
   return (
     <>

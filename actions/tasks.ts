@@ -1,6 +1,6 @@
 "use server";
 
-import { TODAY } from "@/lib/dates";
+import { today } from "@/lib/dates";
 import { addTasks, removeTask, saveDoneOn, saveTask } from "@/lib/db/tasks";
 import { readTasks } from "@/lib/forms";
 import { showChanges } from "@/lib/show-changes";
@@ -25,6 +25,6 @@ export async function deleteTask(taskId: number) {
 }
 
 export async function setTaskDone(taskId: number, isDone: boolean) {
-  await saveDoneOn(taskId, isDone ? TODAY : null);
+  await saveDoneOn(taskId, isDone ? today() : null);
   showChanges();
 }

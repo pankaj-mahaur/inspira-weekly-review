@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { DateField } from "@/components/ui/date-field";
 import { Field, inputStyle } from "@/components/ui/field";
-import { TODAY } from "@/lib/dates";
+import { today } from "@/lib/dates";
 import { type Task, waitingOnOptions } from "@/lib/types";
 
 type TaskFieldsProps = {
@@ -40,7 +40,7 @@ export function TaskFields({
         label="Due date"
         name="dueOn"
         defaultValue={task?.dueOn ?? undefined}
-        min={task ? "2000-01-01" : TODAY}
+        min={task ? "2000-01-01" : today()}
         max="2099-12-31"
       />
       <Field label="Waiting on">
