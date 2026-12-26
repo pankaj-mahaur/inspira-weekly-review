@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { DateField } from "@/components/ui/date-field";
 import { Field, inputStyle } from "@/components/ui/field";
 import { TODAY } from "@/lib/dates";
@@ -9,14 +10,22 @@ type TaskFieldsProps = {
   task?: Task;
   isRequired?: boolean;
   autoFocus?: boolean;
+  /** A button at the end of the line. */
+  children?: ReactNode;
 };
 
-export function TaskFields({ label, task, isRequired, autoFocus }: TaskFieldsProps) {
+export function TaskFields({
+  label,
+  task,
+  isRequired,
+  autoFocus,
+  children,
+}: TaskFieldsProps) {
   return (
     <div
       role="group"
       aria-label={label}
-      className="grid gap-3 @lg:grid-cols-[1fr_10rem_9rem]"
+      className="grid gap-3 @lg:grid-flow-col @lg:grid-cols-[1fr_10rem_9rem]"
     >
       <Field label={label}>
         <input
@@ -47,6 +56,7 @@ export function TaskFields({ label, task, isRequired, autoFocus }: TaskFieldsPro
           ))}
         </select>
       </Field>
+      {children}
     </div>
   );
 }

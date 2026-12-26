@@ -60,6 +60,8 @@ A reviewed row turns paler but stays in place. Reviews start fresh every Monday.
 
 **Log or book a session** opens a form in the Sessions panel: took place or missed, a short note, and follow-ups with a due date and who does them. Each follow-up becomes a task. "Booked for later" asks only what and when. A booked session whose day has come gets its own **Log this session**.
 
+A follow-up can be taken out again before saving.
+
 **Add a task** opens a form in the Tasks panel: task, due date and who does it.
 
 **Edit** in the corner of a task or session opens the same form, filled in. **Delete** is inside it and asks first.
