@@ -6,11 +6,13 @@ import { Panel } from "@/components/student/panel";
 import { PanelRow } from "@/components/student/panel-row";
 import { StatementFields } from "@/components/student/statement-fields";
 import { WorkDetails } from "@/components/student/work-details";
+import { WriteEmail } from "@/components/student/write-email";
 import { statementLimit } from "@/lib/application";
+import { feedbackDraft } from "@/lib/reminder-email";
 import type { StudentRecord } from "@/lib/types";
 
 export function ApplicationPanel({ student }: { student: StudentRecord }) {
-  const { id, statement, activities } = student;
+  const { id, name, email, statement, activities } = student;
 
   return (
     <Panel id="application" title="Application" note="Limits from AMCAS">
@@ -21,6 +23,19 @@ export function ApplicationPanel({ student }: { student: StudentRecord }) {
             <WorkDetails work={statement} limit={statementLimit} />
           ) : (
             <p className="text-quiet">None recorded</p>
+          )}
+          {statement?.feedback && (
+            <div className="mt-2 text-base">
+              <WriteEmail
+                // New feedback takes the place of an email that was started before it.
+                key={`${statement.draft} ${statement.feedback}`}
+                studentId={id}
+                name={name}
+                address={email}
+                draft={feedbackDraft(name, statement)}
+                label="Email this feedback"
+              />
+            </div>
           )}
           <FormDisclosure
             // Another key closes the form after deleting, so the old draft is gone from it.

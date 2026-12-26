@@ -3,7 +3,12 @@ import { test } from "node:test";
 import type { Task } from "@/lib/types";
 import { checkStudents } from "./checks.ts";
 import { bookedSession, email, student, task } from "./records-for-tests.ts";
-import { lastEmail, reasonToRemind, reminderDraft } from "./reminder-email.ts";
+import {
+  feedbackDraft,
+  lastEmail,
+  reasonToRemind,
+  reminderDraft,
+} from "./reminder-email.ts";
 
 // In the tests today is Dec 25, 2026. See records-for-tests.ts.
 
@@ -62,4 +67,23 @@ test("reminds about late tasks and close deadlines, not what the counselor owes"
   );
   assert.equal(reasonFor({ dueOn: "2026-12-31" }), undefined);
   assert.equal(reasonFor({ dueOn: "2026-12-16", waitingOn: "Me" }), undefined);
+});
+
+test("puts the feedback on a statement into an email", () => {
+  const { text } = feedbackDraft("Ana Lucia Torres", {
+    studentId: 1,
+    draft: 2,
+    status: "In progress",
+    text: null,
+    feedback: "Shorten the ending.",
+  });
+  assert.equal(
+    text,
+    [
+      "Hi Ana Lucia,",
+      "My feedback on draft 2 of your personal statement:",
+      "Shorten the ending.",
+      "Reply to this email if anything is unclear.",
+    ].join("\n\n"),
+  );
 });

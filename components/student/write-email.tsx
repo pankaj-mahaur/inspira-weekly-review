@@ -15,10 +15,17 @@ type WriteEmailProps = {
   name: string;
   address: string;
   draft: EmailDraft;
+  label?: string;
 };
 
 /** A window with a ready draft. The counselor's own email program sends it. */
-export function WriteEmail({ studentId, name, address, draft }: WriteEmailProps) {
+export function WriteEmail({
+  studentId,
+  name,
+  address,
+  draft,
+  label = "Write email",
+}: WriteEmailProps) {
   const id = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -41,7 +48,7 @@ export function WriteEmail({ studentId, name, address, draft }: WriteEmailProps)
   return (
     <>
       <button type="button" onClick={open} className={plainButton}>
-        Write email
+        {label}
       </button>
       <Dialog
         ref={dialogRef}
