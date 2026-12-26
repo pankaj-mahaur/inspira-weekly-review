@@ -1,7 +1,7 @@
+import { EmailReminder } from "@/components/dashboard/email-reminder";
 import { ItemCard } from "@/components/dashboard/item-card";
 import { ItemSection } from "@/components/dashboard/item-section";
 import { TodoCard } from "@/components/dashboard/todo-card";
-import { EmailReminder } from "@/components/ui/email-reminder";
 import { TextLink } from "@/components/ui/text-link";
 import type { CheckedStudent } from "@/lib/checks";
 import { distance, shortDate, today } from "@/lib/dates";
