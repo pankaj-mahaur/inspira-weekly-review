@@ -71,11 +71,8 @@ export function longDate(date: string) {
   });
 }
 
-/** "2026-12-16 17:30" becomes "5:30 PM". */
+/** "17:30" becomes "5:30 PM". Takes a time or the start of a session. */
 export function timeOfDay(startsAt: string) {
-  return new Date(`${startsAt.replace(" ", "T")}Z`).toLocaleTimeString("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-    timeZone: "UTC",
-  });
+  const [hour, minute] = startsAt.slice(-5).split(":");
+  return `${Number(hour) % 12 || 12}:${minute} ${Number(hour) < 12 ? "AM" : "PM"}`;
 }

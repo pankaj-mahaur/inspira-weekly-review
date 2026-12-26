@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FollowUps } from "@/components/student/follow-ups";
 import { DateField } from "@/components/ui/date-field";
 import { Field, inputStyle } from "@/components/ui/field";
-import { TODAY } from "@/lib/dates";
+import { timeOfDay, TODAY } from "@/lib/dates";
 import { type Session, sessionStatuses, sessionTypes } from "@/lib/types";
 
 const labels: Record<Session["status"], string> = {
@@ -12,6 +12,11 @@ const labels: Record<Session["status"], string> = {
   Missed: "Student missed it",
   Booked: "Booked for later",
 };
+
+// Every quarter of an hour from 7:00 AM to 9:45 PM.
+const quarters = Array.from({ length: 15 }, (_, index) =>
+  String(index + 7).padStart(2, "0"),
+).flatMap((hour) => [`${hour}:00`, `${hour}:15`, `${hour}:30`, `${hour}:45`]);
 
 type SessionFieldsProps = {
   /** A booked session already has a type and a time, so only its result is asked. */
@@ -23,6 +28,8 @@ type SessionFieldsProps = {
 export function SessionFields({ isBooked, session }: SessionFieldsProps) {
   const [status, setStatus] = useState<Session["status"]>(session?.status ?? "Held");
   const [date, time] = session?.startsAt.split(" ") ?? [TODAY];
+  // A session can have another time, which then has to be in the list too.
+  const times = !time || quarters.includes(time) ? quarters : [...quarters, time].sort();
   const statuses = sessionStatuses.filter((option) => !isBooked || option !== "Booked");
   const isLater = status === "Booked";
   const isNewBooking = isLater && !session;
@@ -64,13 +71,21 @@ export function SessionFields({ isBooked, session }: SessionFieldsProps) {
             max={isLater ? "2099-12-31" : TODAY}
           />
           <Field label="Time">
-            <input
+            <select
               name="time"
-              type="time"
               required
-              defaultValue={time}
+              defaultValue={time ?? ""}
               className={inputStyle}
-            />
+            >
+              <option value="" hidden>
+                Choose a time
+              </option>
+              {times.map((option) => (
+                <option key={option} value={option}>
+                  {timeOfDay(option)}
+                </option>
+              ))}
+            </select>
           </Field>
         </div>
       )}

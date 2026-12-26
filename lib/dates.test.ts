@@ -39,9 +39,10 @@ test("shows a short date", () => {
 });
 
 test("shows the time of a session", () => {
-  // \s, because the space before PM is a special narrow one.
-  assert.match(timeOfDay("2026-12-29 17:30"), /^5:30\sPM$/);
-  assert.match(timeOfDay("2026-12-29 12:00"), /^12:00\sPM$/);
+  assert.equal(timeOfDay("2026-12-29 17:30"), "5:30 PM");
+  assert.equal(timeOfDay("2026-12-29 12:00"), "12:00 PM");
+  assert.equal(timeOfDay("00:15"), "12:15 AM");
+  assert.equal(timeOfDay("09:05"), "9:05 AM");
 });
 
 test("lists every day of a month", () => {
