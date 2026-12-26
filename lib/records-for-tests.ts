@@ -50,6 +50,7 @@ export function student(changes: Partial<StudentRecord> = {}): StudentRecord {
     schools: [],
     notes: [],
     emails: [],
+    activities: [],
     ...changes,
   };
 }

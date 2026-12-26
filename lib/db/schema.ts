@@ -73,4 +73,22 @@ export const createTables = `
     subject TEXT NOT NULL,
     text TEXT NOT NULL
   ) STRICT;
+
+  CREATE TABLE IF NOT EXISTS statements (
+    studentId INTEGER PRIMARY KEY REFERENCES students (id),
+    draft INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    text TEXT,
+    feedback TEXT
+  ) STRICT;
+
+  CREATE TABLE IF NOT EXISTS activities (
+    id INTEGER PRIMARY KEY,
+    studentId INTEGER NOT NULL REFERENCES students (id),
+    title TEXT NOT NULL,
+    status TEXT NOT NULL,
+    isMostMeaningful INTEGER NOT NULL,
+    text TEXT,
+    feedback TEXT
+  ) STRICT;
 `;

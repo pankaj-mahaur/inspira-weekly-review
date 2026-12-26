@@ -111,10 +111,34 @@ export type Email = {
 
 export type EmailDraft = Pick<Email, "subject" | "text">;
 
+export const progressOptions = ["In progress", "Ready"] as const;
+
+/** The newest draft of the personal statement. A student has one or none. */
+export type Statement = {
+  studentId: number;
+  draft: number;
+  status: (typeof progressOptions)[number];
+  text: string | null;
+  feedback: string | null;
+};
+
+/** One entry of the "Work and Activities" part of an application. */
+export type Activity = {
+  id: number;
+  studentId: number;
+  title: string;
+  status: (typeof progressOptions)[number];
+  isMostMeaningful: 0 | 1;
+  text: string | null;
+  feedback: string | null;
+};
+
 export type StudentRecord = Student & {
   tasks: Task[];
   sessions: Session[];
   schools: School[];
   notes: Note[];
   emails: Email[];
+  statement?: Statement;
+  activities: Activity[];
 };

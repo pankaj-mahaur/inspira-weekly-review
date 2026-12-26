@@ -1,9 +1,11 @@
 import { getDb } from "@/lib/db/connection";
 import type {
+  Activity,
   Email,
   Note,
   School,
   Session,
+  Statement,
   Student,
   StudentRecord,
   Task,
@@ -17,6 +19,11 @@ export async function listStudents(): Promise<StudentRecord[]> {
   const schools = db.prepare("SELECT * FROM schools").all() as School[];
   const notes = db.prepare("SELECT * FROM notes ORDER BY id DESC").all() as Note[];
   const emails = db.prepare("SELECT * FROM emails ORDER BY id DESC").all() as Email[];
+  const statements = db.prepare("SELECT * FROM statements").all() as Statement[];
+  // By status, so "In progress" comes before "Ready".
+  const activities = db
+    .prepare("SELECT * FROM activities ORDER BY status, id")
+    .all() as Activity[];
 
   return students.map((student) => ({
     ...student,
@@ -25,6 +32,8 @@ export async function listStudents(): Promise<StudentRecord[]> {
     schools: schools.filter(({ studentId }) => studentId === student.id),
     notes: notes.filter(({ studentId }) => studentId === student.id),
     emails: emails.filter(({ studentId }) => studentId === student.id),
+    statement: statements.find(({ studentId }) => studentId === student.id),
+    activities: activities.filter(({ studentId }) => studentId === student.id),
   }));
 }
 
