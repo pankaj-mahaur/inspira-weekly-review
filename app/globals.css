@@ -87,6 +87,27 @@ body {
   }
 }
 
+/* Our own calendar takes the place of the one from the browser. */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* It opens in the middle of the screen on a phone, and under its button on a wider screen. */
+.calendar {
+  margin: auto;
+}
+
+@media (width >= 40rem) {
+  @supports (position-area: bottom) {
+    .calendar {
+      inset: auto;
+      margin: 0.25rem 0;
+      position-area: bottom span-left;
+      position-try-fallbacks: flip-block;
+    }
+  }
+}
+
 /* The page stays still behind the open panel. */
 :root:has(dialog[open]) {
   overflow: hidden;

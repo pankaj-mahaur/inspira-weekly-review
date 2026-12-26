@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FollowUps } from "@/components/student/follow-ups";
+import { DateField } from "@/components/ui/date-field";
 import { Field, inputStyle } from "@/components/ui/field";
 import { TODAY } from "@/lib/dates";
 import { type Session, sessionStatuses, sessionTypes } from "@/lib/types";
@@ -54,17 +55,14 @@ export function SessionFields({ isBooked, session }: SessionFieldsProps) {
               ))}
             </select>
           </Field>
-          <Field label="Date">
-            <input
-              name="date"
-              type="date"
-              required
-              defaultValue={date}
-              min={isNewBooking ? TODAY : "2000-01-01"}
-              max={isLater ? "2099-12-31" : TODAY}
-              className={inputStyle}
-            />
-          </Field>
+          <DateField
+            label="Date"
+            name="date"
+            required
+            defaultValue={date}
+            min={isNewBooking ? TODAY : "2000-01-01"}
+            max={isLater ? "2099-12-31" : TODAY}
+          />
           <Field label="Time">
             <input
               name="time"

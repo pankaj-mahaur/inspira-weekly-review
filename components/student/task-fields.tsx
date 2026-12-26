@@ -1,3 +1,4 @@
+import { DateField } from "@/components/ui/date-field";
 import { Field, inputStyle } from "@/components/ui/field";
 import { TODAY } from "@/lib/dates";
 import { type Task, waitingOnOptions } from "@/lib/types";
@@ -26,16 +27,13 @@ export function TaskFields({ label, task, isRequired, autoFocus }: TaskFieldsPro
           className={inputStyle}
         />
       </Field>
-      <Field label="Due date">
-        <input
-          name="dueOn"
-          type="date"
-          defaultValue={task?.dueOn ?? undefined}
-          min={task ? "2000-01-01" : TODAY}
-          max="2099-12-31"
-          className={inputStyle}
-        />
-      </Field>
+      <DateField
+        label="Due date"
+        name="dueOn"
+        defaultValue={task?.dueOn ?? undefined}
+        min={task ? "2000-01-01" : TODAY}
+        max="2099-12-31"
+      />
       <Field label="Waiting on">
         <select
           name="waitingOn"
