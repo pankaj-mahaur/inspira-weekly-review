@@ -14,7 +14,7 @@ All 36 students are fictional, and their dates move along every week. Changes ar
 4. **Go on.** "Reviewed, next student" opens the next one.
 5. **Finish.** A summary shows what you owe, who has no session booked and who to remind.
 
-A short tour explains the screen on the first visit.
+A short tour explains the screen on the first visit. New to the app? The [welcome page](https://inspira.pankaj-mahaur.com/welcome) shows the idea in one minute.
 
 ## The AI helper
 
