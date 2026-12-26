@@ -23,7 +23,7 @@ Each step is made of small commits.
 - [x] 9. Student page, reviewed, tick a task, email reminder
 - [x] 10. Log a session, with follow-ups that become tasks, and add a task
 - [x] 11. End-of-review summary
-- [ ] 12. Put it online, finish the README, do one timed 20 minute review
+- [x] 12. Put it online, finish the README, do one timed 20 minute review
 - [x] 13. A small AI helper that answers questions about the students. It takes the place of AI that suggests tasks
 
 ## Decisions
