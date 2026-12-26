@@ -64,6 +64,8 @@ A reviewed row turns paler but stays in place. Reviews start fresh every Monday.
 
 **Edit** in the corner of a task or session opens the same form, filled in. **Delete** is inside it and asks first.
 
+**Cancel** closes a form. It asks "Discard your changes?" only when something was changed. **Reviewed, next student** asks too while a form is open.
+
 ## 3. End-of-review summary
 
 Opens in the side panel after the last student is reviewed, or any time from "12 of 36 reviewed" in the summary line. When everyone is reviewed, the main button says **See your summary**.
