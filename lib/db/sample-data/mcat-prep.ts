@@ -39,6 +39,9 @@ export const mcatPrepStudents: SampleStudent[] = [
       { startsAt: "2026-12-03 16:00", type: "Planning", status: "Held", notes: "Work shifts keep moving. Agreed on 90 minutes of study each morning before class." },
     ],
     schools: [],
+    notes: [
+      { writtenOn: "2026-12-03", text: "Works evenings and weekends. Mornings before 11 are best for a call." },
+    ],
   },
   {
     id: 2,
@@ -153,6 +156,9 @@ export const mcatPrepStudents: SampleStudent[] = [
       { startsAt: "2026-12-15 18:00", type: "Check-in", status: "Held", notes: "On plan. 509 on the second practice test." },
     ],
     schools: [],
+    notes: [
+      { writtenOn: "2026-11-20", text: "Night shifts in the emergency department. Never call before noon." },
+    ],
   },
   {
     id: 5,

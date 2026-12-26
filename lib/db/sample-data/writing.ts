@@ -39,6 +39,10 @@ export const writingStudents: SampleStudent[] = [
       { startsAt: "2026-12-01 16:00", type: "Essay review", status: "Held", notes: "Agreed to open with the clinic story about the interpreter. New draft due in two weeks." },
     ],
     schools: [],
+    notes: [
+      { writtenOn: "2026-11-10", text: "Talks a draft through first. Written comments alone make her freeze." },
+      { writtenOn: "2026-12-01", text: "Works mornings at the clinic. Call after 4 PM." },
+    ],
   },
   {
     id: 10,
@@ -192,6 +196,9 @@ export const writingStudents: SampleStudent[] = [
       { startsAt: "2026-12-11 10:00", type: "Essay review", status: "Held", notes: "Good voice. Too many stories, pick one." },
     ],
     schools: [],
+    notes: [
+      { writtenOn: "2026-11-18", text: "Start with what does not work yet. She prefers it that way." },
+    ],
   },
   {
     id: 14,
@@ -234,6 +241,9 @@ export const writingStudents: SampleStudent[] = [
       { name: "University of Connecticut", status: "Planned", interviewOn: null, note: null },
       { name: "Quinnipiac (Netter)", status: "Planned", interviewOn: null, note: null },
       { name: "Tufts", status: "Planned", interviewOn: null, note: null },
+    ],
+    notes: [
+      { writtenOn: "2026-12-04", text: "His mother joins the calls. Send both the main points after." },
     ],
   },
   {

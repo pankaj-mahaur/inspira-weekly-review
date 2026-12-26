@@ -130,6 +130,9 @@ export const interviewStudents: SampleStudent[] = [
       { name: "Utah", status: "Applied", interviewOn: null, note: null },
       { name: "New Mexico", status: "Applied", interviewOn: null, note: "High school in New Mexico" },
     ],
+    notes: [
+      { writtenOn: "2026-11-30", text: "On the mountain Friday to Sunday, without a signal." },
+    ],
   },
   {
     id: 25,
@@ -218,6 +221,9 @@ export const interviewStudents: SampleStudent[] = [
       { name: "Texas A&M", status: "Interview", interviewOn: "2026-10-22", note: null },
       { name: "UTMB", status: "Applied", interviewOn: null, note: null },
     ],
+    notes: [
+      { writtenOn: "2026-12-17", text: "His parents live near San Antonio. That matters more to him than rank." },
+    ],
   },
   {
     id: 27,
@@ -304,6 +310,9 @@ export const interviewStudents: SampleStudent[] = [
       { name: "A.T. Still", status: "Interview", interviewOn: "2027-01-19", note: null },
       { name: "Arkansas (Osteopathic)", status: "Applied", interviewOn: null, note: null },
     ],
+    notes: [
+      { writtenOn: "2026-12-08", text: "Works 24-hour shifts. Ask for his roster before booking." },
+    ],
   },
   {
     id: 29,
@@ -346,6 +355,9 @@ export const interviewStudents: SampleStudent[] = [
       { name: "Loyola (Stritch)", status: "Applied", interviewOn: null, note: null },
       { name: "UIC", status: "Applied", interviewOn: null, note: null },
       { name: "Rosalind Franklin", status: "Applied", interviewOn: null, note: null },
+    ],
+    notes: [
+      { writtenOn: "2026-11-24", text: "First in her family to apply. Explain each step, not only the date." },
     ],
   },
   {

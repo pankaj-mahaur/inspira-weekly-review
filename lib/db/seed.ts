@@ -18,12 +18,13 @@ const sampleStudents = [
 
 export function addSampleStudents(db: DatabaseSync) {
   db.exec("BEGIN");
-  for (const { tasks, sessions, schools, ...student } of sampleStudents) {
+  for (const { tasks, sessions, schools, notes = [], ...student } of sampleStudents) {
     const studentId = student.id;
     insert(db, "students", student);
     tasks.forEach((task) => insert(db, "tasks", { studentId, ...task }));
     sessions.forEach((session) => insert(db, "sessions", { studentId, ...session }));
     schools.forEach((school) => insert(db, "schools", { studentId, ...school }));
+    notes.forEach((note) => insert(db, "notes", { studentId, ...note }));
   }
   db.exec("COMMIT");
 }
