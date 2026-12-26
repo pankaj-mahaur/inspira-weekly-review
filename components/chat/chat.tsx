@@ -22,6 +22,11 @@ export function Chat() {
     buttonRef.current?.focus();
   }
 
+  /** On a phone the chat covers the page that opens. */
+  function showPage() {
+    if (matchMedia("(width < 40rem)").matches) panelRef.current?.hidePopover();
+  }
+
   function askReady(question: string) {
     if (!isWaiting) ask(question);
   }
@@ -72,7 +77,12 @@ export function Chat() {
               Ask about your students or this app. I read the same records you see and cannot
               change them.
             </p>
-            <ChatMessages messages={messages} status={status} onTryAgain={tryAgain} />
+            <ChatMessages
+              messages={messages}
+              status={status}
+              onTryAgain={tryAgain}
+              onOpenStudent={showPage}
+            />
             <ReadyQuestions isStudentPage={Boolean(id)} onAsk={askReady} />
           </div>
           <form onSubmit={askTyped} className="border-t border-line p-3">

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { ChatAnswer } from "@/components/chat/chat-answer";
 import type { ChatMessage, ChatStatus } from "@/components/chat/use-chat";
 import { mainButton } from "@/components/ui/button-styles";
 
@@ -6,9 +7,15 @@ type ChatMessagesProps = {
   messages: ChatMessage[];
   status: ChatStatus;
   onTryAgain: () => void;
+  onOpenStudent: () => void;
 };
 
-export function ChatMessages({ messages, status, onTryAgain }: ChatMessagesProps) {
+export function ChatMessages({
+  messages,
+  status,
+  onTryAgain,
+  onOpenStudent,
+}: ChatMessagesProps) {
   const lastQuestionRef = useRef<HTMLParagraphElement>(null);
   const lastQuestion = messages.findLastIndex(({ role }) => role === "user");
 
@@ -19,7 +26,7 @@ export function ChatMessages({ messages, status, onTryAgain }: ChatMessagesProps
 
   return (
     <div role="log" className="space-y-3">
-      {messages.map(({ role, content }, index) =>
+      {messages.map(({ role, content, students = [] }, index) =>
         role === "user" ? (
           <p
             key={index}
@@ -29,9 +36,12 @@ export function ChatMessages({ messages, status, onTryAgain }: ChatMessagesProps
             {content}
           </p>
         ) : (
-          <p key={index} className="whitespace-pre-line">
-            {content}
-          </p>
+          <ChatAnswer
+            key={index}
+            text={content}
+            students={students}
+            onOpenStudent={onOpenStudent}
+          />
         ),
       )}
       {status === "waiting" && <p className="text-quiet">Looking through your students...</p>}

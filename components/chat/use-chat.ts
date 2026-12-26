@@ -1,8 +1,13 @@
 import { useState } from "react";
+import type { Student } from "@/lib/types";
+
+export type NamedStudent = Pick<Student, "id" | "name">;
 
 export type ChatMessage = {
   role: "user" | "assistant";
   content: string;
+  /** The students named in an answer. */
+  students?: NamedStudent[];
 };
 
 export type ChatStatus = "ready" | "waiting" | "failed";
@@ -18,10 +23,13 @@ export function useChat(studentId: number | null) {
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
-        body: JSON.stringify({ messages: conversation.slice(-5), studentId }),
+        body: JSON.stringify({
+          messages: conversation.slice(-5).map(({ role, content }) => ({ role, content })),
+          studentId,
+        }),
       });
-      const { answer } = await response.json();
-      setMessages([...conversation, { role: "assistant", content: answer }]);
+      const { answer, students } = await response.json();
+      setMessages([...conversation, { role: "assistant", content: answer, students }]);
       setStatus("ready");
     } catch {
       setStatus("failed");
