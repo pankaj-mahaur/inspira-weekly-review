@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import { focusItem, scrollToItem } from "@/components/student/focus-item";
 import { plainButton } from "@/components/ui/button-styles";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -37,14 +38,14 @@ export function FormDisclosure({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openedWithRef = useRef("");
   const savedRowRef = useRef("");
-  const [timesClosed, setTimesClosed] = useState(0);
+  const [timesFilled, setTimesFilled] = useState(0);
 
   // A new or moved row is not in its place right after saving. This waits until it is.
   useEffect(() => {
     focusItem(savedRowRef.current);
     // Only once, not again when the counselor comes back to this page.
     savedRowRef.current = "";
-  }, [timesClosed]);
+  }, [timesFilled]);
 
   async function save(form: FormData) {
     const row = await action(form);
@@ -53,7 +54,7 @@ export function FormDisclosure({
     // This form can disappear with the save, and then the effect does not run.
     focusItem(row);
     savedRowRef.current = row;
-    startTransition(() => setTimesClosed((times) => times + 1));
+    startTransition(() => setTimesFilled((times) => times + 1));
   }
 
   /** Everything in the form as one text, to see if something was changed. */
@@ -69,7 +70,6 @@ export function FormDisclosure({
   function discard() {
     detailsRef.current?.removeAttribute("open");
     detailsRef.current?.querySelector("summary")?.focus();
-    setTimesClosed((times) => times + 1);
   }
 
   return (
@@ -77,6 +77,8 @@ export function FormDisclosure({
       ref={detailsRef}
       onToggle={(event) => {
         if (!event.currentTarget.open || !formRef.current) return;
+        // The row can be newer than the fields, for example after a save in another tab.
+        flushSync(() => setTimesFilled((times) => times + 1));
         openedWithRef.current = readForm();
         // A long text above the form can push it off the screen.
         scrollToItem(formRef.current, "nearest");
@@ -99,8 +101,8 @@ export function FormDisclosure({
         action={save}
         className="mt-3 space-y-4 rounded-card bg-calm p-4"
       >
-        {/* The key fills the fields again each time the form closes. */}
-        <Fragment key={timesClosed}>{children}</Fragment>
+        {/* The key fills the fields again each time the form opens. */}
+        <Fragment key={timesFilled}>{children}</Fragment>
         <div className="flex flex-wrap gap-2">
           <SaveButton />
           <button
