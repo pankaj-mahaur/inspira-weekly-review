@@ -1,7 +1,12 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { addSession, saveResult } from "@/lib/db/sessions";
+import {
+  addSession,
+  removeSession,
+  saveResult,
+  saveSession,
+} from "@/lib/db/sessions";
 import { addTasks } from "@/lib/db/tasks";
 import { readResult, readSession, readTasks } from "@/lib/forms";
 
@@ -21,4 +26,16 @@ export async function logBookedSession(
   await addTasks(studentId, readTasks(form));
   refresh();
   return `session-${sessionId}`;
+}
+
+export async function editSession(sessionId: number, form: FormData) {
+  await saveSession(sessionId, readSession(form));
+  refresh();
+  return `session-${sessionId}`;
+}
+
+export async function deleteSession(sessionId: number) {
+  await removeSession(sessionId);
+  refresh();
+  return "sessions";
 }

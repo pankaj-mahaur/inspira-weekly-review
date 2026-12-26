@@ -12,11 +12,19 @@ const labels: Record<Session["status"], string> = {
   Booked: "Booked for later",
 };
 
-/** A booked session already has a type and a time, so only its result is asked. */
-export function SessionFields({ isBooked }: { isBooked: boolean }) {
-  const [status, setStatus] = useState<Session["status"]>("Held");
+type SessionFieldsProps = {
+  /** A booked session already has a type and a time, so only its result is asked. */
+  isBooked?: boolean;
+  /** The session to edit. Without it, the fields are for a new session. */
+  session?: Session;
+};
+
+export function SessionFields({ isBooked, session }: SessionFieldsProps) {
+  const [status, setStatus] = useState<Session["status"]>(session?.status ?? "Held");
+  const [date, time] = session?.startsAt.split(" ") ?? [TODAY];
   const statuses = sessionStatuses.filter((option) => !isBooked || option !== "Booked");
   const isLater = status === "Booked";
+  const isNewBooking = isLater && !session;
 
   return (
     <>
@@ -40,7 +48,7 @@ export function SessionFields({ isBooked }: { isBooked: boolean }) {
       {!isBooked && (
         <div className="grid gap-3 @lg:grid-cols-3">
           <Field label="Type">
-            <select name="type" className={inputStyle}>
+            <select name="type" defaultValue={session?.type} className={inputStyle}>
               {sessionTypes.map((type) => (
                 <option key={type}>{type}</option>
               ))}
@@ -51,24 +59,35 @@ export function SessionFields({ isBooked }: { isBooked: boolean }) {
               name="date"
               type="date"
               required
-              defaultValue={TODAY}
-              min={isLater ? TODAY : "2000-01-01"}
+              defaultValue={date}
+              min={isNewBooking ? TODAY : "2000-01-01"}
               max={isLater ? "2099-12-31" : TODAY}
               className={inputStyle}
             />
           </Field>
           <Field label="Time">
-            <input name="time" type="time" required className={inputStyle} />
+            <input
+              name="time"
+              type="time"
+              required
+              defaultValue={time}
+              className={inputStyle}
+            />
           </Field>
         </div>
       )}
 
       {/* Hidden, not removed, so a wrong click does not lose the notes. */}
-      <fieldset hidden={isLater} disabled={isLater} className="space-y-4">
+      <fieldset hidden={isLater} disabled={isNewBooking} className="space-y-4">
         <Field label="Notes">
-          <textarea name="notes" rows={3} className={inputStyle} />
+          <textarea
+            name="notes"
+            rows={3}
+            defaultValue={session?.notes ?? ""}
+            className={inputStyle}
+          />
         </Field>
-        <FollowUps />
+        {!session && <FollowUps />}
       </fieldset>
     </>
   );
