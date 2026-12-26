@@ -31,7 +31,7 @@ export const decisionStudents: SampleStudent[] = [
     lastReminderOn: null,
     reviewedOn: null,
     tasks: [
-      { title: "Deposit for Nova Southeastern", kind: "Deadline", dueOn: "2026-12-31", waitingOn: "Student", note: "Offer came Dec 1", doneOn: null },
+      { title: "Deposit for Nova Southeastern", kind: "Deadline", dueOn: "2026-12-31", waitingOn: "Student", note: "Offer letter received", doneOn: null },
     ],
     sessions: [
       { startsAt: "2027-01-11 12:00", type: "Planning", status: "Booked", notes: null },
@@ -122,7 +122,7 @@ export const decisionStudents: SampleStudent[] = [
       { startsAt: "2026-12-19 11:00", type: "Check-in", status: "Held", notes: "Two offers. May ask Brown to hold her place for a year so she can finish the fellowship." },
     ],
     schools: [
-      { name: "Mount Sinai (Icahn)", status: "Interview", interviewOn: "2026-10-08", note: "Decisions come from January" },
+      { name: "Mount Sinai (Icahn)", status: "Interview", interviewOn: "2026-10-08", note: "Decisions come later" },
       { name: "Rutgers (NJMS)", status: "Accepted", interviewOn: "2026-10-20", note: null },
       { name: "Brown", status: "Accepted", interviewOn: "2026-10-22", note: null },
       { name: "Yale", status: "Applied", interviewOn: null, note: null },
@@ -161,7 +161,7 @@ export const decisionStudents: SampleStudent[] = [
       { title: "Decide on letter of intent", kind: "Task", dueOn: "2027-01-15", waitingOn: "Student", note: "One school only", doneOn: null },
     ],
     sessions: [
-      { startsAt: "2026-12-10 17:00", type: "Check-in", status: "Held", notes: "On two waitlists. She also mentioned a Tufts interview on Jan 27, not in the school list yet." },
+      { startsAt: "2026-12-10 17:00", type: "Check-in", status: "Held", notes: "On two waitlists. She also mentioned a Tufts interview next month, not in the school list yet." },
     ],
     schools: [
       { name: "UMass Chan", status: "Waitlisted", interviewOn: "2026-10-29", note: null },

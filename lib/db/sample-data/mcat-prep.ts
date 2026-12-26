@@ -74,7 +74,7 @@ export const mcatPrepStudents: SampleStudent[] = [
     ],
     sessions: [
       { startsAt: "2026-12-29 17:30", type: "Planning", status: "Booked", notes: null },
-      { startsAt: "2026-12-10 17:30", type: "Check-in", status: "Held", notes: "Scores are flat. Reading section is the weak one. Decide on the test date before Jan 5." },
+      { startsAt: "2026-12-10 17:30", type: "Check-in", status: "Held", notes: "Scores are flat. Reading section is the weak one. Decide on the test date while it can still be changed." },
     ],
     schools: [],
   },

@@ -74,7 +74,7 @@ export const interviewStudents: SampleStudent[] = [
     lastReminderOn: null,
     reviewedOn: null,
     tasks: [
-      { title: "Feedback on update letter", kind: "Task", dueOn: "2026-12-23", waitingOn: "Me", note: "He sent it Dec 18", doneOn: null },
+      { title: "Feedback on update letter", kind: "Task", dueOn: "2026-12-23", waitingOn: "Me", note: "He has sent it", doneOn: null },
       { title: "Thank-you notes", kind: "Task", dueOn: "2027-01-05", waitingOn: "Student", note: null, doneOn: null },
     ],
     sessions: [
@@ -297,7 +297,7 @@ export const interviewStudents: SampleStudent[] = [
     ],
     sessions: [
       { startsAt: "2026-12-28 09:00", type: "Mock interview", status: "Booked", notes: null },
-      { startsAt: "2026-12-09 09:00", type: "Check-in", status: "Held", notes: "First interview felt good. Second one is in January." },
+      { startsAt: "2026-12-09 09:00", type: "Check-in", status: "Held", notes: "First interview felt good. Second one is next month." },
     ],
     schools: [
       { name: "Kansas City", status: "Interview", interviewOn: "2026-12-04", note: null },

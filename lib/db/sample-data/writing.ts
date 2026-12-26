@@ -36,7 +36,7 @@ export const writingStudents: SampleStudent[] = [
       { title: "Letter from Dr. Hale", kind: "Task", dueOn: "2027-01-20", waitingOn: "Letter writer", note: null, doneOn: null },
     ],
     sessions: [
-      { startsAt: "2026-12-01 16:00", type: "Essay review", status: "Held", notes: "Agreed to open with the clinic story about the interpreter. New draft due Dec 16." },
+      { startsAt: "2026-12-01 16:00", type: "Essay review", status: "Held", notes: "Agreed to open with the clinic story about the interpreter. New draft due in two weeks." },
     ],
     schools: [],
   },
@@ -112,7 +112,7 @@ export const writingStudents: SampleStudent[] = [
       { title: "Personal statement draft", kind: "Task", dueOn: "2027-01-05", waitingOn: "Student", note: "First draft", doneOn: null },
     ],
     sessions: [
-      { startsAt: "2026-11-20 18:30", type: "Planning", status: "Held", notes: "Busy until the school break. Said he would write to book in December." },
+      { startsAt: "2026-11-20 18:30", type: "Planning", status: "Held", notes: "Busy with exams. Said he would write to book." },
     ],
     schools: [],
   },
@@ -343,7 +343,7 @@ export const writingStudents: SampleStudent[] = [
     lastReminderOn: null,
     reviewedOn: null,
     tasks: [
-      { title: "Feedback on personal statement", kind: "Task", dueOn: "2026-12-30", waitingOn: "Me", note: "Draft 3, sent Dec 20", doneOn: null },
+      { title: "Feedback on personal statement", kind: "Task", dueOn: "2026-12-30", waitingOn: "Me", note: "Draft 3, sent to you", doneOn: null },
       { title: "Letter from Dr. Amoah", kind: "Task", dueOn: "2027-01-25", waitingOn: "Letter writer", note: null, doneOn: null },
     ],
     sessions: [

@@ -36,7 +36,7 @@ export const appliedStudents: SampleStudent[] = [
     ],
     sessions: [
       { startsAt: "2026-12-30 17:00", type: "Essay review", status: "Booked", notes: null },
-      { startsAt: "2026-12-16 17:00", type: "Essay review", status: "Held", notes: "Two answers done. The third asks about a setback, he will use this year. Casper test is booked for Jan 5, Temple needs it." },
+      { startsAt: "2026-12-16 17:00", type: "Essay review", status: "Held", notes: "Two answers done. The third asks about a setback, he will use this year. Casper test is booked, Temple needs it." },
     ],
     schools: [
       { name: "Temple", status: "Applied", interviewOn: null, note: null },
