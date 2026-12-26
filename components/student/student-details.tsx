@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { FocusLinkedItem } from "@/components/student/focus-linked-item";
 import { ProfilePanel } from "@/components/student/profile-panel";
@@ -11,7 +12,11 @@ import { getStudent } from "@/lib/db/students";
 
 type StudentDetailsProps = Pick<PageProps<"/students/[id]">, "params">;
 
+/** The browser may keep this for a minute, so a link can load it before the click. */
 export async function StudentDetails({ params }: StudentDetailsProps) {
+  "use cache: private";
+  cacheLife({ stale: 60 });
+
   const { id } = await params;
   const record = await getStudent(Number(id));
   if (!record) notFound();

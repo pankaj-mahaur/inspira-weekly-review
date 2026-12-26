@@ -37,4 +37,5 @@ Each step is made of small commits.
 | Homepage | None, the app opens on the dashboard | An extra page puts a click before the urgent students |
 | "Today" in the app | Always Dec 25, 2026, shown in the header | Otherwise every sample task looks late in a few weeks |
 | Filters, search and tabs | Switch in the browser, the address changes too | All students are on the page already, so nobody waits for the server. A second open tab shows new changes after a refresh |
+| Opening a student | Loaded when the counselor points at the name, kept in the browser for a minute | The page opens at once, and every save clears it |
 | Hosting | Our own server, at inspira.pankaj-mahaur.com | SQLite is a file, so saved changes need a permanent disk |

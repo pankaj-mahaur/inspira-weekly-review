@@ -37,7 +37,7 @@ export async function Dashboard() {
   return (
     <>
       {next ? (
-        <Link href={`/students/${next.id}`} className={nextButton}>
+        <Link href={`/students/${next.id}`} prefetch className={nextButton}>
           Next: {next.name}
         </Link>
       ) : (

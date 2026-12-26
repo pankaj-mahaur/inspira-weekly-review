@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { StudentLink } from "@/components/ui/student-link";
 
 type ItemCardProps = {
   href: string;
@@ -12,9 +12,12 @@ export function ItemCard({ href, before, after, children }: ItemCardProps) {
   return (
     <li className="flex rounded-card border border-line bg-card text-sm shadow-xs hover:border-field">
       {before}
-      <Link href={href} className="flex flex-1 items-baseline rounded-card px-3.5 py-3 text-pretty">
+      <StudentLink
+        href={href}
+        className="flex flex-1 items-baseline rounded-card px-3.5 py-3 text-pretty"
+      >
         {children}
-      </Link>
+      </StudentLink>
       {after}
     </li>
   );

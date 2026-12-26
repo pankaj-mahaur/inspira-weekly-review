@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { ReviewButton } from "@/components/dashboard/review-button";
 import { groupColors } from "@/components/ui/group-colors";
-import { TextLink } from "@/components/ui/text-link";
+import { StudentLink } from "@/components/ui/student-link";
+import { textLink } from "@/components/ui/text-link";
 import type { CheckedStudent } from "@/lib/checks";
 import { distance, shortDate } from "@/lib/dates";
 import { nextDate } from "@/lib/upcoming";
@@ -30,9 +30,9 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
       className={`${studentColumns} border-line text-sm max-lg:gap-2 max-lg:rounded-card max-lg:border max-lg:p-3.5 max-lg:shadow-xs lg:items-baseline lg:py-3 lg:hover:bg-page ${reviewed ? "bg-page text-quiet [&_a]:font-normal [&_a]:text-quiet" : "max-lg:bg-card"}`}
     >
       <div>
-        <TextLink href={page} className="block text-base">
+        <StudentLink href={page} className={`${textLink} block text-base`}>
           {name}
-        </TextLink>
+        </StudentLink>
         <p className="text-quiet">
           {stage} · starts {startYear}
         </p>
@@ -47,12 +47,12 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
           <ul className="space-y-1.5 lg:space-y-1">
             {reasons.map(({ group, text, anchor }) => (
               <li key={anchor} className="text-balance first:text-base">
-                <Link
+                <StudentLink
                   href={`${page}#${anchor}`}
                   className={`block rounded-lg p-2.5 font-medium underline-offset-4 hover:underline lg:bg-transparent lg:p-0 ${groupColors[group].text} ${groupColors[group].fill}`}
                 >
                   {text}
-                </Link>
+                </StudentLink>
               </li>
             ))}
           </ul>
@@ -63,7 +63,7 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
       )}
 
       {upcoming ? (
-        <Link href={`${page}#${upcoming.anchor}`} className="max-lg:col-span-2 max-lg:py-1">
+        <StudentLink href={`${page}#${upcoming.anchor}`} className="max-lg:col-span-2 max-lg:py-1">
           <span className={dateLink}>
             {shortDate(upcoming.date)}, {distance(upcoming.date)}
           </span>{" "}
@@ -71,7 +71,7 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
             <span className="lg:hidden">· </span>
             {upcoming.text}
           </span>
-        </Link>
+        </StudentLink>
       ) : (
         <p className="text-quiet max-lg:col-span-2">No date recorded</p>
       )}
@@ -79,18 +79,18 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
       <div className="max-lg:hidden">
         <p>
           {last ? (
-            <Link href={`${page}#session-${last.id}`} className={dateLink}>
+            <StudentLink href={`${page}#session-${last.id}`} className={dateLink}>
               Last {shortDate(last.startsAt)}
-            </Link>
+            </StudentLink>
           ) : (
             <span className="text-quiet">None yet</span>
           )}
         </p>
         <p>
           {next ? (
-            <Link href={`${page}#session-${next.id}`} className={dateLink}>
+            <StudentLink href={`${page}#session-${next.id}`} className={dateLink}>
               Next {shortDate(next.startsAt)}
-            </Link>
+            </StudentLink>
           ) : (
             <span className="text-quiet">None booked</span>
           )}
