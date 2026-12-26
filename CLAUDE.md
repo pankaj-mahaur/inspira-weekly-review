@@ -38,7 +38,9 @@ lib/
   todos.ts                what the counselor owes
   reviews.ts              who is reviewed this week, and who is next
   details-to-check.ts     details that disagree or are missing
-  reminder-email.ts       who to remind, and the draft email
+  reminder-email.ts       who to remind, the draft, and the date of the last email
+  mail-link.ts            opens a draft in the counselor's own email program
+  history.ts              what happened with a student, newest first
   forms.ts                reads what a form sends
   sessions.ts             the last and next session, who needs one, and mock interviews
   dashboard-address.ts    the filters in the address

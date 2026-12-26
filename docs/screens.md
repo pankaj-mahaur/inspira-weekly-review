@@ -53,12 +53,14 @@ A reviewed row turns paler but stays in place. Reviews start fresh every Monday.
 
 | # | Panel | Rows and columns | Links to |
 |---|---|---|---|
-| 1 | Header | Name, group, pronouns, goal, start year, stage. Buttons: **Email reminder**, **Reviewed, next student** | Next student not yet reviewed |
+| 1 | Header | Name, group, pronouns, goal, start year, stage. Buttons: **Write email**, **Reviewed, next student** | Next student not yet reviewed |
 | 2 | Why now | Every reason, most important first | The task, session, school or detail that caused it |
 | 3 | Tasks | Done · Task · Due · Waiting on · Note | A done task clears its reason, here and on home |
 | 4 | Sessions | Date · Type · Result · Notes, plus the next session | A follow-up from a session becomes a task |
 | 5 | Schools | School · Status · Interview date · Note | An interview date shows in Coming up |
-| 6 | Profile | Details to check first, then education, GPA, MCAT, experience, goals, own words | A detail about a session or school opens it |
+| 6 | History | Date · What happened, newest first: emails, sessions, finished tasks | The task or session. An email opens its text |
+| 7 | My notes | Date · Text, newest first. At the top right on a wide screen | |
+| 8 | Profile | Details to check first, then education, GPA, MCAT, experience, goals, own words | A detail about a session or school opens it |
 
 **Log or book a session** opens a form in the Sessions panel: took place or missed, a short note, and follow-ups with a due date and who does them. Each follow-up becomes a task. "Booked for later" asks only what and when. A booked session whose day has come gets its own **Log this session**.
 
@@ -66,7 +68,11 @@ A follow-up can be taken out again before saving.
 
 **Add a task** opens a form in the Tasks panel: task, due date and who does it.
 
-**Edit** in the corner of a task or session opens the same form, filled in. **Delete** is inside it and asks first.
+**Add a note** opens a form in My notes with one text field.
+
+**Write email** opens a window with a ready draft. The subject and message can be changed. **Open in my email** opens it in the counselor's own email program and keeps the text in History. The app does not send anything itself: that needs an email service and a login. Closing the window keeps what was typed.
+
+**Edit** in the corner of a task, session or note opens the same form, filled in. **Delete** is inside it and asks first.
 
 **Cancel** closes a form. It asks "Discard your changes?" only when something was changed. **Reviewed, next student** asks too while a form is open.
 
@@ -78,7 +84,7 @@ Opens in the side panel after the last student is reviewed, or any time from "12
 |---|---|
 | You owe: every open to-do, with a tick box | That task on the student page |
 | Nothing booked: students without a next session. Paused students and students in Decisions are left out | Their Sessions panel |
-| To remind: students with something late or due soon | An email draft for that student, one by one |
+| To remind: students with something late or due soon | An email draft for that student, one by one, kept in their History |
 
 ## 4. The AI helper
 

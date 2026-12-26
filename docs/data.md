@@ -1,6 +1,6 @@
 # Data
 
-SQLite, 4 tables, 36 fictional students. Columns have the same names in the database and in the code (`lib/types.ts`). An empty value means "not recorded".
+SQLite, 6 tables, 36 fictional students. Columns have the same names in the database and in the code (`lib/types.ts`). An empty value means "not recorded".
 
 The sample students are written around Friday, Dec 25, 2026. Every Friday after that, `lib/db/move-sample-dates.ts` moves the dates of the sample forward by a week. What people did or added stays where it is. Sample texts do not name a date, because it would not match after a move.
 
@@ -9,7 +9,7 @@ The sample students are written around Friday, Dec 25, 2026. Every Friday after 
 | Column | Example | Used in |
 |---|---|---|
 | id | 1 | links |
-| name, pronouns, email | Maya R., she/her, maya@example.com | list, header, reminder |
+| name, pronouns, email | Maya R., she/her, maya@example.com | list, header, emails |
 | homeState | TX | profile |
 | currentStatus | "Gap year, medical scribe" | profile |
 | college, degree, graduation | "UT Austin", "BS Biology", "May 2026" | profile |
@@ -26,7 +26,7 @@ The sample students are written around Friday, Dec 25, 2026. Every Friday after 
 | appliedBefore | Yes, No or not known | profile |
 | interests | specialties and regions | profile |
 | detailsUpdatedOn | 2026-12-03 | profile |
-| lastReminderOn | 2026-12-18 | tasks |
+| lastReminderOn | 2026-12-18, from before the app kept emails | tasks, history |
 | reviewedOn | 2026-12-21 | list, reviewed count |
 
 ## tasks
@@ -40,6 +40,16 @@ The sample students are written around Friday, Dec 25, 2026. Every Friday after 
 ## schools
 
 `id`, `studentId`, `name`, `status` (Planned, Applied, Interview, Waitlisted, Accepted, Not accepted), `interviewOn`, `note`
+
+## notes
+
+`id`, `studentId`, `writtenOn`, `text`. What the counselor writes down. Nine sample students have one or two.
+
+## emails
+
+`id`, `studentId`, `writtenOn`, `subject`, `text`. Written in the app and sent from the counselor's own email program.
+
+History has no table. `lib/history.ts` puts it together from emails, sessions and finished tasks.
 
 ## Messy records we will include
 

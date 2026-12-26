@@ -10,7 +10,7 @@ All 36 students are fictional, and their dates move along every week. Changes ar
 
 1. **See who is first.** The most urgent student is on top, with the reason and the next step.
 2. **Open the student.** A click on a reason goes straight to the task, session or school behind it.
-3. **Act.** Email a reminder, tick off a task or log a session.
+3. **Act.** Write an email, tick off a task, log a session or add a note. The history shows what already happened.
 4. **Go on.** "Reviewed, next student" opens the next one.
 5. **Finish.** A summary shows what you owe, who has no session booked and who to remind.
 
@@ -31,6 +31,7 @@ The round button at the bottom right answers questions like "Who should I start 
 - **Few flags.** Only about 14 of the 36 students are flagged. If most were, nobody would look at the flags.
 - **Everything is linked.** Every count, name, task and session leads to the right place.
 - **Messy data stays visible.** If a student and the official record disagree on a score, the app shows both. Missing details say "Not recorded".
+- **The counselor sends the emails.** The app writes and keeps them. They open in the counselor's own email program.
 
 Left out on purpose: login, charts, scores, a board view, calendar sync and adding a student.
 
