@@ -70,7 +70,7 @@ export function SessionPanel({ studentId, sessions }: SessionPanelProps) {
                 action={editSession.bind(null, id)}
                 deleteButton={
                   <DeleteButton
-                    question={`Delete the session on ${dayDate(startsAt)}? This cannot be undone.`}
+                    question={`Delete the session on ${dayDate(startsAt)}?`}
                     action={deleteSession.bind(null, id)}
                   />
                 }

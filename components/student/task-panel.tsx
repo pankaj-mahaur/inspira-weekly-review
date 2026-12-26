@@ -49,7 +49,7 @@ export function TaskPanel({ student }: { student: CheckedStudent }) {
               action={editTask.bind(null, task.id)}
               deleteButton={
                 <DeleteButton
-                  question={`Delete the task "${task.title}"? This cannot be undone.`}
+                  question={`Delete the task "${task.title}"?`}
                   action={deleteTask.bind(null, task.id)}
                 />
               }
