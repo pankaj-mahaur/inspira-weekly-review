@@ -24,7 +24,7 @@ export function useChat(studentId: number | null) {
       const response = await fetch("/api/chat", {
         method: "POST",
         body: JSON.stringify({
-          messages: conversation.slice(-5).map(({ role, content }) => ({ role, content })),
+          messages: conversation.map(({ role, content }) => ({ role, content })),
           studentId,
         }),
       });

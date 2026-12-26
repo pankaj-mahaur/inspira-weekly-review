@@ -86,6 +86,7 @@ The round button at the bottom right of every page opens a small chat. It stays 
 
 - **Ready questions:** who to start with, what the counselor owes, interviews without a mock interview, and what "Needs attention" means. On a student's page they are about that student.
 - **Answers** are short, come only from the records in the app and link every name to the student's page.
+- **It remembers** the whole conversation, on every page, until the browser reloads. Nothing is saved.
 - **It cannot** change anything, make its own order or talk about anything else.
 - **When no model answers**, it says so, offers Try again and points to the sorted list.
 
