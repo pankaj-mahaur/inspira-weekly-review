@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type PanelRowProps = { id: string; columns?: string; children: ReactNode };
 
-/** One task, session, school or note. It lights up when a link points to it. */
+/** One row of a panel, such as a task or a note. It lights up when a link points to it. */
 export function PanelRow({ id, columns = "", children }: PanelRowProps) {
   return (
     <li
