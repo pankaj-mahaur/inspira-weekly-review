@@ -1,70 +1,77 @@
 # Weekly Review
 
-A tool for medical school admissions counselors. It shows where every student stands and who needs attention first, so the weekly review fits in 20 minutes.
+A counselor guides 30 to 40 medical school applicants and has about 20 minutes a week to review them all. This app shows who needs help first, why, and what to do next.
 
-**Live app: https://inspira.pankaj-mahaur.com** (no login)
+**Try it: https://inspira.pankaj-mahaur.com** (no login, works on a phone too)
 
-All 36 students are fictional. The app uses the real date, and the sample dates move along by one week every Friday, so the students never look abandoned. Changes are saved and shared by everyone who opens the link.
+All 36 students are fictional, and their dates move along every week. Changes are saved, and everyone who opens the link sees them.
 
-## One weekly review
+## How a review works
 
-1. **See who is first.** The list opens with the most urgent student on top. Each row says why, and what to do next.
-2. **Open the student.** Click a reason to land on the exact task, session or school behind it.
-3. **Act.** Email a reminder, tick off a task, or log a session. Follow-ups from a session become tasks.
-4. **Move on.** "Reviewed, next student" opens the next most urgent one.
-5. **Finish.** The end-of-review summary lists what you owe, who has nothing booked and who to remind.
+1. **See who is first.** The most urgent student is on top, with the reason and the next step.
+2. **Open the student.** A click on a reason goes straight to the task, session or school behind it.
+3. **Act.** Email a reminder, tick off a task or log a session.
+4. **Go on.** "Reviewed, next student" opens the next one.
+5. **Finish.** A summary shows what you owe, who has no session booked and who to remind.
 
-It works on a phone too, with tabs for students, to-dos and coming up.
+A short tour explains the screen on the first visit.
 
-## Main choices
+## The AI helper
 
-- **Reasons, not scores.** Seven plain date checks flag a student, for example "Personal statement draft 9 days late". A counselor can see at once why someone is on top. No AI decides the order.
-- **Few flags.** 14 of the 36 students are flagged. If most were, the flags would be ignored.
-- **Everything is linked.** Every count, name, task and session leads to the matching list or student.
-- **Messy records stay visible.** When a GPA or MCAT score from the student differs from the official one, both are shown with "Check with student". Missing details say "Not recorded", and free text is kept as typed.
-- **A small AI helper that only explains.** The round button answers questions such as "Who should I start with?" from the records in the app. It follows the app's order, cannot change anything and links every name to the student's page.
-- **The counselor sends the email.** The app only opens a draft in their own email program.
+The round button at the bottom right answers questions like "Who should I start with?" or "What should I talk about with this student?"
+
+- It answers only from the records in the app and links each name to the student.
+- It follows the order of the app. It never makes its own.
+- It cannot change anything.
+- It remembers the conversation until the page is reloaded.
+
+## Why it is built this way
+
+- **Reasons, not scores.** Seven simple date checks decide who is urgent, for example "Personal statement draft 9 days late". Anyone can see why a student is on top.
+- **Few flags.** Only about 14 of the 36 students are flagged. If most were, nobody would look at the flags.
+- **Everything is linked.** Every count, name, task and session leads to the right place.
+- **Messy data stays visible.** If a student and the official record disagree on a score, the app shows both. Missing details say "Not recorded".
 
 Left out on purpose: login, charts, scores, a board view, calendar sync and adding a student.
 
 ## Run it
 
-Needs Node 24 or newer.
+You need Node 24 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. The database, `weekly-review.db`, is created and filled on the first visit. To start over, stop the app, delete that file and start it again.
+Open http://localhost:3000. The database fills itself with the sample students on the first visit.
 
-The AI helper needs a key from [OpenRouter](https://openrouter.ai). Put it in a file called `.env.local`. Without a key everything else works.
+The AI helper needs an [OpenRouter](https://openrouter.ai) key in a file called `.env.local`. Everything else works without it.
 
 ```bash
 OPENROUTER_API_KEY=your-key
 ```
 
-The helper asks DeepSeek first, which needs a few cents of credit, and then free models. Their providers may keep what they are sent. That is fine for invented students. Real students would need a sign-in and a provider that keeps nothing.
-
 Run the tests with `npm test`.
 
 ## How it is built
 
-Next.js, TypeScript, Tailwind CSS and SQLite (built into Node).
+Next.js, TypeScript, Tailwind CSS and SQLite. The AI helper uses DeepSeek through OpenRouter, with free models as backup.
 
 | Folder | What is in it |
 |---|---|
-| `app/` | The two pages, the dashboard and the student page, and the route the AI helper asks |
-| `components/` | The panels, grouped by page, and small shared parts |
+| `app/` | The pages, and the route the AI helper asks |
+| `components/` | What you see on the screen |
 | `actions/` | Everything that saves a change |
-| `lib/` | The rules, such as the seven checks in `checks.ts`, with tests next to them |
-| `lib/db/` | The tables, the sample students and all SQL |
+| `lib/` | The rules, such as the seven checks, with their tests |
+| `lib/db/` | The database and the sample students |
 
-## Docs
+With real students, the app would first need a login and an AI provider that does not keep the data.
 
-- [Brief](docs/brief.md): the problem and what has to be delivered
-- [Research](docs/research.md): what we learned, with sources
-- [Options](docs/options.md): the three plans we compared
-- [Screens](docs/screens.md): panels, columns, links and checks
-- [Data](docs/data.md): tables and sample students
+## Read more
+
+- [Brief](docs/brief.md): the problem
+- [Research](docs/research.md): how counselors work, with sources
+- [Options](docs/options.md): the three plans compared
+- [Screens](docs/screens.md): every panel and check
+- [Data](docs/data.md): the tables and sample students
 - [Plan](docs/plan.md): steps and decisions
