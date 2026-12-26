@@ -9,7 +9,8 @@ export default function DashboardPage() {
         <h1 className="font-serif text-title font-semibold">Weekly Review</h1>
         <p className="text-sm text-quiet">{longDate(TODAY)}</p>
       </header>
-      <Suspense fallback={<p className="text-quiet">Loading students...</p>}>
+      {/* As tall as the list, so Back returns to the same place while the list loads. */}
+      <Suspense fallback={<p className="h-[1200vh] text-quiet">Loading students...</p>}>
         <Dashboard />
       </Suspense>
     </main>
