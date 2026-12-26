@@ -39,7 +39,11 @@ export function Chat() {
   }
 
   return (
-    <>
+    <div
+      onKeyDown={({ key }) => {
+        if (key === "Escape") close();
+      }}
+    >
       <button
         ref={buttonRef}
         type="button"
@@ -56,9 +60,6 @@ export function Chat() {
         id={panelId}
         popover="manual"
         aria-label="Ask about your students"
-        onKeyDown={({ key }) => {
-          if (key === "Escape") close();
-        }}
         className="chat"
       >
         <div className="flex h-full flex-col">
@@ -104,6 +105,6 @@ export function Chat() {
           </form>
         </div>
       </section>
-    </>
+    </div>
   );
 }
