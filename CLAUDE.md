@@ -26,7 +26,7 @@ components/
   student/                parts used only by the student page
 actions/                  Server Actions, one file per subject
 lib/
-  db/                     connection, tables, sample data and all SQL
+  db/                     connection, tables, sample data, its weekly move and all SQL
   checks.ts               the seven checks, plain functions
   where-they-stand.ts     one short line about a student's progress
   upcoming.ts             a student's next date, and the next 7 days
@@ -39,7 +39,7 @@ lib/
   dashboard-address.ts    the filters in the address
   show-changes.ts         shows a save on every page
   dates.ts, count.ts      small text and date helpers
-  records-for-tests.ts    small records for the tests
+  records-for-tests.ts    small records and a fixed day for the tests
   types.ts                shared types, same names as the database columns
 docs/                     brief, research, screens, data, plan
 ```

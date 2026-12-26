@@ -4,7 +4,7 @@ A tool for medical school admissions counselors. It shows where every student st
 
 **Live app: https://inspira.pankaj-mahaur.com** (no login)
 
-All 36 students are fictional. "Today" is always Friday, Dec 25, 2026, so the sample dates keep making sense. Changes are saved and shared by everyone who opens the link.
+All 36 students are fictional. The app uses the real date, and the sample dates move along by one week every Friday, so the students never look abandoned. Changes are saved and shared by everyone who opens the link.
 
 ## One weekly review
 

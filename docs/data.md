@@ -2,6 +2,8 @@
 
 SQLite, 4 tables, 36 fictional students. Columns have the same names in the database and in the code (`lib/types.ts`). An empty value means "not recorded".
 
+The sample students are written around Friday, Dec 25, 2026. Every Friday after that, `lib/db/move-sample-dates.ts` moves the dates of the sample forward by a week. What people did or added stays where it is. Sample texts do not name a date, because it would not match after a move.
+
 ## students
 
 | Column | Example | Used in |

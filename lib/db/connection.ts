@@ -1,5 +1,6 @@
 import { io } from "next/cache";
 import { DatabaseSync } from "node:sqlite";
+import { moveSampleDates } from "@/lib/db/move-sample-dates";
 import { createTables } from "@/lib/db/schema";
 import { addSampleStudents } from "@/lib/db/seed";
 
@@ -19,5 +20,6 @@ export async function getDb() {
   // Without this, Next.js would read the database once at build time and keep that result.
   await io();
   db ??= openDatabase();
+  moveSampleDates(db);
   return db;
 }
