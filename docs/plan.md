@@ -38,4 +38,5 @@ Each step is made of small commits.
 | "Today" in the app | The real date in New York. The sample dates move forward by whole weeks | Works like the real thing, and the sample students never all look late |
 | Filters, search and tabs | Switch in the browser, the address changes too | All students are on the page already, so nobody waits for the server. A second open tab shows new changes when the counselor comes back to it |
 | Opening a student | Loaded when the counselor points at the name, kept in the browser for a minute | The page opens at once, and every save clears it |
+| Tour on the first visit | Remembered in the browser, not by IP address | People in one office share an address, and we store nothing about visitors |
 | Hosting | Our own server, at inspira.pankaj-mahaur.com | SQLite is a file, so saved changes need a permanent disk |

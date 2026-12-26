@@ -14,7 +14,7 @@ type ViewTabsProps = {
 
 export function ViewTabs({ tabs, scrollToTop, className }: ViewTabsProps) {
   return (
-    <nav aria-label="Views" className={`flex ${className}`}>
+    <nav aria-label="Views" data-tour="views" className={`flex ${className}`}>
       {tabs.map(({ label, total, view }) => (
         <SwitchLink
           key={label}

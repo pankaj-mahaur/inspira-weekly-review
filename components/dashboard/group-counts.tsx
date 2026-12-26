@@ -10,7 +10,11 @@ const hints: Record<Group, string> = {
 
 export function GroupCounts({ students }: { students: CheckedStudent[] }) {
   return (
-    <nav aria-label="Show one group" className="grid grid-cols-3 gap-2 lg:gap-6">
+    <nav
+      aria-label="Show one group"
+      data-tour="groups"
+      className="grid grid-cols-3 gap-2 lg:gap-6"
+    >
       {groups.map((group) => (
         <FilterLink
           key={group}

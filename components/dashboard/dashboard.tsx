@@ -10,6 +10,7 @@ import { StudentSearch } from "@/components/dashboard/student-search";
 import { SummaryLine } from "@/components/dashboard/summary-line";
 import { SwitchLink } from "@/components/dashboard/switch-link";
 import { TodoList } from "@/components/dashboard/todo-list";
+import { Tour } from "@/components/dashboard/tour";
 import { ViewButtons } from "@/components/dashboard/view-buttons";
 import { ViewTabs } from "@/components/dashboard/view-tabs";
 import { mainButton } from "@/components/ui/button-styles";
@@ -37,7 +38,12 @@ export async function Dashboard() {
   return (
     <>
       {next ? (
-        <Link href={`/students/${next.id}`} prefetch className={nextButton}>
+        <Link
+          href={`/students/${next.id}`}
+          prefetch
+          data-tour="next"
+          className={nextButton}
+        >
           Next: {next.name}
         </Link>
       ) : (
@@ -77,6 +83,7 @@ export async function Dashboard() {
           }))}
         />
       </CurrentView>
+      <Tour />
     </>
   );
 }

@@ -27,6 +27,7 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
 
   return (
     <li
+      data-tour="student"
       className={`${studentColumns} border-line text-sm max-lg:gap-2 max-lg:rounded-card max-lg:border max-lg:p-3.5 max-lg:shadow-xs lg:items-baseline lg:py-3 lg:hover:bg-page ${reviewed ? "bg-page text-quiet [&_a]:font-normal [&_a]:text-quiet" : "max-lg:bg-card"}`}
     >
       <div>

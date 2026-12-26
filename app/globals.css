@@ -155,3 +155,48 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     }
   }
 }
+
+/* The tour darkens the page around one section, or all of it in a browser without position-area. */
+.tour-frame {
+  position: fixed;
+  inset: 0;
+  background: rgb(20 35 33 / 0.55);
+
+  @supports (position-area: center) {
+    background: none;
+    box-shadow: 0 0 0 200vmax rgb(20 35 33 / 0.55);
+    position-anchor: --tour;
+    position-area: center;
+    place-self: stretch;
+    margin: -6px;
+    border-radius: 14px;
+  }
+}
+
+/* On a phone its popup stays at the bottom, and the section scrolls to a place above it. */
+.tour-card {
+  position: fixed;
+  inset: auto 1rem 1rem;
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+@media (width < 64rem) {
+  :root:has(.tour-card) {
+    scroll-padding-bottom: 19rem;
+  }
+}
+
+/* On a wide screen the popup sits right below or above the section, if there is room. */
+@media (width >= 64rem) and (height >= 30rem) {
+  @supports (position-area: bottom) {
+    .tour-card {
+      inset: auto;
+      width: 22rem;
+      margin: 1.125rem 1rem;
+      position-anchor: --tour;
+      position-area: bottom;
+      position-try-fallbacks: flip-block;
+    }
+  }
+}

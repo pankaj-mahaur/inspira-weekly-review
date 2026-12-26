@@ -18,6 +18,7 @@ export function ReviewButton({ studentId, name, isReviewed }: ReviewButtonProps)
     <form action={save} className="flex items-baseline justify-end gap-2 text-quiet">
       {isDone && "Reviewed"}
       <button
+        data-tour={isDone ? undefined : "review"}
         onClick={(event) => {
           // The second click of a double click would undo it.
           if (event.detail > 1) event.preventDefault();
