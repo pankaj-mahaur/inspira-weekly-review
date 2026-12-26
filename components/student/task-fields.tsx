@@ -1,10 +1,16 @@
 import { Field, inputStyle } from "@/components/ui/field";
 import { TODAY } from "@/lib/dates";
-import { waitingOnOptions } from "@/lib/types";
+import { type Task, waitingOnOptions } from "@/lib/types";
 
-type TaskFieldsProps = { label: string; isRequired?: boolean; autoFocus?: boolean };
+type TaskFieldsProps = {
+  label: string;
+  /** The task to edit. Without it, the fields are for a new task. */
+  task?: Task;
+  isRequired?: boolean;
+  autoFocus?: boolean;
+};
 
-export function TaskFields({ label, isRequired, autoFocus }: TaskFieldsProps) {
+export function TaskFields({ label, task, isRequired, autoFocus }: TaskFieldsProps) {
   return (
     <div
       role="group"
@@ -14,6 +20,7 @@ export function TaskFields({ label, isRequired, autoFocus }: TaskFieldsProps) {
       <Field label={label}>
         <input
           name="title"
+          defaultValue={task?.title}
           required={isRequired}
           autoFocus={autoFocus}
           className={inputStyle}
@@ -23,13 +30,18 @@ export function TaskFields({ label, isRequired, autoFocus }: TaskFieldsProps) {
         <input
           name="dueOn"
           type="date"
-          min={TODAY}
+          defaultValue={task?.dueOn ?? undefined}
+          min={task ? "2000-01-01" : TODAY}
           max="2099-12-31"
           className={inputStyle}
         />
       </Field>
       <Field label="Waiting on">
-        <select name="waitingOn" className={inputStyle}>
+        <select
+          name="waitingOn"
+          defaultValue={task?.waitingOn}
+          className={inputStyle}
+        >
           {waitingOnOptions.map((person) => (
             <option key={person} value={person}>
               {person === "Me" ? "You" : person}

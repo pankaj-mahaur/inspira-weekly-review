@@ -1,4 +1,5 @@
-import { addTask } from "@/actions/tasks";
+import { addTask, deleteTask, editTask } from "@/actions/tasks";
+import { DeleteButton } from "@/components/student/delete-button";
 import { FormDisclosure } from "@/components/student/form-disclosure";
 import { Panel } from "@/components/student/panel";
 import { PanelRow } from "@/components/student/panel-row";
@@ -19,12 +20,12 @@ export function TaskPanel({ student }: { student: CheckedStudent }) {
           <PanelRow
             key={task.id}
             id={`task-${task.id}`}
-            columns="grid-cols-[1.75rem_1fr] @lg:grid-cols-[1.75rem_1fr_12rem_10.5rem]"
+            columns="grid-cols-[1.75rem_1fr] @lg:grid-cols-[1.75rem_1fr_12rem_10.5rem_2rem]"
           >
             <div className="row-span-3 -m-2.5 self-start @lg:row-span-1">
               <TaskCheckbox id={task.id} title={task.title} isDone={task.doneOn !== null} />
             </div>
-            <div>
+            <div className="@max-lg:pr-10">
               <p
                 className={`text-base ${task.doneOn ? "text-quiet line-through" : "font-medium"}`}
               >
@@ -39,6 +40,22 @@ export function TaskPanel({ student }: { student: CheckedStudent }) {
               {!task.doneOn &&
                 `Waiting on ${task.waitingOn === "Me" ? "you" : task.waitingOn.toLowerCase()}`}
             </p>
+            <FormDisclosure
+              label={
+                <>
+                  Edit<span className="sr-only">: {task.title}</span>
+                </>
+              }
+              action={editTask.bind(null, task.id)}
+              deleteButton={
+                <DeleteButton
+                  question={`Delete the task "${task.title}"? This cannot be undone.`}
+                  action={deleteTask.bind(null, task.id)}
+                />
+              }
+            >
+              <TaskFields label="Task" task={task} isRequired />
+            </FormDisclosure>
           </PanelRow>
         ))}
       </ul>
