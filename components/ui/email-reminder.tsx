@@ -1,17 +1,24 @@
 "use client";
 
 import { startTransition } from "react";
-import { recordReminder } from "@/actions/students";
+import { saveEmail } from "@/actions/emails";
 import { plainButton } from "@/components/ui/button-styles";
+import { mailLink } from "@/lib/mail-link";
+import type { EmailDraft } from "@/lib/types";
 
-type EmailReminderProps = { studentId: number; name: string; href: string };
+type EmailReminderProps = {
+  studentId: number;
+  name: string;
+  address: string;
+  draft: EmailDraft;
+};
 
-/** Opens a ready draft in the counselor's email app and notes the date. */
-export function EmailReminder({ studentId, name, href }: EmailReminderProps) {
+/** One click opens the ready draft in the counselor's own email program and keeps it. */
+export function EmailReminder({ studentId, name, address, draft }: EmailReminderProps) {
   return (
     <a
-      href={href}
-      onClick={() => startTransition(() => recordReminder(studentId))}
+      href={mailLink(address, draft)}
+      onClick={() => startTransition(() => saveEmail(studentId, draft))}
       className={plainButton}
     >
       Email reminder<span className="sr-only">: {name}</span>

@@ -11,7 +11,7 @@ import {
 } from "../dates.ts";
 import { findDetailsToCheck } from "../details-to-check.ts";
 import { orMissing } from "../or-missing.ts";
-import { lastReminder } from "../reminder-email.ts";
+import { lastEmail } from "../reminder-email.ts";
 import { isReviewed } from "../reviews.ts";
 import { hasMockBefore } from "../sessions.ts";
 import { findTodos } from "../todos.ts";
@@ -70,7 +70,7 @@ function studentText(student: CheckedStudent) {
     `Stage: ${student.stage}. Goal: ${student.goal}, starts ${student.startYear}. Interests: ${student.interests}`,
     `Why now: ${whyNow(student)}`,
     ...tasks.filter(({ doneOn }) => !doneOn).map((task) => `Open ${taskText(task)}`),
-    lastReminder(student),
+    lastEmail(student),
     ...sessions.map(sessionText),
     ...schools.map(schoolText),
     `Education: ${student.currentStatus}, ${student.degree}, ${student.college}. Graduation: ${orMissing(student.graduation)}. Home state: ${student.homeState}`,

@@ -65,4 +65,12 @@ export const createTables = `
     writtenOn TEXT NOT NULL,
     text TEXT NOT NULL
   ) STRICT;
+
+  CREATE TABLE IF NOT EXISTS emails (
+    id INTEGER PRIMARY KEY,
+    studentId INTEGER NOT NULL REFERENCES students (id),
+    writtenOn TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    text TEXT NOT NULL
+  ) STRICT;
 `;

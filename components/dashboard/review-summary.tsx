@@ -5,7 +5,7 @@ import { EmailReminder } from "@/components/ui/email-reminder";
 import { TextLink } from "@/components/ui/text-link";
 import type { CheckedStudent } from "@/lib/checks";
 import { distance, shortDate, today } from "@/lib/dates";
-import { lastReminder, reasonToRemind, reminderEmail } from "@/lib/reminder-email";
+import { lastEmail, lastEmailOn, reasonToRemind, reminderDraft } from "@/lib/reminder-email";
 import { isReviewed, nextToReview } from "@/lib/reviews";
 import { lastSession, needsSession } from "@/lib/sessions";
 import type { Todo } from "@/lib/todos";
@@ -18,7 +18,7 @@ export function ReviewSummary({ students, todos }: ReviewSummaryProps) {
   const openTodos = todos.filter(({ doneOn }) => !doneOn);
   const toBook = students.filter(needsSession);
   const toRemind = students.filter(reasonToRemind);
-  const notReminded = toRemind.filter(({ lastReminderOn }) => lastReminderOn !== today());
+  const notReminded = toRemind.filter((student) => lastEmailOn(student) !== today());
 
   return (
     <>
@@ -72,7 +72,8 @@ export function ReviewSummary({ students, todos }: ReviewSummaryProps) {
                 <EmailReminder
                   studentId={student.id}
                   name={student.name}
-                  href={reminderEmail(student)}
+                  address={student.email}
+                  draft={reminderDraft(student)}
                 />
               </div>
             }
@@ -80,7 +81,7 @@ export function ReviewSummary({ students, todos }: ReviewSummaryProps) {
             <span>
               <span className="block text-base font-semibold">{student.name}</span>
               <span className="block">{reasonToRemind(student)?.text}</span>
-              <span className="block text-quiet">{lastReminder(student)}</span>
+              <span className="block text-quiet">{lastEmail(student)}</span>
             </span>
           </ItemCard>
         ))}

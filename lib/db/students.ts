@@ -1,5 +1,13 @@
 import { getDb } from "@/lib/db/connection";
-import type { Note, School, Session, Student, StudentRecord, Task } from "@/lib/types";
+import type {
+  Email,
+  Note,
+  School,
+  Session,
+  Student,
+  StudentRecord,
+  Task,
+} from "@/lib/types";
 
 export async function listStudents(): Promise<StudentRecord[]> {
   const db = await getDb();
@@ -8,6 +16,7 @@ export async function listStudents(): Promise<StudentRecord[]> {
   const sessions = db.prepare("SELECT * FROM sessions").all() as Session[];
   const schools = db.prepare("SELECT * FROM schools").all() as School[];
   const notes = db.prepare("SELECT * FROM notes ORDER BY id DESC").all() as Note[];
+  const emails = db.prepare("SELECT * FROM emails ORDER BY id DESC").all() as Email[];
 
   return students.map((student) => ({
     ...student,
@@ -15,6 +24,7 @@ export async function listStudents(): Promise<StudentRecord[]> {
     sessions: sessions.filter(({ studentId }) => studentId === student.id),
     schools: schools.filter(({ studentId }) => studentId === student.id),
     notes: notes.filter(({ studentId }) => studentId === student.id),
+    emails: emails.filter(({ studentId }) => studentId === student.id),
   }));
 }
 
@@ -26,9 +36,4 @@ export async function getStudent(id: number) {
 export async function saveReviewedOn(id: number, date: string | null) {
   const db = await getDb();
   db.prepare("UPDATE students SET reviewedOn = ? WHERE id = ?").run(date, id);
-}
-
-export async function saveLastReminderOn(id: number, date: string) {
-  const db = await getDb();
-  db.prepare("UPDATE students SET lastReminderOn = ? WHERE id = ?").run(date, id);
 }

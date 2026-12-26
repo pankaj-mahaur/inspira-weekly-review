@@ -16,7 +16,7 @@ export function NextStudentButton({ studentId }: { studentId: number }) {
           // The second click of a double click would land on the next student.
           const isSecondClick = event.detail > 1;
           // Only in this page, because Next.js keeps earlier pages hidden in the document.
-          const openForm = event.currentTarget.closest("main")?.querySelector("details[open]");
+          const openForm = event.currentTarget.closest("main")?.querySelector("details[open] > form");
           if (isSecondClick || openForm) event.preventDefault();
           if (openForm) dialogRef.current?.showModal();
         }}

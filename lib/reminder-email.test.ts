@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Task } from "@/lib/types";
 import { checkStudents } from "./checks.ts";
-import { bookedSession, student, task } from "./records-for-tests.ts";
-import { reasonToRemind, reminderEmail } from "./reminder-email.ts";
+import { bookedSession, email, student, task } from "./records-for-tests.ts";
+import { lastEmail, reasonToRemind, reminderDraft } from "./reminder-email.ts";
 
 // In the tests today is Dec 25, 2026. See records-for-tests.ts.
 
 test("lists what is open for the student, not what the counselor owes", () => {
-  const link = reminderEmail(
+  const { subject, text } = reminderDraft(
     student({
       name: "Ana Lucia Torres",
       sessions: [],
@@ -21,8 +21,8 @@ test("lists what is open for the student, not what the counselor owes", () => {
     }),
   );
 
-  assert.ok(link.startsWith("mailto:test@example.com?subject=Your%20open%20tasks&body="));
-  assert.deepEqual(decodeURIComponent(link.split("&body=")[1]).split("\r\n"), [
+  assert.equal(subject, "Your open tasks");
+  assert.deepEqual(text.split("\n"), [
     "Hi Ana Lucia,",
     "",
     "A quick reminder of what is still open:",
@@ -37,9 +37,16 @@ test("lists what is open for the student, not what the counselor owes", () => {
 });
 
 test("checks in when nothing is open", () => {
-  const link = decodeURIComponent(reminderEmail(student({ sessions: [bookedSession] })));
-  assert.ok(link.includes("subject=Checking in"));
-  assert.ok(link.includes("Nothing is due from you right now."));
+  const { subject, text } = reminderDraft(student({ sessions: [bookedSession] }));
+  assert.equal(subject, "Checking in");
+  assert.match(text, /Nothing is due from you right now\./);
+});
+
+test("knows the last email, also from before emails were kept", () => {
+  const emails = [email({ writtenOn: "2026-12-24" }), email({ writtenOn: "2026-12-20" })];
+  assert.equal(lastEmail(student()), "No email recorded");
+  assert.equal(lastEmail(student({ lastReminderOn: "2026-12-18" })), "Last email Dec 18, 7 days ago");
+  assert.equal(lastEmail(student({ lastReminderOn: "2026-12-18", emails })), "Last email Dec 24, 1 day ago");
 });
 
 test("reminds about late tasks and close deadlines, not what the counselor owes", () => {

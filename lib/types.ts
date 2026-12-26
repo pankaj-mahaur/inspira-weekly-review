@@ -39,6 +39,7 @@ export type Student = {
   appliedBefore: "Yes" | "No" | null;
   interests: string;
   detailsUpdatedOn: string;
+  /** From before the app kept emails, so only the date is known. */
   lastReminderOn: string | null;
   reviewedOn: string | null;
 };
@@ -99,9 +100,21 @@ export type Note = {
   text: string;
 };
 
+/** An email written in the app. The counselor's own email program sends it. */
+export type Email = {
+  id: number;
+  studentId: number;
+  writtenOn: string;
+  subject: string;
+  text: string;
+};
+
+export type EmailDraft = Pick<Email, "subject" | "text">;
+
 export type StudentRecord = Student & {
   tasks: Task[];
   sessions: Session[];
   schools: School[];
   notes: Note[];
+  emails: Email[];
 };

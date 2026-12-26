@@ -1,12 +1,12 @@
 import type { CheckedStudent } from "@/lib/checks";
-import type { Student, StudentRecord } from "@/lib/types";
+import type { EmailDraft, StudentRecord } from "@/lib/types";
 import { emailStep } from "./checks.ts";
 import { daysFromToday, distance, howLate, shortDate } from "./dates.ts";
 import { needsSession } from "./sessions.ts";
 
-/** A link that opens a ready draft in the counselor's own email app. */
-export function reminderEmail(student: StudentRecord) {
-  const { name, email, tasks } = student;
+/** A ready reminder. The counselor can change it before sending. */
+export function reminderDraft(student: StudentRecord): EmailDraft {
+  const { name, tasks } = student;
   const firstName = name.split(" ").slice(0, -1).join(" ");
   const open = tasks.filter(({ waitingOn, doneOn }) => waitingOn !== "Me" && !doneOn);
 
@@ -22,8 +22,10 @@ export function reminderEmail(student: StudentRecord) {
   }
   lines.push("", "Reply to this email if anything is unclear.");
 
-  const subject = open.length ? "Your open tasks" : "Checking in";
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
+  return {
+    subject: open.length ? "Your open tasks" : "Checking in",
+    text: lines.join("\n"),
+  };
 }
 
 function dueText(dueOn: string | null) {
@@ -38,8 +40,11 @@ export function reasonToRemind({ reasons }: CheckedStudent) {
   return reasons.find(({ nextStep }) => nextStep === emailStep);
 }
 
-export function lastReminder({ lastReminderOn }: Student) {
-  return lastReminderOn
-    ? `Last reminder ${shortDate(lastReminderOn)}, ${distance(lastReminderOn)}`
-    : "No reminder recorded";
+export function lastEmailOn({ emails, lastReminderOn }: StudentRecord) {
+  return emails.at(0)?.writtenOn ?? lastReminderOn;
+}
+
+export function lastEmail(student: StudentRecord) {
+  const date = lastEmailOn(student);
+  return date ? `Last email ${shortDate(date)}, ${distance(date)}` : "No email recorded";
 }

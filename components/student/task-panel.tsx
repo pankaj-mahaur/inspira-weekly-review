@@ -7,13 +7,13 @@ import { TaskFields } from "@/components/student/task-fields";
 import { DueDate } from "@/components/ui/due-date";
 import { TaskCheckbox } from "@/components/ui/task-checkbox";
 import type { CheckedStudent } from "@/lib/checks";
-import { lastReminder } from "@/lib/reminder-email";
+import { lastEmail } from "@/lib/reminder-email";
 
 export function TaskPanel({ student }: { student: CheckedStudent }) {
   const { tasks } = student;
 
   return (
-    <Panel id="tasks" title="Tasks" note={lastReminder(student)}>
+    <Panel id="tasks" title="Tasks" note={lastEmail(student)}>
       {tasks.length === 0 && <p>No tasks recorded.</p>}
       <ul>
         {tasks.map((task) => (
