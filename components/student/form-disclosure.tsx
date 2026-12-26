@@ -32,19 +32,21 @@ export function FormDisclosure({
   children,
 }: FormDisclosureProps) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
-  const [savedRows, setSavedRows] = useState<string[]>([]);
+  const savedRowRef = useRef("");
+  const [saves, setSaves] = useState(0);
 
+  // A new row is not on the page right after saving. This waits until it is.
   useEffect(() => {
-    const lastRow = savedRows.at(-1);
-    if (lastRow) focusItem(lastRow);
-  }, [savedRows]);
+    focusItem(savedRowRef.current);
+    // Only once, not again when the counselor comes back to this page.
+    savedRowRef.current = "";
+  }, [saves]);
 
   async function save(form: FormData) {
     const row = await action(form);
     detailsRef.current?.removeAttribute("open");
-    focusItem(row);
-    // A new row is not on the page yet. This waits until it is.
-    startTransition(() => setSavedRows([...savedRows, row]));
+    savedRowRef.current = row;
+    startTransition(() => setSaves(saves + 1));
   }
 
   return (
@@ -57,7 +59,7 @@ export function FormDisclosure({
       </summary>
       <form action={save} className="mt-3 space-y-4 rounded-card bg-calm p-4">
         {/* The key fills the fields again after each save. */}
-        <Fragment key={savedRows.length}>{children}</Fragment>
+        <Fragment key={saves}>{children}</Fragment>
         <div className="flex justify-between">
           <SaveButton />
           {deleteButton}
