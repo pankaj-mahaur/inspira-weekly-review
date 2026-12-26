@@ -35,7 +35,7 @@ Each step is made of small commits.
 | Look | Inspired by inspiraadvantage.com | Familiar to the counselors |
 | Additions | Log a session, summary line, end-of-review summary | The counselor can record what happened and leaves with clear next steps |
 | Homepage | None, the app opens on the dashboard | An extra page puts a click before the urgent students |
-| "Today" in the app | Always Dec 25, 2026, shown in the header | Otherwise every sample task looks late in a few weeks |
-| Filters, search and tabs | Switch in the browser, the address changes too | All students are on the page already, so nobody waits for the server. A second open tab shows new changes after a refresh |
+| "Today" in the app | The real date in New York. The sample dates move forward by whole weeks | Works like the real thing, and the sample students never all look late |
+| Filters, search and tabs | Switch in the browser, the address changes too | All students are on the page already, so nobody waits for the server. A second open tab shows new changes when the counselor comes back to it |
 | Opening a student | Loaded when the counselor points at the name, kept in the browser for a minute | The page opens at once, and every save clears it |
 | Hosting | Our own server, at inspira.pankaj-mahaur.com | SQLite is a file, so saved changes need a permanent disk |

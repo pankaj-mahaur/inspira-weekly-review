@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, Lora } from "next/font/google";
 import "./globals.css";
+import { RefreshOnReturn } from "@/components/ui/refresh-on-return";
 
 const figtree = Figtree({
   variable: "--font-figtree",
@@ -24,7 +25,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${figtree.variable} ${lora.variable} antialiased scroll-pt-16 scroll-pb-20 lg:scroll-pt-30`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <RefreshOnReturn />
+      </body>
     </html>
   );
 }
