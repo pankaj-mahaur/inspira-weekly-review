@@ -6,6 +6,7 @@ import { mainButton } from "@/components/ui/button-styles";
 type ChatMessagesProps = {
   messages: ChatMessage[];
   status: ChatStatus;
+  isOpen: boolean;
   onTryAgain: () => void;
   onOpenStudent: () => void;
 };
@@ -13,16 +14,17 @@ type ChatMessagesProps = {
 export function ChatMessages({
   messages,
   status,
+  isOpen,
   onTryAgain,
   onOpenStudent,
 }: ChatMessagesProps) {
   const lastQuestionRef = useRef<HTMLParagraphElement>(null);
   const lastQuestion = messages.findLastIndex(({ role }) => role === "user");
 
-  // Shows the last question at the top, with its answer below it.
+  // Shows the last question at the top, with its answer below it. A closed chat cannot scroll.
   useEffect(() => {
     lastQuestionRef.current?.scrollIntoView({ block: "start" });
-  }, [messages, status]);
+  }, [messages, status, isOpen]);
 
   return (
     <div role="log" className="space-y-3">

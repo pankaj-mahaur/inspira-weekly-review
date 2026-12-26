@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { type SubmitEvent, useId, useRef } from "react";
+import { type SubmitEvent, useId, useRef, useState } from "react";
 import { ChatMessages } from "@/components/chat/chat-messages";
 import { ReadyQuestions } from "@/components/chat/ready-questions";
 import { useChat } from "@/components/chat/use-chat";
@@ -12,6 +12,7 @@ import { inputStyle } from "@/components/ui/field";
 export function Chat() {
   const { id } = useParams<{ id?: string }>();
   const { messages, status, ask, tryAgain } = useChat(id ? Number(id) : null);
+  const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
@@ -59,6 +60,7 @@ export function Chat() {
         ref={panelRef}
         id={panelId}
         popover="manual"
+        onToggle={({ newState }) => setIsOpen(newState === "open")}
         aria-label="Ask about your students"
         className="chat"
       >
@@ -81,6 +83,7 @@ export function Chat() {
             <ChatMessages
               messages={messages}
               status={status}
+              isOpen={isOpen}
               onTryAgain={tryAgain}
               onOpenStudent={showPage}
             />
