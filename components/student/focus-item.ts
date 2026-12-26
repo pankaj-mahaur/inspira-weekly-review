@@ -1,7 +1,7 @@
 const scrollTime = 800;
 let frame = 0;
 
-/** Lights up an item and scrolls to it. Only a link does this, not a click on the item. */
+/** Lights up an item and scrolls to it, after a link, a save or a delete. */
 export function focusItem(id: string) {
   const item = document.getElementById(id);
   if (!item) return;
@@ -14,7 +14,11 @@ export function focusItem(id: string) {
   item.scrollIntoView({ block: isTall ? "start" : "center" });
 
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!lessMotion) scrollSlowly(from, scrollY);
+  if (lessMotion) return;
+  const delay = scrollY === from ? 0 : scrollTime;
+  scrollSlowly(from, scrollY);
+  // Blinks twice when it has arrived.
+  item.animate({ opacity: [1, 0.2, 1] }, { delay, duration: 500, iterations: 2 });
 }
 
 /** Browsers have no setting for the speed of a smooth scroll. */
