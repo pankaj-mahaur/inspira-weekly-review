@@ -35,7 +35,7 @@ export function FormDisclosure({
   const savedRowRef = useRef("");
   const [saves, setSaves] = useState(0);
 
-  // A new row is not on the page right after saving. This waits until it is.
+  // A new or moved row is not in its place right after saving. This waits until it is.
   useEffect(() => {
     focusItem(savedRowRef.current);
     // Only once, not again when the counselor comes back to this page.
@@ -45,6 +45,8 @@ export function FormDisclosure({
   async function save(form: FormData) {
     const row = await action(form);
     detailsRef.current?.removeAttribute("open");
+    // This form can disappear with the save, and then the effect does not run.
+    focusItem(row);
     savedRowRef.current = row;
     startTransition(() => setSaves(saves + 1));
   }

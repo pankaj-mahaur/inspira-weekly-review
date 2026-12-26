@@ -17,7 +17,8 @@ export function focusItem(id: string) {
   if (lessMotion) return;
   const delay = scrollY === from ? 0 : scrollTime;
   scrollSlowly(item, from, scrollY);
-  // Blinks twice when it has arrived.
+  // Blinks twice when it has arrived. A save can ask twice, so an earlier blink stops.
+  for (const blink of item.getAnimations()) blink.cancel();
   item.animate({ opacity: [1, 0.2, 1] }, { delay, duration: 500, iterations: 2 });
 }
 
