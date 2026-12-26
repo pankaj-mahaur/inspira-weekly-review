@@ -1,5 +1,5 @@
 import { ReviewButton } from "@/components/dashboard/review-button";
-import { groupColors } from "@/components/ui/group-colors";
+import { ReasonLink } from "@/components/ui/reason-link";
 import { StudentLink } from "@/components/ui/student-link";
 import { textLink } from "@/components/ui/text-link";
 import type { CheckedStudent } from "@/lib/checks";
@@ -46,14 +46,13 @@ export function StudentRow({ student }: { student: CheckedStudent }) {
       {isFlagged ? (
         <div className="max-lg:col-span-2">
           <ul className="space-y-1.5 lg:space-y-1">
-            {reasons.map(({ group, text, anchor }) => (
-              <li key={anchor} className="text-balance first:text-base">
-                <StudentLink
-                  href={`${page}#${anchor}`}
-                  className={`block rounded-lg p-2.5 font-medium underline-offset-4 hover:underline lg:bg-transparent lg:p-0 ${groupColors[group].text} ${groupColors[group].fill}`}
-                >
-                  {text}
-                </StudentLink>
+            {reasons.map((reason) => (
+              <li key={reason.anchor} className="text-balance first:text-base">
+                <ReasonLink
+                  studentId={student.id}
+                  reason={reason}
+                  className="lg:bg-transparent lg:p-0"
+                />
               </li>
             ))}
           </ul>
