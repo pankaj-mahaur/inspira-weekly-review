@@ -54,6 +54,7 @@ test("leaves out finished tasks and email addresses", () => {
 });
 
 test("says when a detail is not recorded", () => {
+  assert.match(text, /No reminder recorded/);
   assert.match(text, /GPA: not recorded from the student, not recorded official/);
 });
 
