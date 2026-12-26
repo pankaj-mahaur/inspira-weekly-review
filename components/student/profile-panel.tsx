@@ -1,9 +1,8 @@
 import { DetailsToCheck } from "@/components/student/details-to-check";
 import { Panel } from "@/components/student/panel";
 import { daysFromToday, distance, shortDate } from "@/lib/dates";
+import { orMissing } from "@/lib/or-missing";
 import type { StudentRecord } from "@/lib/types";
-
-const orMissing = (value: string | number | null | undefined) => value ?? "not recorded";
 
 export function ProfilePanel({ student }: { student: StudentRecord }) {
   const facts = [

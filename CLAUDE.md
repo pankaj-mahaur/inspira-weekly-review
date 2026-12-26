@@ -42,7 +42,8 @@ lib/
   dashboard-address.ts    the filters in the address
   show-changes.ts         shows a save on every page
   tour-seen.ts            remembers in the browser who has seen the tour
-  dates.ts, count.ts      small text and date helpers
+  dates.ts, count.ts,
+  or-missing.ts           small text and date helpers
   records-for-tests.ts    small records and a fixed day for the tests
   types.ts                shared types, same names as the database columns
 docs/                     brief, research, screens, data, plan

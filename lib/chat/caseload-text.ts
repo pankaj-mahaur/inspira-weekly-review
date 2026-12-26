@@ -10,6 +10,7 @@ import {
   today,
 } from "../dates.ts";
 import { findDetailsToCheck } from "../details-to-check.ts";
+import { orMissing } from "../or-missing.ts";
 import { isReviewed } from "../reviews.ts";
 import { hasMockBefore } from "../sessions.ts";
 import { findTodos } from "../todos.ts";
@@ -103,8 +104,6 @@ function schoolText({ name, status, interviewOn, note }: School) {
 }
 
 const withNote = (text: string, note: string | null) => (note ? `${text}. Note: ${note}` : text);
-
-const orMissing = (value: string | number | null | undefined) => value ?? "not recorded";
 
 /** "Dec 16 (9 days ago)", so the model does not have to count days. */
 const when = (date: string) => `${shortDate(date)} (${distance(date)})`;
