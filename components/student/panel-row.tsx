@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-type PanelRowProps = { id: string; columns: string; children: ReactNode };
+type PanelRowProps = { id: string; columns?: string; children: ReactNode };
 
-/** One task, session or school. It lights up when a link points to it. */
-export function PanelRow({ id, columns, children }: PanelRowProps) {
+/** One task, session, school or note. It lights up when a link points to it. */
+export function PanelRow({ id, columns = "", children }: PanelRowProps) {
   return (
     <li
       id={id}

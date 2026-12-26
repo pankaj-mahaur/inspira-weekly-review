@@ -15,7 +15,7 @@ export function NotesPanel({ studentId, notes }: NotesPanelProps) {
       {notes.length === 0 && <p>No notes yet.</p>}
       <ul>
         {notes.map(({ id, writtenOn, text }) => (
-          <PanelRow key={id} id={`note-${id}`} columns="">
+          <PanelRow key={id} id={`note-${id}`}>
             <p className="pr-10 text-quiet">{shortDate(writtenOn)}</p>
             <p className="text-base wrap-anywhere whitespace-pre-line">{text}</p>
             <FormDisclosure
