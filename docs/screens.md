@@ -80,6 +80,15 @@ Opens in the side panel after the last student is reviewed, or any time from "12
 | Nothing booked: students without a next session. Paused students and students in Decisions are left out | Their Sessions panel |
 | To remind: students with something late or due soon | An email draft for that student, one by one |
 
+## 4. The AI helper
+
+The round button at the bottom right of every page opens a small chat. It stays open next to the list on a computer, and covers most of the page on a phone.
+
+- **Ready questions:** who to start with, what the counselor owes, interviews without a mock interview, and what "Needs attention" means. On a student's page they are about that student.
+- **Answers** are short, come only from the records in the app and link every name to the student's page.
+- **It cannot** change anything, make its own order or talk about anything else.
+- **When no model answers**, it says so, offers Try again and points to the sorted list.
+
 ## Why a student is flagged
 
 Plain date checks. No score and no AI. Needs attention comes first, then the earliest date. This one rule sorts the reasons of a student and the student list.

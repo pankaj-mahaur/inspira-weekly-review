@@ -20,13 +20,16 @@ Create a folder only when its first file is needed.
 app/                      routes only: page, layout, loading, error, not-found
   page.tsx                the dashboard
   students/[id]/page.tsx  one student
+  api/chat/route.ts       answers a question to the AI helper
 components/
   ui/                     small shared pieces, such as a button or a badge
   dashboard/              parts used only by the dashboard
   student/                parts used only by the student page
+  chat/                   the round button and the AI helper it opens
 actions/                  Server Actions, one file per subject
 lib/
   db/                     connection, tables, sample data, its weekly move and all SQL
+  chat/                   what the AI helper knows, its rules and the models it asks
   checks.ts               the seven checks, plain functions
   where-they-stand.ts     one short line about a student's progress
   upcoming.ts             a student's next date, and the next 7 days
@@ -35,7 +38,7 @@ lib/
   details-to-check.ts     details that disagree or are missing
   reminder-email.ts       who to remind, and the draft email
   forms.ts                reads what a form sends
-  sessions.ts             the last and next session, and who needs one
+  sessions.ts             the last and next session, who needs one, and mock interviews
   dashboard-address.ts    the filters in the address
   show-changes.ts         shows a save on every page
   tour-seen.ts            remembers in the browser who has seen the tour
@@ -63,7 +66,7 @@ docs/                     brief, research, screens, data, plan
 ## Next.js
 
 - Server Components by default. Put `"use client"` only on the small part that needs clicks or typing, and pass it only the fields it uses.
-- Read data in Server Components through `lib/db`. Change data with Server Actions, then call `showChanges()`. No API routes for our own pages.
+- Read data in Server Components through `lib/db`. Change data with Server Actions, then call `showChanges()`. No API routes for our own pages, except `api/chat`: Server Actions wait for each other, so a save would wait for the answer.
 - Always open the database with `await getDb()`. It stops Next.js from saving query results at build time. Wrap components that read data in `<Suspense>`.
 - Anyone can call a Server Action, so set dates and statuses on the server and check any text a form sends.
 - Filters, search and the open student live in the URL, so Back and refresh work. On the dashboard they change with `SwitchLink`, without asking the server.

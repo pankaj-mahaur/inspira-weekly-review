@@ -18,10 +18,11 @@ It works on a phone too, with tabs for students, to-dos and coming up.
 
 ## Main choices
 
-- **Reasons, not scores.** Seven plain date checks flag a student, for example "Personal statement draft 9 days late". A counselor can see at once why someone is on top. No AI is involved.
+- **Reasons, not scores.** Seven plain date checks flag a student, for example "Personal statement draft 9 days late". A counselor can see at once why someone is on top. No AI decides the order.
 - **Few flags.** 14 of the 36 students are flagged. If most were, the flags would be ignored.
 - **Everything is linked.** Every count, name, task and session leads to the matching list or student.
 - **Messy records stay visible.** When a GPA or MCAT score from the student differs from the official one, both are shown with "Check with student". Missing details say "Not recorded", and free text is kept as typed.
+- **A small AI helper that only explains.** The round button answers questions such as "Who should I start with?" from the records in the app. It follows the app's order, cannot change anything and links every name to the student's page.
 - **The counselor sends the email.** The app only opens a draft in their own email program.
 
 Left out on purpose: login, charts, scores, a board view, calendar sync and adding a student.
@@ -37,6 +38,14 @@ npm run dev
 
 Then open http://localhost:3000. The database, `weekly-review.db`, is created and filled on the first visit. To start over, stop the app, delete that file and start it again.
 
+The AI helper needs a key from [OpenRouter](https://openrouter.ai). Put it in a file called `.env.local`. Without a key everything else works.
+
+```bash
+OPENROUTER_API_KEY=your-key
+```
+
+The helper uses free models, and their providers may keep what they are sent. That is fine for invented students. Real students would need a sign-in and a paid model that keeps nothing.
+
 Run the tests with `npm test`.
 
 ## How it is built
@@ -45,7 +54,7 @@ Next.js, TypeScript, Tailwind CSS and SQLite (built into Node).
 
 | Folder | What is in it |
 |---|---|
-| `app/` | The two pages: the dashboard and the student page |
+| `app/` | The two pages, the dashboard and the student page, and the route the AI helper asks |
 | `components/` | The panels, grouped by page, and small shared parts |
 | `actions/` | Everything that saves a change |
 | `lib/` | The rules, such as the seven checks in `checks.ts`, with tests next to them |
