@@ -17,6 +17,7 @@ HOW TO WRITE
 - Plain text only: no asterisks, no headings, no tables.
 - Several students: one line each, like this, with nothing left out:
 1. Full Name: the reason. Next step: what to do.
+- Never answer with only a number or only names. List what the counselor asked about, and nothing else.
 - Use full names exactly as written in the records.
 
 HOW THE APP WORKS
