@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readSession, readTasks } from "./forms.ts";
+import { readSession, readStatement, readTasks } from "./forms.ts";
 
 function form(...fields: [string, string][]) {
   const data = new FormData();
@@ -49,4 +49,20 @@ test("reads a session, with or without notes", () => {
 test("refuses values that our forms never send", () => {
   assert.throws(() => readSession(form(["date", "soon"], ...session.slice(1))));
   assert.throws(() => readSession(form(...session.slice(0, 3), ["status", "Maybe"])));
+});
+
+test("reads a statement and counts a line break once", () => {
+  const statement = form(
+    ["draft", "2"],
+    ["status", "In progress"],
+    ["text", " One.\r\nTwo. "],
+    ["feedback", ""],
+  );
+  assert.deepEqual(readStatement(statement), {
+    draft: 2,
+    status: "In progress",
+    text: "One.\nTwo.",
+    feedback: null,
+  });
+  assert.throws(() => readStatement(form(["draft", "0"], ["status", "Ready"])));
 });

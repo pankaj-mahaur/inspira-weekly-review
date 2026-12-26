@@ -1,12 +1,16 @@
+import { deleteStatement, saveStatement } from "@/actions/application";
 import { ActivityList } from "@/components/student/activity-list";
+import { DeleteButton } from "@/components/student/delete-button";
+import { FormDisclosure } from "@/components/student/form-disclosure";
 import { Panel } from "@/components/student/panel";
 import { PanelRow } from "@/components/student/panel-row";
+import { StatementFields } from "@/components/student/statement-fields";
 import { WorkDetails } from "@/components/student/work-details";
 import { statementLimit } from "@/lib/application";
 import type { StudentRecord } from "@/lib/types";
 
 export function ApplicationPanel({ student }: { student: StudentRecord }) {
-  const { statement, activities } = student;
+  const { id, statement, activities } = student;
 
   return (
     <Panel id="application" title="Application" note="Limits from AMCAS">
@@ -18,6 +22,30 @@ export function ApplicationPanel({ student }: { student: StudentRecord }) {
           ) : (
             <p className="text-quiet">None recorded</p>
           )}
+          <FormDisclosure
+            // Another key closes the form after deleting, so the old draft is gone from it.
+            key={statement ? "edit" : "add"}
+            label={
+              statement ? (
+                <>
+                  Edit<span className="sr-only">: personal statement</span>
+                </>
+              ) : (
+                "Add a draft"
+              )
+            }
+            action={saveStatement.bind(null, id)}
+            deleteButton={
+              statement && (
+                <DeleteButton
+                  question="Delete the personal statement?"
+                  action={deleteStatement.bind(null, id)}
+                />
+              )
+            }
+          >
+            <StatementFields statement={statement} />
+          </FormDisclosure>
         </PanelRow>
         <li className="-mx-2 border-t border-line px-2">
           <ActivityList activities={activities} />
