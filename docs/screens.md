@@ -62,6 +62,8 @@ A reviewed row turns paler but stays in place. Reviews start fresh every Monday.
 
 **Add a task** opens a form in the Tasks panel: task, due date and who does it.
 
+**Edit** in the corner of a task or session opens the same form, filled in. **Delete** is inside it and asks first.
+
 ## 3. End-of-review summary
 
 Opens in the side panel after the last student is reviewed, or any time from "12 of 36 reviewed" in the summary line. When everyone is reviewed, the main button says **See your summary**.
