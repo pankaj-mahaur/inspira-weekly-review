@@ -1,6 +1,6 @@
 # Data
 
-SQLite, 8 tables, 36 fictional students. Columns have the same names in the database and in the code (`lib/types.ts`). An empty value means "not recorded".
+SQLite, 7 tables, 36 fictional students. Columns have the same names in the database and in the code (`lib/types.ts`). An empty value means "not recorded".
 
 The sample students are written around Friday, Dec 25, 2026. Every Friday after that, `lib/db/move-sample-dates.ts` moves the dates of the sample forward by a week. What people did or added stays where it is. Sample texts do not name a date, because it would not match after a move.
 
@@ -51,13 +51,9 @@ The sample students are written around Friday, Dec 25, 2026. Every Friday after 
 
 History has no table. `lib/history.ts` puts it together from emails, sessions and finished tasks.
 
-## statements
+## essays
 
 `studentId`, `draft` (its number), `status` (In progress, Ready), `text`, `feedback`. One row for each student, with the newest draft of the personal statement. No row means "not recorded". Six sample students have one.
-
-## activities
-
-`id`, `studentId`, `title`, `status` (In progress, Ready), `isMostMeaningful` (0 or 1), `text`, `feedback`. The entries of "Work and Activities" in AMCAS: up to 15, and 3 of them most meaningful. Eight sample students have some.
 
 ## Messy records we will include
 

@@ -38,7 +38,6 @@ lib/
   todos.ts                what the counselor owes
   reviews.ts              who is reviewed this week, and who is next
   details-to-check.ts     details that disagree or are missing
-  application.ts          the AMCAS limits and how long a text is
   reminder-email.ts       who to remind, the email drafts, and the date of the last email
   mail-link.ts            opens a draft in the counselor's own email program
   history.ts              what happened with a student, newest first
