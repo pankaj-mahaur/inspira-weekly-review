@@ -1,6 +1,5 @@
 import type { CheckedStudent } from "@/lib/checks";
-import type { Activity, School, Session, Statement, Task } from "@/lib/types";
-import { activityLimit, lengthText, statementLimit } from "../application.ts";
+import type { Essay, School, Session, Task } from "@/lib/types";
 import {
   compareDates,
   daysFromToday,
@@ -72,7 +71,7 @@ function studentText(student: CheckedStudent) {
     `Why now: ${whyNow(student)}`,
     ...tasks.filter(({ doneOn }) => !doneOn).map((task) => `Open ${taskText(task)}`),
     ...student.notes.map((note) => `Counselor's note, ${when(note.writtenOn)}: ${note.text}`),
-    ...(student.stage === "Writing" ? applicationLines(student) : []),
+    ...(student.stage === "Writing" ? [essayText(student.essay)] : []),
     lastEmail(student),
     ...sessions.map(sessionText),
     ...schools.map(schoolText),
@@ -98,23 +97,11 @@ function taskText({ kind, title, dueOn, waitingOn, note }: Task) {
   return withNote(`${kind.toLowerCase()}: ${title}, ${due}, waiting on ${who}`, note);
 }
 
-function applicationLines({ statement, activities }: CheckedStudent) {
-  return [
-    statement
-      ? `Personal statement: draft ${statement.draft}, ${workText(statement, statementLimit)}`
-      : "Personal statement: not recorded",
-    `Activities: ${activities.length || "none"} recorded`,
-    ...activities.map((activity) => {
-      const most = activity.isMostMeaningful ? ", most meaningful" : "";
-      return `Activity: ${activity.title}${most}, ${workText(activity, activityLimit)}`;
-    }),
-  ];
-}
-
-function workText({ status, text, feedback }: Statement | Activity, limit: number) {
-  const length = text ? lengthText(text, limit) : "no text recorded";
-  const said = feedback ? `. Counselor's feedback: ${feedback}` : "";
-  return `${status.toLowerCase()}, ${length}${said}`;
+function essayText(essay?: Essay) {
+  if (!essay) return "Essay (personal statement): not recorded";
+  const { draft, status, feedback } = essay;
+  const said = feedback ? `Counselor's feedback: ${feedback}` : "No feedback on this draft yet";
+  return `Essay (personal statement): draft ${draft}, ${status.toLowerCase()}. ${said}`;
 }
 
 function sessionText({ startsAt, type, status, notes }: Session) {

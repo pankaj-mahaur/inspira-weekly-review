@@ -1,10 +1,9 @@
 import type { School, StudentRecord } from "@/lib/types";
-import { activitiesReady } from "./application.ts";
 import { count } from "./count.ts";
 import { daysFromToday, distance, shortDate } from "./dates.ts";
 
 export function whereTheyStand(student: StudentRecord) {
-  const { stage, mcatDate, schools } = student;
+  const { stage, mcatDate, essay, schools } = student;
 
   switch (stage) {
     case "Paused":
@@ -14,21 +13,15 @@ export function whereTheyStand(student: StudentRecord) {
         ? `MCAT ${shortDate(mcatDate)}, ${distance(mcatDate)}`
         : "No MCAT date recorded";
     case "Writing":
-      return writingProgress(student);
+      return essay
+        ? `Essay draft ${essay.draft}, ${essay.status.toLowerCase()}`
+        : "No essay recorded";
     case "Applied":
     case "Interviews":
       return interviewProgress(schools);
     case "Decisions":
       return decisionProgress(schools);
   }
-}
-
-function writingProgress({ statement, activities }: StudentRecord) {
-  const statementPart = `Personal statement ${statement?.status.toLowerCase() ?? "not recorded"}`;
-  const activitiesPart = activities.length
-    ? activitiesReady(activities)
-    : "no activities recorded";
-  return `${statementPart}, ${activitiesPart}`;
 }
 
 function interviewProgress(schools: School[]) {

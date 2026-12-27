@@ -1,10 +1,4 @@
-import type { NewActivity, NewStatement } from "@/lib/forms";
-
-type SampleApplication = {
-  studentId: number;
-  statement?: NewStatement;
-  activities: NewActivity[];
-};
+import type { Essay } from "@/lib/types";
 
 const mayaDraft = `I am a medical assistant in a community clinic in Austin. I have worked there since I finished college. I take vital signs, I give injections and I prepare the rooms. I also help patients fill in their forms. On most days we see about forty patients.
 
@@ -70,109 +64,53 @@ I would also like to do it here. I grew up an hour from Seattle, in a town where
 
 I have answered the first question by now. Yes, asthma can make you sad, and it is all right to be tired of something that works. It took me two years, a waiting room and a girl with a red pen to find those words. I am looking forward to the questions I cannot answer yet.`;
 
-/** Only writing students. The others have not started yet, or have already applied. */
-export const sampleApplications: SampleApplication[] = [
+const anaLuciaDraft = `On my first night shift on the ambulance we drove to a street I knew. I had grown up two blocks away. The man on the floor of the kitchen spoke only Spanish, and so did his wife, and for a moment everybody in the room looked at me.
+
+I have worked as an EMT in Miami for a year now. I have learned to stay calm, to lift correctly and to write a report at four in the morning. I have also learned how often people wait too long before they call, because they are afraid of what it will cost.
+
+My grandmother was one of them. She cleaned offices for thirty years and hid her chest pain for a week so that nobody would miss work to drive her to the hospital. I was fifteen. I went with her to every visit after that, and I translated words that I did not understand in either language.
+
+I am the first in my family to finish college. I want to be the doctor who asks the question before the ambulance is needed.`;
+
+/** Only for students who are writing. Three of them have no essay yet. */
+export const sampleEssays: Essay[] = [
   {
     studentId: 9,
-    statement: {
-      draft: 1,
-      status: "In progress",
-      text: mayaDraft,
-      feedback: "This is a list of duties. Open with the afternoon without the interpreter and stay there. How did it feel?",
-    },
-    activities: [
-      { title: "Medical assistant, community clinic", status: "In progress", isMostMeaningful: 1, text: "I take vital signs, give injections and prepare the rooms for about forty patients a day.", feedback: "What changed for a patient because you were there?" },
-      { title: "Classical dance teacher", status: "Ready", isMostMeaningful: 1, text: "Taught Bharatanatyam to children aged 6 to 12 for six years. Started a free class for families who could not pay. It grew from 4 to 19 children, and three of them now teach the youngest group.", feedback: null },
-      { title: "Research assistant, sleep lab", status: "In progress", isMostMeaningful: 0, text: "Entered data and cleaned the equipment.", feedback: "Say what the study found." },
-      { title: "Food pantry volunteer", status: "In progress", isMostMeaningful: 0, text: null, feedback: null },
-      { title: "Shadowing in family medicine", status: "In progress", isMostMeaningful: 0, text: null, feedback: null },
-      { title: "Biology tutor", status: "Ready", isMostMeaningful: 0, text: "Met with two first-year students every week for a year. Both had failed the first exam, and both passed the course.", feedback: null },
-    ],
+    draft: 1,
+    status: "In progress",
+    text: mayaDraft,
+    feedback:
+      "This is a list of duties. Open with the afternoon without the interpreter and stay there. How did it feel?",
   },
   {
     studentId: 10,
-    statement: {
-      draft: 3,
-      status: "Ready",
-      text: hannahDraft,
-      feedback: "Strong and clear. Please leave it as it is.",
-    },
-    activities: [
-      { title: "Cancer research lab", status: "Ready", isMostMeaningful: 1, text: "Studied why a few cancer cells survive treatment. Found that they are already there before it starts, about one in a few thousand. Sixth author on a paper with nine authors.", feedback: null },
-      { title: "Violin on the oncology floor", status: "In progress", isMostMeaningful: 1, text: "Played for patients on Sunday mornings.", feedback: "Very short. Who listened, and what did you learn from them?" },
-      { title: "University orchestra", status: "In progress", isMostMeaningful: 0, text: "My duties in the orchestra were many. I was responsible for the seating plan of the violins, for the sheet music of the violins, for the emails to the violins and for the snacks. I was responsible for booking the rehearsal room, which had to be done two weeks before each rehearsal, and for returning the key. I was responsible for counting the chairs. In my third year I was also responsible for the seating plan of the violas. Before each concert I was responsible for checking that everybody had arrived, that everybody had a stand and that everybody had a light on the stand. After each concert I was responsible for collecting the lights. I did all of this for three years, and I was never late with any of these duties.", feedback: "Outcomes, not duties. What was better after your three years?" },
-      { title: "Hospital volunteer, patient transport", status: "In progress", isMostMeaningful: 0, text: "Took patients in wheelchairs to their appointments.", feedback: "Outcomes, not duties." },
-      { title: "Research prize for undergraduates", status: "Ready", isMostMeaningful: 0, text: "Given to two students each year for a talk about their own research.", feedback: null },
-    ],
-  },
-  {
-    studentId: 11,
-    activities: [
-      { title: "High school chemistry teacher", status: "In progress", isMostMeaningful: 1, text: "I teach five classes. Last year I started a Saturday lab for students who were about to fail. 14 of 17 passed.", feedback: "Great. Add one student's story, without the name." },
-      { title: "Track coach", status: "In progress", isMostMeaningful: 0, text: null, feedback: null },
-    ],
+    draft: 3,
+    status: "Ready",
+    text: hannahDraft,
+    feedback: "Strong and clear. Please leave it as it is.",
   },
   {
     studentId: 12,
-    statement: {
-      draft: 2,
-      status: "In progress",
-      text: chloeDraft,
-      feedback: "The nursing answer works now. Shorten the ending: cut the last paragraph and stop at the question.",
-    },
-    activities: [
-      { title: "Nursing assistant, transplant floor", status: "Ready", isMostMeaningful: 1, text: "Two years of night shifts with patients before and after a transplant. Wrote a one-page guide for new assistants on what patients say when something is wrong. The floor still uses it.", feedback: null },
-      { title: "Shadowing in the operating room", status: "Ready", isMostMeaningful: 0, text: "Watched eleven operations with three transplant surgeons and read about each one the night before.", feedback: null },
-      { title: "Blood drive organizer", status: "In progress", isMostMeaningful: 0, text: "Organized two blood drives on campus.", feedback: "How many people came?" },
-    ],
+    draft: 2,
+    status: "In progress",
+    text: chloeDraft,
+    feedback:
+      "The nursing answer works now. Shorten the ending: cut the last paragraph and stop at the question.",
   },
   {
     studentId: 13,
-    statement: {
-      draft: 1,
-      status: "In progress",
-      text: leilaDraft,
-      feedback: "Too many stories. Keep the father at the pharmacy and cut the others. The voice is good.",
-    },
-    activities: [],
-  },
-  {
-    studentId: 14,
-    activities: [
-      { title: "Hospital volunteer", status: "In progress", isMostMeaningful: 0, text: "Helped visitors find the right floor.", feedback: null },
-      { title: "Chess club president", status: "In progress", isMostMeaningful: 0, text: null, feedback: null },
-      { title: "Lab course assistant", status: "In progress", isMostMeaningful: 0, text: null, feedback: null },
-    ],
+    draft: 1,
+    status: "In progress",
+    text: leilaDraft,
+    feedback:
+      "Too many stories. Keep the father at the pharmacy and cut the others. The voice is good.",
   },
   {
     studentId: 15,
-    statement: {
-      draft: 1,
-      status: "In progress",
-      text: null,
-      feedback: "Read together in the session. Her family story belongs in the first paragraph.",
-    },
-    activities: [
-      { title: "Full-time EMT in Miami", status: "Ready", isMostMeaningful: 1, text: "A year on an ambulance, mostly at night. Trained two new colleagues. Asked for a second Spanish phrase card for chest pain, which every car now carries.", feedback: null },
-      { title: "First-generation student mentor", status: "Ready", isMostMeaningful: 1, text: "Met every week with four students who were the first in their family at college. All four came back for the second year.", feedback: null },
-      { title: "Caring for my grandmother", status: "In progress", isMostMeaningful: 0, text: "I organized her medicines and went with her to the doctor.", feedback: "This can be a most meaningful one. Write more." },
-      { title: "Free clinic volunteer", status: "In progress", isMostMeaningful: 0, text: null, feedback: null },
-      { title: "Beach cleanup", status: "Ready", isMostMeaningful: 0, text: "Joined a cleanup on the first Saturday of each month for two years.", feedback: null },
-    ],
+    draft: 1,
+    status: "In progress",
+    text: anaLuciaDraft,
+    feedback: "Your family story belongs in the first paragraph. Start with your grandmother.",
   },
-  {
-    studentId: 16,
-    activities: [
-      { title: "Scheduling tool for a free clinic", status: "Ready", isMostMeaningful: 1, text: "Built a simple tool that sends patients a text message the day before their visit. Missed visits went down from one in four to one in ten.", feedback: null },
-    ],
-  },
-  {
-    studentId: 17,
-    statement: { draft: 3, status: "In progress", text: emilyDraft, feedback: null },
-    activities: [
-      { title: "Youth health podcast", status: "In progress", isMostMeaningful: 1, text: "I record a health podcast for teenagers. Every episode answers a question from a listener.", feedback: "Say how many people listen, and what changed for one of them." },
-      { title: "Asthma clinic volunteer", status: "Ready", isMostMeaningful: 1, text: "Every Thursday afternoon with children who wait for their visit. Made a card with the plan for the night in the family's own words. The clinic now gives it to every new family.", feedback: null },
-      { title: "Chemistry study group leader", status: "Ready", isMostMeaningful: 0, text: "Led a weekly group of twelve students for two semesters.", feedback: null },
-    ],
-  },
+  { studentId: 17, draft: 3, status: "In progress", text: emilyDraft, feedback: null },
 ];

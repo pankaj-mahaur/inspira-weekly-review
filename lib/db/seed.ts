@@ -1,8 +1,8 @@
 import type { DatabaseSync } from "node:sqlite";
 import { insert } from "@/lib/db/insert";
-import { sampleApplications } from "@/lib/db/sample-data/applications";
 import { appliedStudents } from "@/lib/db/sample-data/applied";
 import { decisionStudents } from "@/lib/db/sample-data/decisions";
+import { sampleEssays } from "@/lib/db/sample-data/essays";
 import { interviewStudents } from "@/lib/db/sample-data/interviews";
 import { mcatPrepStudents } from "@/lib/db/sample-data/mcat-prep";
 import { pausedStudents } from "@/lib/db/sample-data/paused";
@@ -27,9 +27,6 @@ export function addSampleStudents(db: DatabaseSync) {
     schools.forEach((school) => insert(db, "schools", { studentId, ...school }));
     notes.forEach((note) => insert(db, "notes", { studentId, ...note }));
   }
-  for (const { studentId, statement, activities } of sampleApplications) {
-    if (statement) insert(db, "statements", { studentId, ...statement });
-    activities.forEach((activity) => insert(db, "activities", { studentId, ...activity }));
-  }
+  sampleEssays.forEach((essay) => insert(db, "essays", essay));
   db.exec("COMMIT");
 }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Task } from "@/lib/types";
 import { checkStudents } from "./checks.ts";
-import { bookedSession, email, student, task } from "./records-for-tests.ts";
+import { bookedSession, email, essay, student, task } from "./records-for-tests.ts";
 import {
   feedbackDraft,
   lastEmail,
@@ -69,14 +69,11 @@ test("reminds about late tasks and close deadlines, not what the counselor owes"
   assert.equal(reasonFor({ dueOn: "2026-12-16", waitingOn: "Me" }), undefined);
 });
 
-test("puts the feedback on a statement into an email", () => {
-  const { text } = feedbackDraft("Ana Lucia Torres", {
-    studentId: 1,
-    draft: 2,
-    status: "In progress",
-    text: null,
-    feedback: "Shorten the ending.",
-  });
+test("puts the feedback on an essay into an email", () => {
+  const { text } = feedbackDraft(
+    "Ana Lucia Torres",
+    essay({ feedback: "Shorten the ending." }),
+  );
   assert.equal(
     text,
     [

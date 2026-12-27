@@ -1,5 +1,5 @@
 import type { CheckedStudent } from "@/lib/checks";
-import type { EmailDraft, Statement, StudentRecord } from "@/lib/types";
+import type { EmailDraft, Essay, StudentRecord } from "@/lib/types";
 import { emailStep } from "./checks.ts";
 import { daysFromToday, distance, howLate, shortDate } from "./dates.ts";
 import { needsSession } from "./sessions.ts";
@@ -28,7 +28,7 @@ export function reminderDraft(student: StudentRecord): EmailDraft {
 }
 
 /** Takes the counselor's feedback to the student. */
-export function feedbackDraft(name: string, { draft, feedback }: Statement): EmailDraft {
+export function feedbackDraft(name: string, { draft, feedback }: Essay): EmailDraft {
   const intro = `My feedback on draft ${draft} of your personal statement:`;
   return {
     subject: "Your personal statement",

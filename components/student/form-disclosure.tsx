@@ -83,7 +83,7 @@ export function FormDisclosure({
         // A long text above the form can push it off the screen.
         scrollToItem(formRef.current, "nearest");
       }}
-      className={`text-base ${deleteButton ? "col-span-full" : "mt-3"}`}
+      className={`text-base ${deleteButton ? "col-span-full" : "mt-3 open:basis-full"}`}
     >
       <summary
         onClick={(event) => {

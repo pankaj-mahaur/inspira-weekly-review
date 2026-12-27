@@ -1,6 +1,6 @@
 // Small records for the tests. Each test changes only what it is about.
 import { mock } from "node:test";
-import type { Activity, Email, School, Session, StudentRecord, Task } from "@/lib/types";
+import type { Email, Essay, School, Session, StudentRecord, Task } from "@/lib/types";
 
 // In the tests it is always Friday, Dec 25, 2026, at noon in New York.
 mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-25T17:00Z") });
@@ -50,7 +50,6 @@ export function student(changes: Partial<StudentRecord> = {}): StudentRecord {
     schools: [],
     notes: [],
     emails: [],
-    activities: [],
     ...changes,
   };
 }
@@ -96,14 +95,12 @@ export function email(changes: Partial<Email>): Email {
   };
 }
 
-export function activity(changes: Partial<Activity>): Activity {
+export function essay(changes: Partial<Essay>): Essay {
   return {
-    id: 4,
     studentId: 1,
-    title: "Food pantry",
+    draft: 2,
     status: "In progress",
-    isMostMeaningful: 0,
-    text: null,
+    text: "I want to be a doctor.",
     feedback: null,
     ...changes,
   };
