@@ -47,6 +47,8 @@ test("reads a session, with or without notes", () => {
 });
 
 test("refuses values that our forms never send", () => {
-  assert.throws(() => readSession(form(["date", "soon"], ...session.slice(1))));
+  for (const date of ["soon", "Dec 25 2026", "2026-13-25", "9999-12-31"]) {
+    assert.throws(() => readSession(form(["date", date], ...session.slice(1))));
+  }
   assert.throws(() => readSession(form(...session.slice(0, 3), ["status", "Maybe"])));
 });

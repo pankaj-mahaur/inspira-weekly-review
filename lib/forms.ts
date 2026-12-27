@@ -46,8 +46,10 @@ export function readText(form: FormData, name: string) {
 
 // Our own forms only send valid dates and options. These stop anything else.
 function readDate(value: FormDataEntryValue) {
-  if (Number.isNaN(Date.parse(String(value)))) throw new Error("Not a date");
-  return String(value);
+  const date = String(value);
+  const isWrittenRight = /^20\d\d-\d\d-\d\d( \d\d:\d\d)?$/.test(date);
+  if (!isWrittenRight || Number.isNaN(Date.parse(date))) throw new Error("Not a date");
+  return date;
 }
 
 function readOption<Option extends string>(
