@@ -21,7 +21,7 @@ A short tour explains the screen on the first visit. New to the app? The [welcom
 The round button at the bottom right answers questions like "Who should I start with?" or "What should I talk about with this student?"
 
 - It answers only from the records in the app and links each name to the student.
-- It follows the order of the app. It never makes its own.
+- It is told to follow the order of the app. The student list itself never depends on AI.
 - It cannot change anything.
 - It remembers the conversation until the page is reloaded.
 
