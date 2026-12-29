@@ -120,11 +120,35 @@ export type Essay = {
   feedback: string | null;
 };
 
+/** Something about the whole essay, and what to ask the student. */
+type Advice = { text: string; question: string };
+
+/** A part of the essay to look at, from start up to end in its text. */
+export type Place = {
+  start: number;
+  end: number;
+  label: string;
+  reason: string;
+  /** A strong moment has no question. */
+  question: string | null;
+};
+
+/** What the AI says about one draft. The most important places come first. */
+export type EssayReview = {
+  summary: string | null;
+  fixFirst: Advice | null;
+  missing: Advice[];
+  places: Place[];
+};
+
+/** The review is only there on the student's own page, once the AI has read this draft. */
+export type ReviewedEssay = Essay & { review?: EssayReview };
+
 export type StudentRecord = Student & {
   tasks: Task[];
   sessions: Session[];
   schools: School[];
   notes: Note[];
   emails: Email[];
-  essay?: Essay;
+  essay?: ReviewedEssay;
 };

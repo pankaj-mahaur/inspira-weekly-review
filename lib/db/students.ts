@@ -1,4 +1,5 @@
 import { getDb } from "@/lib/db/connection";
+import { findReview } from "@/lib/db/essay-reviews";
 import type {
   Email,
   Essay,
@@ -31,9 +32,14 @@ export async function listStudents(): Promise<StudentRecord[]> {
   }));
 }
 
+/** With the AI review of the essay, which only the student's own page shows. */
 export async function getStudent(id: number) {
   const students = await listStudents();
-  return students.find((student) => student.id === id);
+  const student = students.find((student) => student.id === id);
+  if (!student?.essay) return student;
+
+  const review = findReview(await getDb(), student.essay);
+  return { ...student, essay: { ...student.essay, review } };
 }
 
 export async function saveReviewedOn(id: number, date: string | null) {

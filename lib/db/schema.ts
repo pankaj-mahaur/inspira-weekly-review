@@ -81,4 +81,10 @@ export const createTables = `
     text TEXT NOT NULL,
     feedback TEXT
   ) STRICT;
+
+  CREATE TABLE IF NOT EXISTS essayReviews (
+    studentId INTEGER PRIMARY KEY REFERENCES students (id),
+    draft INTEGER NOT NULL,
+    result TEXT NOT NULL
+  ) STRICT;
 `;
