@@ -1,4 +1,5 @@
 import { addDraft, giveFeedback } from "@/actions/essays";
+import { EssayReview } from "@/components/student/essay-review";
 import { EssayText } from "@/components/student/essay-text";
 import { FeedbackFields } from "@/components/student/feedback-fields";
 import { FormDisclosure } from "@/components/student/form-disclosure";
@@ -29,6 +30,8 @@ export function EssayPanel({ student }: { student: StudentRecord }) {
           {characterLimit.toLocaleString("en-US")}.
         </p>
       )}
+      {/* A newer draft starts without a review. */}
+      {essay && <EssayReview key={essay.draft} essay={essay} />}
       {essay?.feedback && (
         <div className="mt-3 rounded-card bg-calm px-4 py-3">
           <h3 className="text-sm text-quiet">Your feedback</h3>

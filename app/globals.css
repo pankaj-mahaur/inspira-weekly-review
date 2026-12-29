@@ -109,6 +109,29 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
+/* Right below its highlight, or above it when there is no room. In an old browser at the bottom. */
+.passage-card {
+  inset: auto 1rem 1rem;
+  width: auto;
+  max-width: 22rem;
+  margin-inline: auto;
+
+  @supports (position-area: bottom) {
+    inset: auto;
+    width: calc(100vw - 2rem);
+    margin: 0.25rem 0;
+    position-anchor: --passage;
+    position-area: bottom;
+    position-try-fallbacks:
+      bottom span-right, bottom span-left, flip-block, top span-right, top span-left;
+
+    /* A phone has no room beside the card, so it stays in the middle of the screen. */
+    @media (width < 40rem) {
+      justify-self: center;
+    }
+  }
+}
+
 /* The page stays still behind the open panel. */
 :root:has(dialog[open]) {
   overflow: hidden;

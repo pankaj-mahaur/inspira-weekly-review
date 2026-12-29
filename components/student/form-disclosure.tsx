@@ -37,6 +37,7 @@ export function FormDisclosure({
   const formRef = useRef<HTMLFormElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openedWithRef = useRef("");
+  const isOpenedHereRef = useRef(false);
   const savedRowRef = useRef("");
   const [timesFilled, setTimesFilled] = useState(0);
 
@@ -80,15 +81,20 @@ export function FormDisclosure({
         // The row can be newer than the fields, for example after a save in another tab.
         flushSync(() => setTimesFilled((times) => times + 1));
         openedWithRef.current = readForm();
-        // A long text above the form can push it off the screen.
-        scrollToItem(formRef.current, "nearest");
+        // A long text above the form can push it off the screen. "Add to feedback" opens it too,
+        // and then the counselor stays at the highlight.
+        if (isOpenedHereRef.current) scrollToItem(formRef.current, "nearest");
+        isOpenedHereRef.current = false;
       }}
       className={`text-base ${deleteButton ? "col-span-full" : "mt-3 open:basis-full"}`}
     >
       <summary
         onClick={(event) => {
           // A second click closes the form, which is the same as Cancel.
-          if (!detailsRef.current?.open) return;
+          if (!detailsRef.current?.open) {
+            isOpenedHereRef.current = true;
+            return;
+          }
           event.preventDefault();
           cancel();
         }}
