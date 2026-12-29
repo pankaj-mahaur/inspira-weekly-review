@@ -22,6 +22,7 @@ app/                      routes only: page, layout, loading, error, not-found
   students/[id]/page.tsx  one student
   welcome/page.tsx        explains the app to new people
   api/chat/route.ts       answers a question to the AI helper
+  api/essay-review/route.ts  has the AI review an essay
 components/
   ui/                     small shared pieces, such as a button or a badge
   dashboard/              parts used only by the dashboard
@@ -32,6 +33,8 @@ actions/                  Server Actions, one file per subject
 lib/
   db/                     connection, tables, sample data, its weekly move and all SQL
   chat/                   what the AI helper knows, its rules and the models it asks
+  essay-review/           the rules for reviewing an essay, the two AI agents and finding their quotes
+  ask-model.ts            asks one AI model one question
   checks.ts               the seven checks, plain functions
   where-they-stand.ts     one short line about a student's progress
   upcoming.ts             a student's next date, and the next 7 days
@@ -71,7 +74,7 @@ docs/                     brief, research, screens, data, plan
 ## Next.js
 
 - Server Components by default. Put `"use client"` only on the small part that needs clicks or typing, and pass it only the fields it uses.
-- Read data in Server Components through `lib/db`. Change data with Server Actions, then call `showChanges()`. No API routes for our own pages, except `api/chat`: Server Actions wait for each other, so a save would wait for the answer.
+- Read data in Server Components through `lib/db`. Change data with Server Actions, then call `showChanges()`. No API routes for our own pages, except `api/chat` and `api/essay-review`: Server Actions wait for each other, so a save would wait for the answer.
 - Always open the database with `await getDb()`. It stops Next.js from saving query results at build time. Wrap components that read data in `<Suspense>`.
 - Anyone can call a Server Action, so set dates and statuses on the server and check any text a form sends.
 - Filters, search and the open student live in the URL, so Back and refresh work. On the dashboard they change with `SwitchLink`, without asking the server.

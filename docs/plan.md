@@ -28,6 +28,7 @@ Each step is made of small commits.
 - [x] 14. A welcome page that explains the app
 - [x] 15. My notes, history and writing an email on the student page
 - [x] 16. The essay of students who are writing: read it, give feedback, email it
+- [x] 17. An AI review of the essay: what it says, what to fix first, and the places to improve highlighted in the text ([plan](essay-review-plan.md))
 
 ## Decisions
 
@@ -47,4 +48,9 @@ Each step is made of small commits.
 | Tour on the first visit | Remembered in the browser, not by IP address | People in one office share an address, and we store nothing about visitors |
 | AI helper | Explains the app's own order, answers only from the records, cannot change anything | The checks stay easy to trust, and a counselor can still ask in plain words |
 | AI models | DeepSeek V4.1 Flash first, then three free models at the same time | DeepSeek got all 13 test questions right in about 2 seconds, for about $0.001 each. Free models are often busy, and the weaker ones gave wrong answers |
+| Essay review | Two AI agents with our own code between them. One marks places, the other can only drop marks | A wrong mark does more harm than a missing one. More agents cost more time and repeat each other |
+| Places in the essay | The AI returns the exact words, our code finds them | AI is often wrong about positions. Words that are not in the essay are left out |
+| Who reads the essay | Only three providers that promise to keep nothing | An essay is more private than a question |
+| Score for an essay | None. "Fix first" says what matters most | People who scored the same statements hardly agreed with each other |
+| When the review fails | "Try again", no backup model | We found no free model that promises to keep nothing |
 | Hosting | Our own server, at inspira.pankaj-mahaur.com | SQLite is a file, so saved changes need a permanent disk |

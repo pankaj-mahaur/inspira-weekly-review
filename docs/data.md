@@ -1,6 +1,6 @@
 # Data
 
-SQLite, 7 tables, 36 fictional students. Columns have the same names in the database and in the code (`lib/types.ts`). An empty value means "not recorded".
+SQLite, 8 tables, 36 fictional students. Columns have the same names in the database and in the code (`lib/types.ts`). An empty value means "not recorded".
 
 The sample students are written around Friday, Dec 25, 2026. Every Friday after that, `lib/db/move-sample-dates.ts` moves the dates of the sample forward by a week. What people did or added stays where it is. Sample texts do not name a date, because it would not match after a move.
 
@@ -54,6 +54,10 @@ History has no table. `lib/history.ts` puts it together from emails, sessions an
 ## essays
 
 `studentId`, `draft` (its number), `status` (In progress, Ready), `text`, `feedback`. One row for each student, with the newest draft of the personal statement. No row means "not recorded". Six sample students have one.
+
+## essayReviews
+
+`studentId`, `draft` (the number of the draft the AI read), `result` (the review as JSON). One row for each student, saved the first time the counselor asks for a review. It shows only while the essay still has the same draft number. The sample students start without one.
 
 ## Messy records we will include
 

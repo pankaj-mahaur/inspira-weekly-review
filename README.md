@@ -25,6 +25,15 @@ The round button at the bottom right answers questions like "Who should I start 
 - It cannot change anything.
 - It remembers the conversation until the page is reloaded.
 
+## The AI review of an essay
+
+For students who are writing, **Review with AI** reads the personal statement in a few seconds.
+
+- It says what the essay is about, what to fix first and what is missing.
+- It highlights the places to improve. Each one has a reason and a question for the student, and one click adds the question to the feedback.
+- It gives no score and never writes a sentence for the student.
+- Each draft is read once and the review is saved. The essay goes only to providers that promise to keep nothing.
+
 ## Why it is built this way
 
 - **Reasons, not scores.** Seven simple date checks decide who is urgent, for example "Personal statement draft 9 days late". Anyone can see why a student is on top.
@@ -46,7 +55,7 @@ npm run dev
 
 Open http://localhost:3000. The database fills itself with the sample students on the first visit.
 
-The AI helper needs an [OpenRouter](https://openrouter.ai) key in a file called `.env.local`. Everything else works without it.
+The AI helper and the essay review need an [OpenRouter](https://openrouter.ai) key in a file called `.env.local`. Everything else works without it.
 
 ```bash
 OPENROUTER_API_KEY=your-key
@@ -56,17 +65,17 @@ Run the tests with `npm test`.
 
 ## How it is built
 
-Next.js, TypeScript, Tailwind CSS and SQLite. The AI helper uses DeepSeek through OpenRouter, with free models as backup.
+Next.js, TypeScript, Tailwind CSS and SQLite. The AI helper and the essay review use DeepSeek through OpenRouter. The helper has free models as backup.
 
 | Folder | What is in it |
 |---|---|
-| `app/` | The pages, and the route the AI helper asks |
+| `app/` | The pages, and the routes for the AI helper and the essay review |
 | `components/` | What you see on the screen |
 | `actions/` | Everything that saves a change |
 | `lib/` | The rules, such as the seven checks, with their tests |
 | `lib/db/` | The database and the sample students |
 
-With real students, the app would first need a login and an AI provider that does not keep the data.
+With real students, the app would first need a login and an AI helper that, like the essay review, uses only providers that keep nothing.
 
 ## Read more
 
@@ -76,3 +85,4 @@ With real students, the app would first need a login and an AI provider that doe
 - [Screens](docs/screens.md): every panel and check
 - [Data](docs/data.md): the tables and sample students
 - [Plan](docs/plan.md): steps and decisions
+- [Essay review](docs/essay-review-plan.md): how the AI review works, with sources
