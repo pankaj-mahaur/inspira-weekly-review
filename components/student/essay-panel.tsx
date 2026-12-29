@@ -8,16 +8,27 @@ import { WriteEmail } from "@/components/student/write-email";
 import { feedbackDraft } from "@/lib/reminder-email";
 import type { StudentRecord } from "@/lib/types";
 
+// AMCAS and AACOMAS, which most medical schools use, take no more than this.
+const characterLimit = 5300;
+
 /** Read the essay, write feedback, email it. */
 export function EssayPanel({ student }: { student: StudentRecord }) {
   const { id, name, email, essay } = student;
   const progress = essay ? `Draft ${essay.draft}, ${essay.status.toLowerCase()}` : "None recorded";
+  // A pasted line end can be two characters, but counts as one.
+  const length = essay ? essay.text.replaceAll("\r\n", "\n").length : 0;
 
   return (
     <Panel id="essay" title="Essay" note={progress}>
       <p className="text-sm text-quiet">
         The student&apos;s personal statement: why they want to be a doctor
       </p>
+      {length > characterLimit && (
+        <p className="mt-3">
+          The essay has {length.toLocaleString("en-US")} characters. AMCAS and AACOMAS take up to{" "}
+          {characterLimit.toLocaleString("en-US")}.
+        </p>
+      )}
       {essay?.feedback && (
         <div className="mt-3 rounded-card bg-calm px-4 py-3">
           <h3 className="text-sm text-quiet">Your feedback</h3>
