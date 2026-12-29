@@ -1,4 +1,5 @@
-import { askModels, type Message } from "@/lib/chat/ask-models";
+import type { Message } from "@/lib/ask-model";
+import { askModels } from "@/lib/chat/ask-models";
 import { caseloadText } from "@/lib/chat/caseload-text";
 import { instructions } from "@/lib/chat/instructions";
 import { checkStudents } from "@/lib/checks";
