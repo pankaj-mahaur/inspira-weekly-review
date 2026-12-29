@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readSession, readTasks } from "./forms.ts";
+import { readEssay, readSession, readTasks } from "./forms.ts";
 
 function form(...fields: [string, string][]) {
   const data = new FormData();
@@ -51,4 +51,15 @@ test("refuses values that our forms never send", () => {
     assert.throws(() => readSession(form(["date", date], ...session.slice(1))));
   }
   assert.throws(() => readSession(form(...session.slice(0, 3), ["status", "Maybe"])));
+});
+
+test("refuses an essay of more than 10,000 characters", () => {
+  const essay = (text: string) => readEssay(form(["text", text]));
+  assert.equal(essay("a".repeat(10_000)).length, 10_000);
+  assert.throws(() => essay("a".repeat(10_001)));
+});
+
+test("counts the end of a line as one character, like the field in the browser", () => {
+  const lines = "a\r\n".repeat(4_999);
+  assert.equal(readEssay(form(["text", `${lines}aa`])), `${lines}aa`);
 });

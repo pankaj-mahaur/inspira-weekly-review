@@ -1,11 +1,11 @@
 "use server";
 
 import { saveFeedback, saveNewDraft } from "@/lib/db/essays";
-import { readText } from "@/lib/forms";
+import { readEssay, readText } from "@/lib/forms";
 import { showChanges } from "@/lib/show-changes";
 
 export async function addDraft(studentId: number, form: FormData) {
-  const text = readText(form, "text");
+  const text = readEssay(form);
   if (text) await saveNewDraft(studentId, text);
   showChanges();
   return "essay";

@@ -6,6 +6,9 @@ import {
   waitingOnOptions,
 } from "./types.ts";
 
+/** A line end counts as one character. */
+export const longestEssay = 10_000;
+
 export type NewTask = Pick<Task, "title" | "dueOn" | "waitingOn">;
 export type NewSession = Pick<Session, "startsAt" | "type" | "status" | "notes">;
 
@@ -42,6 +45,13 @@ export function readResult(form: FormData): Pick<Session, "status" | "notes"> {
 /** Empty when nothing was typed. */
 export function readText(form: FormData, name: string) {
   return String(form.get(name) ?? "").trim();
+}
+
+export function readEssay(form: FormData) {
+  const text = readText(form, "text");
+  // A form sends every line end as two characters, but the field in the browser counts one.
+  if (text.replaceAll("\r\n", "\n").length > longestEssay) throw new Error("Too long");
+  return text;
 }
 
 // Our own forms only send valid dates and options. These stop anything else.
