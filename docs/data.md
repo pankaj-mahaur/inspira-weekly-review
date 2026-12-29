@@ -9,9 +9,9 @@ The sample students are written around Friday, Dec 25, 2026. Every Friday after 
 | Column | Example | Used in |
 |---|---|---|
 | id | 1 | links |
-| name, pronouns, email | Maya R., she/her, maya@example.com | list, header, emails |
+| name, pronouns, email | Maya Raman, she/her, maya.raman@example.com | list, header, emails |
 | homeState | TX | profile |
-| currentStatus | "Gap year, medical scribe" | profile |
+| currentStatus | "Gap year, medical assistant" | profile |
 | college, degree, graduation | "UT Austin", "BS Biology", "May 2026" | profile |
 | gpaStudent, gpaOfficial | 3.82, 3.71 | profile, both shown if they differ |
 | mcatDate | 2027-03-06 | list, coming up, check 7 |
@@ -59,13 +59,13 @@ History has no table. `lib/history.ts` puts it together from emails, sessions an
 
 | Case | What the counselor sees |
 |---|---|
-| Two GPAs or MCAT scores differ | "Student said 514. Official report 511. Check with student." |
-| MCAT taken, no score | "Taken Sep 11. No score recorded." |
-| No MCAT date | "No MCAT date recorded" + Add |
+| Two GPAs or MCAT scores differ | "Student said MCAT 514. Official report 511. Check with student." |
+| MCAT taken, no score | "MCAT taken Sep 11. No score recorded." |
+| No MCAT date | "No MCAT date recorded" |
 | Old MCAT | "507 is from Apr 2023. Some schools may not accept it." |
 | Free-text hours | "about 200?" shown as typed |
 | Zero is not the same as unknown | "0" or "Not recorded" |
-| Applied before is unknown | "Not known. Ask student." |
+| Applied before is unknown | "Not known if they applied before. Ask student." |
 | Session date passed, still booked | "Did this happen?" Held or Missed |
 | Stage and schools disagree | "Stage says Applied, but UNLV shows an interview." |
 | Interview only mentioned in a note | Not flagged. The latest note is always open so it can be spotted. |
